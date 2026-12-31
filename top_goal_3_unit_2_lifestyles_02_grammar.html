@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Goal 3 - Unit 2: Lifestyles | 02 Grammar</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142842;
+      --teal: #0f766e;
+      --teal-light: #e6f6f4;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      /* Grammar high-contrast color coding */
+      --c-if: #b91c1c;
+      --c-if-bg: #fee2e2;
+      --c-cond: #1d4ed8;
+      --c-cond-bg: #dbeafe;
+      --c-res: #047857;
+      --c-res-bg: #d1fae5;
+      --c-will: #7c3aed;
+      --c-will-bg: #ede9fe;
+      --c-few: #0369a1;
+      --c-few-bg: #e0f2fe;
+      --c-little: #c2410c;
+      --c-little-bg: #ffedd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Cairo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Ctext x='20' y='140' transform='rotate(-22 260 130)' fill='%231e3a5f' font-family='Segoe UI, Arial, sans-serif' font-size='16' font-weight='700'%3EMrs. Kheffa El-Etriby | Online English Teacher | 01090570624%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .brand-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 55%, var(--teal));
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 24px rgba(30, 58, 95, 0.18);
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .brand-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .teacher-badge strong { color: #fde68a; }
+
+    .unit-title-box h1 {
+      font-size: 26px;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+
+    .unit-title-box p { font-size: 15px; color: #e2e8f0; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #b45309; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--teal); }
+    .btn-outline { background: #e2e8f0; color: var(--navy); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tag-if, .tag-cond, .tag-res, .tag-will, .tag-few, .tag-little {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .tag-if { color: var(--c-if); background: var(--c-if-bg); }
+    .tag-cond { color: var(--c-cond); background: var(--c-cond-bg); }
+    .tag-res { color: var(--c-res); background: var(--c-res-bg); }
+    .tag-will { color: var(--c-will); background: var(--c-will-bg); }
+    .tag-few { color: var(--c-few); background: var(--c-few-bg); }
+    .tag-little { color: var(--c-little); background: var(--c-little-bg); }
+
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--navy);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .rule-card.teal { border-right-color: var(--teal); }
+    .rule-card.gold { border-right-color: var(--gold); }
+
+    .rule-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .rule-header h2 {
+      font-size: 21px;
+      color: var(--navy);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .rule-header span {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .ar-explain {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .formula-box {
+      direction: ltr;
+      text-align: left;
+      background: #f1f5f9;
+      border: 2px dashed var(--navy);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 16px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-heading .en { direction: ltr; text-align: left; }
+
+    .examples-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .example-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .example-text { flex: 1; min-width: 240px; }
+    .example-en { font-size: 16px; font-weight: 600; direction: ltr; text-align: left; }
+    .example-ar { font-size: 14px; color: var(--muted); direction: rtl; text-align: right; margin-top: 2px; }
+
+    .speak-btn {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .speak-btn:hover { background: var(--navy); }
+
+    /* Practice Section */
+    .section-banner {
+      background: var(--navy);
+      color: #fff;
+      border-right: 6px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin: 26px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-banner .en { direction: ltr; text-align: left; font-weight: 700; font-size: 18px; }
+    .section-banner .ar { color: #fde68a; font-weight: 700; }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .q-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .q-type {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #92400e;
+      margin-right: 8px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin: 8px 0 10px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .choice-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 15px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .reveal-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .reveal-btn:hover { background: var(--teal); }
+
+    .answer-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-left: 5px solid #047857;
+      font-size: 15px;
+    }
+
+    .answer-box.show { display: block; }
+    .answer-en { color: #065f46; font-weight: 800; direction: ltr; text-align: left; }
+    .answer-ar { color: #334155; font-size: 14px; direction: rtl; text-align: right; margin-top: 4px; }
+
+    .noun-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      direction: ltr;
+      text-align: left;
+    }
+    .noun-table th, .noun-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 15px;
+    }
+    .noun-table th {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .brand-footer {
+      margin-top: 32px;
+      background: var(--navy-dark);
+      color: #e2e8f0;
+      border-top: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 22px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .brand-footer strong { color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="brand-top">
+        <div class="unit-title-box">
+          <h1>Top Goal 3 &bull; Unit 2: Lifestyles &mdash; Grammar Guide</h1>
+          <p>شرح القواعد بالألوان مع 5 أمثلة لكل نقطة وتدريبات متدرجة بإجابات مخفية</p>
+        </div>
+        <div class="teacher-badge">
+          <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+          <div><strong>Title:</strong> Online English Teacher</div>
+          <div><strong>Phone:</strong> 01090570624</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="legend">
+        <span class="tag-if">If (الشرط)</span>
+        <span class="tag-cond">Simple Present (فعل مضارع)</span>
+        <span class="tag-res">Fact Result (نتيجة ثابتة)</span>
+        <span class="tag-will">will / won't + Base (مستقبل)</span>
+        <span class="tag-few">a few + Countable</span>
+        <span class="tag-little">a little + Uncountable</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold" id="testVoiceBtn" type="button">🔊 Test Voice</button>
+        <button class="btn btn-navy" id="toggleAllBtn" type="button">إظهار كل الإجابات / Show All</button>
+      </div>
+    </div>
+
+    <!-- RULE 1: ZERO CONDITIONAL -->
+    <section class="rule-card">
+      <div class="rule-header">
+        <h2>1. Zero Conditional (General Consequences / Facts)</h2>
+        <span>الجملة الشرطية الصفرية (الحقائق والنتائج العامة)</span>
+      </div>
+
+      <div class="ar-explain">
+        نستخدم <strong>الجملة الشرطية الصفرية (Zero Conditional)</strong> للتحدث عن <strong>حقائق علمية أو نتائج عامة</strong> تحدث دائماً عندما يتحقق الشرط. يكون كلا الفعلين في زمن <strong>المضارع البسيط (Simple Present)</strong>. يمكن وضع <strong>If</strong> في بداية الجملة (مع فاصلة) أو في منتصفها (بدون فاصلة).
+      </div>
+
+      <div class="formula-box">
+        <span class="tag-if">If</span> + Subject + <span class="tag-cond">Simple Present</span> , Subject + <span class="tag-res">Simple Present</span><br/>
+        Subject + <span class="tag-res">Simple Present</span> + <span class="tag-if">if</span> + Subject + <span class="tag-cond">Simple Present</span>
+      </div>
+
+      <div class="sub-heading">
+        <span class="en">A. Affirmative Zero Conditional (جمل مثبتة)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exZeroAff"></div>
+
+      <div class="sub-heading">
+        <span class="en">B. Negative Zero Conditional (جمل منفية)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exZeroNeg"></div>
+    </section>
+
+    <!-- RULE 2: FIRST CONDITIONAL -->
+    <section class="rule-card teal">
+      <div class="rule-header">
+        <h2>2. First Conditional (Specific Consequences / Future)</h2>
+        <span>الجملة الشرطية الأولى (نتائج محتملة في المستقبل)</span>
+      </div>
+
+      <div class="ar-explain">
+        نستخدم <strong>الجملة الشرطية الأولى (First Conditional)</strong> للتحدث عن <strong>نتيجة محددة ومحتملة جداً في المستقبل</strong> إذا حدث شرط معين الآن. فعل الشرط بعد <strong>If</strong> يكون في <strong>المضارع البسيط</strong>، وجواب الشرط يكون بـ <strong>will / won't + الفعل الأساسي</strong>.
+      </div>
+
+      <div class="formula-box">
+        <span class="tag-if">If</span> + Subject + <span class="tag-cond">Simple Present</span> , Subject + <span class="tag-will">will / won't + base verb</span><br/>
+        <span class="tag-will">Will</span> + Subject + <span class="tag-will">base verb</span> + <span class="tag-if">if</span> + Subject + <span class="tag-cond">Simple Present</span> ?
+      </div>
+
+      <div class="sub-heading">
+        <span class="en">A. Affirmative First Conditional (جمل مثبتة)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exFirstAff"></div>
+
+      <div class="sub-heading">
+        <span class="en">B. Negative First Conditional (جمل منفية)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exFirstNeg"></div>
+
+      <div class="sub-heading">
+        <span class="en">C. Questions with First Conditional (الأسئلة)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exFirstQ"></div>
+    </section>
+
+    <!-- RULE 3: A FEW / A LITTLE -->
+    <section class="rule-card gold">
+      <div class="rule-header">
+        <h2>3. Quantifiers: a few / a little</h2>
+        <span>أدوات الكمية: قليل من (معدود / غير معدود)</span>
+      </div>
+
+      <div class="ar-explain">
+        <ul>
+          <li>نستخدم <span class="tag-few">a few</span> بمعنى <strong>(قليل من)</strong> قبل <strong>الأسماء المعدودة الجمع (Countable Plural Nouns)</strong> التي يمكن عدّها بالأرقام مثل: <em>olives, eggs, strawberries, bananas</em>.</li>
+          <li>نستخدم <span class="tag-little">a little</span> بمعنى <strong>(قليل من)</strong> قبل <strong>الأسماء غير المعدودة (Uncountable Nouns)</strong> التي لا يمكن عدّها مثل: <em>milk, salt, pepper, jam, cereal, water</em>.</li>
+        </ul>
+      </div>
+
+      <table class="noun-table">
+        <thead>
+          <tr>
+            <th>a few + Countable Nouns (أسماء معدودة جمع)</th>
+            <th>a little + Uncountable Nouns (أسماء غير معدودة)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>olives, bananas, strawberries, eggs, apples, vegetables, slices</td>
+            <td>cereal, salt, milk, jam, pepper, honey, meat, water, mustard, garlic</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-heading">
+        <span class="en">A. Examples with a few (أمثلة مع المعدود)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exFew"></div>
+
+      <div class="sub-heading">
+        <span class="en">B. Examples with a little (أمثلة مع غير المعدود)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exLittle"></div>
+
+      <div class="sub-heading">
+        <span class="en">C. Both Together in One Sentence (كلاهما معاً)</span>
+        <span>5 أمثلة</span>
+      </div>
+      <div class="examples-list" id="exBoth"></div>
+    </section>
+
+    <!-- PRACTICE EXERCISES (No Difficulty Labels) -->
+    <div class="section-banner">
+      <span class="en">Grammar Practice Exercises (20 Questions)</span>
+      <span class="ar">تدريبات شاملة على القواعد &mdash; اضغط لإظهار الإجابة</span>
+    </div>
+
+    <div id="practiceContainer"></div>
+
+    <footer class="brand-footer">
+      <div><strong>Top Goal 3</strong> &bull; Unit 2: Lifestyles &mdash; Interactive Grammar Revision</div>
+      <div style="margin-top:6px;">
+        <strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) |
+        <strong>Title:</strong> Online English Teacher |
+        <strong>Phone:</strong> 01090570624
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SpeechEngine = {
+      voice: null,
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+          for (const name of preferred) {
+            const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us') && v.name.includes(name));
+            if (match) { this.voice = match; return; }
+          }
+          this.voice =
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us' && /natural|online|google/i.test(v.name)) ||
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us') ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-')) || null;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+      clean(raw) {
+        return String(raw || '')
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/\[cite:[^\]]*\]/gi, '')
+          .replace(/[\/|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      },
+      speak(rawText, rate = 0.95) {
+        if (!('speechSynthesis' in window)) return;
+        const text = this.clean(rawText);
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        if (this.voice) utter.voice = this.voice;
+        utter.rate = Math.min(1.05, Math.max(0.88, rate));
+        window.speechSynthesis.speak(utter);
+      }
+    };
+    SpeechEngine.init();
+
+    const EXAMPLES = {
+      exZeroAff: [
+        { html: `We <span class="tag-res">feel</span> better <span class="tag-if">if</span> we <span class="tag-cond">rest</span> well.`, ar: 'نشعر بتحسن إذا ارتحنا جيداً.' },
+        { html: `<span class="tag-if">If</span> patients <span class="tag-cond">rest</span> well, they <span class="tag-res">get</span> better quickly.`, ar: 'إذا ارتاح المرضى جيداً، يتحسنون بسرعة.' },
+        { html: `<span class="tag-if">If</span> we <span class="tag-cond">do</span> exercise, we <span class="tag-res">live</span> a healthier life.`, ar: 'إذا مارسنا الرياضة، نعيش حياة أكثر صحة.' },
+        { html: `<span class="tag-if">If</span> you <span class="tag-cond">eat</span> vegetables, you <span class="tag-res">run</span> faster.`, ar: 'إذا أكلت الخضروات، تجري أسرع.' },
+        { html: `<span class="tag-if">If</span> we <span class="tag-cond">hurt</span> ourselves, we <span class="tag-res">go</span> to the doctor.`, ar: 'إذا أذينا أنفسنا، نذهب إلى الطبيب.' }
+      ],
+      exZeroNeg: [
+        { html: `<span class="tag-if">If</span> we <span class="tag-cond">don't rest</span> well, we <span class="tag-res">get</span> better slowly.`, ar: 'إذا لم نرتح جيداً، نتحسن ببطء.' },
+        { html: `<span class="tag-if">If</span> you <span class="tag-cond">watch</span> TV before bed, you <span class="tag-res">don't sleep</span> well.`, ar: 'إذا شاهدت التلفاز قبل النوم، لا تنام جيداً.' },
+        { html: `You <span class="tag-res">get</span> tired <span class="tag-if">if</span> you <span class="tag-cond">don't eat</span> breakfast.`, ar: 'تشعر بالتعب إذا لم تتناول الفطور.' },
+        { html: `<span class="tag-if">If</span> children <span class="tag-cond">don't drink</span> water, they <span class="tag-res">feel</span> weak.`, ar: 'إذا لم يشرب الأطفال الماء، يشعرون بالضعف.' },
+        { html: `We <span class="tag-res">don't stay</span> healthy <span class="tag-if">if</span> we <span class="tag-cond">never exercise</span>.`, ar: 'لا نبقى أصحاء إذا لم نتمرن أبداً.' }
+      ],
+      exFirstAff: [
+        { html: `<span class="tag-if">If</span> you <span class="tag-cond">go</span> to the hospital, they <span class="tag-will">will give</span> you an X-ray.`, ar: 'إذا ذهبت إلى المستشفى، سيجرون لك أشعة سينية.' },
+        { html: `You <span class="tag-will">will need</span> to rest <span class="tag-if">if</span> your arm <span class="tag-cond">is</span> broken.`, ar: 'ستحتاج للراحة إذا كان ذراعك مكسوراً.' },
+        { html: `You <span class="tag-will">will pass</span> your exams <span class="tag-if">if</span> you <span class="tag-cond">study</span> hard.`, ar: 'ستنجح في امتحاناتك إذا ذاكرت بجد.' },
+        { html: `<span class="tag-if">If</span> you <span class="tag-cond">eat</span> breakfast, you <span class="tag-will">will have</span> more energy.`, ar: 'إذا تناولت الفطور، ستكون لديك طاقة أكبر.' },
+        { html: `<span class="tag-if">If</span> you <span class="tag-cond">fall</span> on your elbow, you <span class="tag-will">will break</span> it.`, ar: 'إذا سقطت على كوعك، ستكسره.' }
+      ],
+      exFirstNeg: [
+        { html: `<span class="tag-if">If</span> you <span class="tag-cond">don't rest</span>, you <span class="tag-will">won't get</span> well.`, ar: 'إذا لم ترتح، لن تتحسن.' },
+        { html: `I <span class="tag-will">won't go</span> to school <span class="tag-if">if</span> my arm <span class="tag-cond">is</span> broken.`, ar: 'لن أذهب إلى المدرسة إذا كان ذراعي مكسوراً.' },
+        { html: `<span class="tag-if">If</span> we <span class="tag-cond">don't leave</span> now, we <span class="tag-will">won't catch</span> the bus.`, ar: 'إذا لم نغادر الآن، لن نلحق بالحافلة.' },
+        { html: `She <span class="tag-will">won't feel</span> better <span class="tag-if">if</span> she <span class="tag-cond">doesn't take</span> her medicine.`, ar: 'لن تشعر بتحسن إذا لم تتناول دواءها.' },
+        { html: `<span class="tag-if">If</span> you <span class="tag-cond">don't study</span>, you <span class="tag-will">won't pass</span> the test.`, ar: 'إذا لم تذاكر، لن تنجح في الاختبار.' }
+      ],
+      exFirstQ: [
+        { html: `<span class="tag-if">If</span> I <span class="tag-cond">eat</span> another piece of candy, <span class="tag-will">will I feel</span> sick?`, ar: 'إذا أكلت قطعة حلوى أخرى، هل سأشعر بالغثيان؟' },
+        { html: `What <span class="tag-will">will happen</span> <span class="tag-if">if</span> I <span class="tag-cond">fall</span> on my elbow?`, ar: 'ماذا سيحدث إذا سقطت على كوعك؟' },
+        { html: `<span class="tag-will">Will you visit</span> me <span class="tag-if">if</span> I <span class="tag-cond">go</span> to the hospital?`, ar: 'هل ستزورني إذا ذهبت إلى المستشفى؟' },
+        { html: `<span class="tag-will">Will I get</span> sick <span class="tag-if">if</span> I <span class="tag-cond">eat</span> too much pizza?`, ar: 'هل سأمرض إذا أكلت الكثير من البيتزا؟' },
+        { html: `<span class="tag-will">Will we miss</span> the match <span class="tag-if">if</span> we <span class="tag-cond">leave</span> late?`, ar: 'هل ستفوتنا المباراة إذا غادرنا متأخرين؟' }
+      ],
+      exFew: [
+        { html: `Why don't we add <span class="tag-few">a few</span> <strong>olives</strong>?`, ar: 'لماذا لا نضيف القليل من الزيتون؟' },
+        { html: `The waiters let us try <span class="tag-few">a few</span> <strong>strawberries</strong>.`, ar: 'سمح لنا النادلون بتجربة بعض حبات الفراولة.' },
+        { html: `I went to the market and bought <span class="tag-few">a few</span> <strong>apples</strong>.`, ar: 'ذهبت إلى السوق واشتريت بعض التفاح.' },
+        { html: `We need <span class="tag-few">a few</span> <strong>eggs</strong> to make pancakes.`, ar: 'نحتاج إلى القليل من البيض لصنع الفطائر.' },
+        { html: `There are <span class="tag-few">a few</span> <strong>bananas</strong> on the table.`, ar: 'يوجد القليل من الموز على الطاولة.' }
+      ],
+      exLittle: [
+        { html: `Add <span class="tag-little">a little</span> <strong>milk</strong> to your cereal.`, ar: 'أضف القليل من الحليب إلى حبوب الإفطار.' },
+        { html: `I want <span class="tag-little">a little</span> <strong>strawberry jam</strong> on my bread.`, ar: 'أريد القليل من مربى الفراولة على خبزي.' },
+        { html: `Put <span class="tag-little">a little</span> <strong>salt</strong> and <strong>pepper</strong> on the eggs.`, ar: 'ضع القليل من الملح والفلفل على البيض.' },
+        { html: `We had soup with <span class="tag-little">a little</span> <strong>meat</strong>.`, ar: 'تناولنا شوربة مع القليل من اللحم.' },
+        { html: `Try the dessert with <span class="tag-little">a little</span> <strong>honey</strong>.`, ar: 'جرب الحلوى مع القليل من العسل.' }
+      ],
+      exBoth: [
+        { html: `Add <span class="tag-few">a few</span> <strong>strawberries</strong> and <span class="tag-little">a little</span> <strong>salt</strong>.`, ar: 'أضف بعض حبات الفراولة والقليل من الملح.' },
+        { html: `I bought <span class="tag-few">a few</span> <strong>olives</strong> and <span class="tag-little">a little</span> <strong>milk</strong>.`, ar: 'اشتريت بعض الزيتون والقليل من الحليب.' },
+        { html: `I like <span class="tag-little">a little</span> <strong>cereal</strong> with <span class="tag-few">a few</span> <strong>strawberries</strong>.`, ar: 'أحب القليل من الحبوب مع بعض حبات الفراولة.' },
+        { html: `We ate <span class="tag-few">a few</span> <strong>dough snacks</strong> with <span class="tag-little">a little</span> <strong>chocolate sauce</strong>.`, ar: 'أكلنا بعض قطع العجين مع القليل من صوص الشوكولاتة.' },
+        { html: `Put <span class="tag-few">a few</span> <strong>vegetables</strong> and <span class="tag-little">a little</span> <strong>garlic</strong> in the dish.`, ar: 'ضع بعض الخضروات والقليل من الثوم في الطبق.' }
+      ]
+    };
+
+    Object.entries(EXAMPLES).forEach(([id, list]) => {
+      const container = document.getElementById(id);
+      container.innerHTML = list.map((ex, i) => `
+        <div class="example-row">
+          <div class="example-text">
+            <div class="example-en">${i + 1}. ${ex.html}</div>
+            <div class="example-ar">${ex.ar}</div>
+          </div>
+          <button class="speak-btn" type="button" data-speak-html="${ex.html.replace(/"/g, '&quot;')}">🔊 Listen</button>
+        </div>
+      `).join('');
+    });
+
+    const PRACTICE = [
+      { type: 'MCQ', q: '1. If we _______ exercise, we live a healthier life.', opts: ['a) do', 'b) will do', 'c) did', 'd) doing'], ans: 'a) do', exp: 'حقيقة عامة (Zero Conditional): نستخدم المضارع البسيط بعد If.' },
+      { type: 'MCQ', q: '2. If you go to the hospital, they _______ you an X-ray.', opts: ['a) give', 'b) will give', 'c) gave', 'd) giving'], ans: 'b) will give', exp: 'نتيجة مستقبلية محتملة (First Conditional): will + الفعل الأساسي.' },
+      { type: 'MCQ', q: '3. Add _______ strawberries to your cereal.', opts: ['a) a little', 'b) a few', 'c) much', 'd) an'], ans: 'b) a few', exp: 'كلمة strawberries اسم معدود جمع، لذا نستخدم a few.' },
+      { type: 'MCQ', q: '4. Would you like _______ milk in your coffee?', opts: ['a) a few', 'b) many', 'c) a little', 'd) two'], ans: 'c) a little', exp: 'كلمة milk اسم غير معدود، لذا نستخدم a little.' },
+      { type: 'MCQ', q: '5. I won\'t go to school if my arm _______ broken.', opts: ['a) is', 'b) will be', 'c) are', 'd) was'], ans: 'a) is', exp: 'بعد if يأتي المضارع البسيط دائماً (is).' },
+      { type: 'MCQ', q: '6. We put _______ olives on the pizza.', opts: ['a) a little', 'b) a few', 'c) much', 'd) any'], ans: 'b) a few', exp: 'كلمة olives اسم معدود جمع، فنستخدم a few.' },
+      { type: 'MCQ', q: '7. Do you want _______ salt and pepper with your eggs?', opts: ['a) a few', 'b) a little', 'c) many', 'd) some few'], ans: 'b) a little', exp: 'الملح والفلفل (salt and pepper) أسماء غير معدودة.' },
+      { type: 'MCQ', q: '8. If patients rest well, they _______ better quickly.', opts: ['a) get', 'b) gets', 'c) got', 'd) getting'], ans: 'a) get', exp: 'الفاعل they جمع، فالفعل في المضارع البسيط يكون get بدون s.' },
+      { type: 'MCQ', q: '9. You _______ your exams if you study hard.', opts: ['a) pass', 'b) will pass', 'c) passed', 'd) passing'], ans: 'b) will pass', exp: 'جواب الشرط في الحالة الأولى يكون will pass.' },
+      { type: 'MCQ', q: '10. If you don\'t rest, you _______ get well.', opts: ['a) won\'t', 'b) don\'t', 'c) didn\'t', 'd) isn\'t'], ans: 'a) won\'t', exp: 'النفي في جواب الشرط للحالة الأولى هو won\'t + base verb.' },
+      { type: 'Fill in', q: '11. Complete with (a few) or (a little): I bought _______ jam and _______ eggs.', ans: 'a little jam and a few eggs.', exp: 'jam غير معدود (a little)، و eggs معدود جمع (a few).' },
+      { type: 'Fill in', q: '12. Complete with (a few) or (a little): Put _______ cereal in the bowl and add _______ bananas.', ans: 'a little cereal ... a few bananas.', exp: 'cereal غير معدود (a little)، و bananas معدود جمع (a few).' },
+      { type: 'Correct', q: '13. Correct the verb: If I eat another piece of candy, I (feel) sick tomorrow? (Make a question)', ans: 'If I eat another piece of candy, will I feel sick?', exp: 'نكوّن سؤالاً في الحالة الأولى باستخدام will I + الفعل الأساسي.' },
+      { type: 'Correct', q: '14. Correct the verb: If you (watch) TV before bed, you don\'t sleep well.', ans: 'watch', exp: 'حقيقة عامة (Zero Conditional) مع الفاعل you.' },
+      { type: 'Correct', q: '15. Correct the verb: If you eat breakfast, you (have) more energy for the match.', ans: 'will have', exp: 'نتيجة مستقبلية محددة (First Conditional).' },
+      { type: 'Do as shown', q: '16. Join using (if): (we / rest well) — (we / feel better). [Zero Conditional]', ans: 'If we rest well, we feel better. (Or: We feel better if we rest well.)', exp: 'كلا الجزأين في المضارع البسيط لأنها حقيقة عامة.' },
+      { type: 'Do as shown', q: '17. Join using (if): (you / go to sleep late) — (you / be tired). [First Conditional]', ans: 'If you go to sleep late, you will be tired.', exp: 'بعد if مضارع بسيط (go)، وجواب الشرط (will be).' },
+      { type: 'Do as shown', q: '18. Choose the correct word: There is (a few / a little) honey on the spoon.', ans: 'a little', exp: 'كلمة honey (عسل) غير معدودة.' },
+      { type: 'Do as shown', q: '19. Fix the mistake: She added a few milk to the pancake mix.', ans: 'She added a little milk to the pancake mix.', exp: 'milk غير معدود فلا نستخدم a few بل a little.' },
+      { type: 'Do as shown', q: '20. Write a question using (Will I ... if ...?): (miss the football match / leave late)', ans: 'Will I miss the football match if I leave late?', exp: 'نبدأ السؤال بـ Will I ثم الفعل الأساسي ثم if والمضارع البسيط.' }
+    ];
+
+    document.getElementById('practiceContainer').innerHTML = PRACTICE.map((item, idx) => `
+      <article class="q-card">
+        <div class="q-title"><span class="q-type">${item.type}</span>${item.q}</div>
+        ${item.opts ? `<div class="choices">${item.opts.map(o => `<div class="choice-item">${o}</div>`).join('')}</div>` : ''}
+        <button type="button" class="reveal-btn" data-target="ans-${idx}">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box" id="ans-${idx}">
+          <div class="answer-en">Answer: ${item.ans}</div>
+          <div class="answer-ar">${item.exp}</div>
+        </div>
+      </article>
+    `).join('');
+
+    document.addEventListener('click', (e) => {
+      const speakBtn = e.target.closest('button[data-speak-html]');
+      if (speakBtn) {
+        SpeechEngine.speak(speakBtn.getAttribute('data-speak-html'), 0.95);
+        return;
+      }
+      const revBtn = e.target.closest('.reveal-btn');
+      if (revBtn) {
+        const box = document.getElementById(revBtn.getAttribute('data-target'));
+        const shown = box.classList.toggle('show');
+        revBtn.textContent = shown ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+      }
+    });
+
+    let allShown = false;
+    document.getElementById('toggleAllBtn').addEventListener('click', (e) => {
+      allShown = !allShown;
+      document.querySelectorAll('.answer-box').forEach(box => box.classList.toggle('show', allShown));
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.textContent = allShown ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+      });
+      e.target.textContent = allShown ? 'إخفاء كل الإجابات / Hide All' : 'إظهار كل الإجابات / Show All';
+    });
+
+    document.getElementById('testVoiceBtn').addEventListener('click', () => {
+      SpeechEngine.speak('If you go to the hospital, they will give you an X-ray.', 0.95);
+    });
+  </script>
+</body>
+</html>

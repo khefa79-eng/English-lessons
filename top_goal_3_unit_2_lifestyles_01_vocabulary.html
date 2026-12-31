@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Goal 3 - Unit 2: Lifestyles | 01 Vocabulary</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142842;
+      --teal: #0f766e;
+      --teal-light: #e6f6f4;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Cairo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Repeating Diagonal Watermark */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Ctext x='20' y='140' transform='rotate(-22 260 130)' fill='%231e3a5f' font-family='Segoe UI, Arial, sans-serif' font-size='16' font-weight='700'%3EMrs. Kheffa El-Etriby | Online English Teacher | 01090570624%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Branding Header */
+    .brand-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 55%, var(--teal));
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 24px rgba(30, 58, 95, 0.18);
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .brand-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .teacher-badge strong { color: #fde68a; }
+
+    .unit-title-box h1 {
+      font-size: 26px;
+      margin-bottom: 4px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .unit-title-box p {
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-filter {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .btn-filter.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-voice {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-voice:hover { background: #b45309; }
+
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--teal); }
+
+    .section-banner {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin: 22px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-right: 6px solid var(--gold);
+    }
+
+    .section-banner .en-label {
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .section-banner .ar-label {
+      font-size: 15px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* Cards Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+    }
+
+    .vocab-card.food { border-top-color: var(--gold); }
+    .vocab-card.revision { border-top-color: #6366f1; }
+    .vocab-card.story { border-top-color: #0284c7; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .word-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .en-word {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .pos-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--teal-light);
+      color: var(--teal);
+      direction: ltr;
+    }
+
+    .vocab-card.food .pos-tag { background: var(--gold-light); color: #92400e; }
+    .vocab-card.revision .pos-tag { background: #e0e7ff; color: #3730a3; }
+    .vocab-card.story .pos-tag { background: #e0f2fe; color: #075985; }
+
+    .ar-meaning {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal);
+      direction: rtl;
+      text-align: right;
+      background: #f8fafc;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-right: 3px solid var(--gold);
+    }
+
+    .example-box {
+      direction: ltr;
+      text-align: left;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .example-en {
+      direction: ltr;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .example-ar {
+      direction: rtl;
+      text-align: right;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .audio-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .audio-btn:hover { background: var(--teal); }
+    .audio-btn.small {
+      align-self: flex-start;
+      background: var(--teal);
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    .audio-btn.small:hover { background: var(--navy); }
+
+    .voice-status {
+      font-size: 13px;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+      margin-top: -10px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+
+    /* Footer */
+    .brand-footer {
+      margin-top: 32px;
+      background: var(--navy-dark);
+      color: #e2e8f0;
+      border-top: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 22px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .brand-footer strong { color: #fde68a; }
+
+    @media (max-width: 640px) {
+      .unit-title-box h1 { font-size: 21px; }
+      .vocab-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="brand-top">
+        <div class="unit-title-box">
+          <h1>Top Goal 3 &bull; Unit 2: Lifestyles</h1>
+          <p>المراجعة السريعة للمفردات &mdash; Living a healthy life (حياة صحية)</p>
+        </div>
+        <div class="teacher-badge">
+          <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+          <div><strong>Title:</strong> Online English Teacher</div>
+          <div><strong>Phone:</strong> 01090570624</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-group" id="filterGroup">
+        <button class="btn btn-filter active" data-cat="all">الكل / All</button>
+        <button class="btn btn-filter" data-cat="health">الصحة والإصابات / Health</button>
+        <button class="btn btn-filter" data-cat="food">الطعام والمطبخ / Food</button>
+        <button class="btn btn-filter" data-cat="story">كلمات القراءة / Reading</button>
+        <button class="btn btn-filter" data-cat="revision">مراجعة / Revision</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن كلمة... / Search word..." />
+        <button class="btn btn-voice" id="testVoiceBtn" type="button">🔊 Test Voice</button>
+      </div>
+    </div>
+
+    <div class="voice-status" id="voiceStatus">Audio: Natural American English (en-US) ready.</div>
+
+    <main id="vocabContainer"></main>
+
+    <footer class="brand-footer">
+      <div><strong>Top Goal 3</strong> &bull; Unit 2: Lifestyles &mdash; Interactive Vocabulary Revision</div>
+      <div style="margin-top:6px;">
+        <strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) |
+        <strong>Title:</strong> Online English Teacher |
+        <strong>Phone:</strong> 01090570624
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Natural American English Speech Engine
+    const SpeechEngine = {
+      voice: null,
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const preferred = [
+            'Google US English', 'Microsoft Aria Online (Natural) - English (United States)',
+            'Microsoft Jenny Online (Natural) - English (United States)',
+            'Microsoft Guy Online (Natural) - English (United States)',
+            'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'
+          ];
+          for (const name of preferred) {
+            const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us') && v.name.includes(name));
+            if (match) { this.voice = match; return; }
+          }
+          this.voice =
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us' && /natural|online|google/i.test(v.name)) ||
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us') ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-')) ||
+            null;
+          const status = document.getElementById('voiceStatus');
+          if (status && this.voice) {
+            status.textContent = `Audio Voice: ${this.voice.name} (${this.voice.lang}) • Speed: 0.92x words / 0.95x sentences`;
+          }
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+      clean(raw) {
+        return String(raw || '')
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/\[cite:[^\]]*\]/gi, '')
+          .replace(/[\/|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      },
+      speak(rawText, rate = 0.95) {
+        if (!('speechSynthesis' in window)) {
+          alert('Your browser does not support Web Speech audio.');
+          return;
+        }
+        const text = this.clean(rawText);
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        if (this.voice) utter.voice = this.voice;
+        utter.rate = Math.min(1.05, Math.max(0.88, rate));
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+      }
+    };
+    SpeechEngine.init();
+
+    const VOCAB_SECTIONS = [
+      {
+        id: 'health',
+        enTitle: 'Part 1: Health, Body Parts & Injuries',
+        arTitle: 'الجزء الأول: الصحة وأجزاء الجسم والإصابات (صفحة 22 - 23)',
+        cardClass: 'health',
+        items: [
+          { en: 'bandage', pos: 'noun', ar: 'ضمادة طبية', exEn: 'Put a bandage on your cut.', exAr: 'ضع ضمادة على جرحك.' },
+          { en: 'break', pos: 'verb', ar: 'يكسر', exEn: 'Did I break my toe?', exAr: 'هل كسرت إصبع قدمي؟' },
+          { en: 'broken', pos: 'adjective', ar: 'مكسور', exEn: 'I think my arm is broken.', exAr: 'أعتقد أن ذراعي مكسور.' },
+          { en: 'burn', pos: 'verb', ar: 'يحرق / يحترق', exEn: 'I burned my hand on the barbecue.', exAr: 'حرقت يدي على الشواية.' },
+          { en: 'elbow', pos: 'noun', ar: 'كوع / مِرفق', exEn: 'Do not fall on your elbow.', exAr: 'لا تسقط على كوعك.' },
+          { en: 'fall over', pos: 'phrasal verb', ar: 'يسقط / يتعثر', exEn: 'I fell over and hurt my knee.', exAr: 'سقطت وأصبت ركبتي.' },
+          { en: 'finger', pos: 'noun', ar: 'إصبع اليد', exEn: 'I cut my finger with a knife.', exAr: 'جرحت إصبعي بالسكين.' },
+          { en: 'hand', pos: 'noun', ar: 'يد', exEn: 'Wash your hands with soap.', exAr: 'اغسل يديك بالصابون.' },
+          { en: 'knee', pos: 'noun', ar: 'ركبة', exEn: 'Mark hurt his knee in the game.', exAr: 'أصاب مارك ركبته في المباراة.' },
+          { en: 'knife', pos: 'noun', ar: 'سكين', exEn: 'We cut bread with a knife.', exAr: 'نحن نقطع الخبز بالسكين.' },
+          { en: 'medicine', pos: 'noun', ar: 'دواء', exEn: 'Buy some medicine from the pharmacy.', exAr: 'اشترِ بعض الدواء من الصيدلية.' },
+          { en: 'pharmacy', pos: 'noun', ar: 'صيدلية', exEn: 'Go to the pharmacy for a bandage.', exAr: 'اذهب إلى الصيدلية لشراء ضمادة.' },
+          { en: 'soap', pos: 'noun', ar: 'صابون', exEn: 'Remember to wash with soap and water.', exAr: 'تذكر أن تغسل بالصابون والماء.' },
+          { en: 'sore', pos: 'adjective', ar: 'مؤلم / ملتهب', exEn: 'My finger is really sore.', exAr: 'إصبعي يؤلمني حقاً.' },
+          { en: 'toe', pos: 'noun', ar: 'إصبع القدم', exEn: 'I hurt my toe playing football.', exAr: 'أصبت إصبع قدمي أثناء لعب كرة القدم.' }
+        ]
+      },
+      {
+        id: 'food',
+        enTitle: 'Part 2: Food & Kitchenware',
+        arTitle: 'الجزء الثاني: الطعام وأدوات المائدة (صفحة 28 - 29)',
+        cardClass: 'food',
+        items: [
+          { en: 'bread', pos: 'noun', ar: 'خبز', exEn: 'We eat bread for breakfast.', exAr: 'نحن نأكل الخبز على الفطور.' },
+          { en: 'cereal', pos: 'noun', ar: 'حبوب الإفطار', exEn: 'I eat cereal with a spoon.', exAr: 'أنا آكل حبوب الإفطار بالملعقة.' },
+          { en: 'egg', pos: 'noun', ar: 'بيضة', exEn: 'Do you want salt with your eggs?', exAr: 'هل تريد ملحاً مع بيضك؟' },
+          { en: 'fork', pos: 'noun', ar: 'شوكة', exEn: 'I use a fork to eat salad.', exAr: 'أستخدم الشوكة لأكل السلطة.' },
+          { en: 'jam', pos: 'noun', ar: 'مربى', exEn: 'I like a little strawberry jam.', exAr: 'أحب القليل من مربى الفراولة.' },
+          { en: 'milk', pos: 'noun', ar: 'حليب', exEn: 'Add a little milk to the bowl.', exAr: 'أضف القليل من الحليب إلى الوعاء.' },
+          { en: 'olive', pos: 'noun', ar: 'زيتون', exEn: 'I like a few olives on my pizza.', exAr: 'أحب بعض الزيتون على البيتزا.' },
+          { en: 'pepper', pos: 'noun', ar: 'فلفل', exEn: 'Pass me a little salt and pepper.', exAr: 'ناولني القليل من الملح والفلفل.' },
+          { en: 'pizza', pos: 'noun', ar: 'بيتزا', exEn: 'Let us make a special pizza.', exAr: 'هيا نصنع بيتزا مميزة.' },
+          { en: 'salt', pos: 'noun', ar: 'ملح', exEn: 'Too much salt is not healthy.', exAr: 'الكثير من الملح ليس صحياً.' },
+          { en: 'spoon', pos: 'noun', ar: 'ملعقة', exEn: 'I eat soup with a spoon.', exAr: 'أنا آكل الشوربة بالملعقة.' },
+          { en: 'strawberry', pos: 'noun', ar: 'فراولة', exEn: 'Try a few fresh strawberries.', exAr: 'جرب القليل من الفراولة الطازجة.' }
+        ]
+      },
+      {
+        id: 'revision',
+        enTitle: 'Part 3: Revision Words',
+        arTitle: 'الجزء الثالث: كلمات المراجعة الأساسية في الوحدة',
+        cardClass: 'revision',
+        items: [
+          { en: 'cut', pos: 'verb / noun', ar: 'يقطع / يجرح / جرح', exEn: 'I cut my finger today.', exAr: 'جرحت إصبعي اليوم.' },
+          { en: 'restaurant', pos: 'noun', ar: 'مطعم', exEn: 'We ate at a famous restaurant.', exAr: 'أكلنا في مطعم مشهور.' },
+          { en: 'X-ray', pos: 'noun', ar: 'أشعة سينية', exEn: 'They will give you an X-ray.', exAr: 'سيجرون لك أشعة سينية.' }
+        ]
+      },
+      {
+        id: 'story',
+        enTitle: 'Part 4: Story, Reading & Exposure Words',
+        arTitle: 'الجزء الرابع: كلمات القصة والقراءة والدروس المتكاملة',
+        cardClass: 'story',
+        items: [
+          { en: 'delicious', pos: 'adjective', ar: 'لذيذ', exEn: 'Those pancakes look delicious!', exAr: 'تلك الفطائر تبدو لذيذة!' },
+          { en: 'ingredients', pos: 'noun', ar: 'مكونات الطعام', exEn: 'We added healthy ingredients.', exAr: 'أضفنا مكونات صحية.' },
+          { en: 'energy', pos: 'noun', ar: 'طاقة', exEn: 'Breakfast gives us lots of energy.', exAr: 'الفطور يمنحنا الكثير من الطاقة.' },
+          { en: 'flavor', pos: 'noun', ar: 'نكهة / طعم', exEn: 'They added spices for extra flavor.', exAr: 'أضافوا توابل لنكهة إضافية.' },
+          { en: 'nutritionist', pos: 'noun', ar: 'أخصائي تغذية', exEn: 'Doctor Garcia is a nutritionist.', exAr: 'الدكتورة غارسيا أخصائية تغذية.' },
+          { en: 'varied diet', pos: 'noun phrase', ar: 'نظام غذائي متنوع', exEn: 'Healthy people eat a varied diet.', exAr: 'الأشخاص الأصحاء يتناولون غذاءً متنوعاً.' },
+          { en: 'exercise', pos: 'verb / noun', ar: 'يتمرن / تمرين', exEn: 'It is important to eat well and exercise.', exAr: 'من المهم أن نأكل جيداً ونتمرن.' },
+          { en: 'tasty', pos: 'adjective', ar: 'لذيذ / شهي', exEn: 'Some dishes were really tasty.', exAr: 'بعض الأطباق كانت لذيذة جداً.' },
+          { en: 'cook', pos: 'verb / noun', ar: 'يطبخ / طاهٍ', exEn: 'I asked to meet the cook.', exAr: 'طلبت أن أقابل الطاهي.' },
+          { en: 'waiter', pos: 'noun', ar: 'نادل في مطعم', exEn: 'The waiters gave us strawberries.', exAr: 'أعطانا النادلون فراولة.' },
+          { en: 'dessert', pos: 'noun', ar: 'حلوى بعد الطعام', exEn: 'We went looking for dessert.', exAr: 'ذهبنا للبحث عن حلوى.' },
+          { en: 'dates', pos: 'noun', ar: 'تمور', exEn: 'Saudi Arabia grows many dates every year.', exAr: 'تنتج المملكة العربية السعودية الكثير من التمور كل عام.' }
+        ]
+      }
+    ];
+
+    function renderVocab(filterCat = 'all', searchTerm = '') {
+      const container = document.getElementById('vocabContainer');
+      const term = searchTerm.trim().toLowerCase();
+      let html = '';
+
+      VOCAB_SECTIONS.forEach(sec => {
+        if (filterCat !== 'all' && sec.id !== filterCat) return;
+        const filtered = sec.items.filter(item =>
+          !term ||
+          item.en.toLowerCase().includes(term) ||
+          item.ar.includes(term) ||
+          item.exEn.toLowerCase().includes(term)
+        );
+        if (!filtered.length) return;
+
+        html += `
+          <section>
+            <div class="section-banner">
+              <span class="en-label">${sec.enTitle} (${filtered.length})</span>
+              <span class="ar-label">${sec.arTitle}</span>
+            </div>
+            <div class="vocab-grid">
+              ${filtered.map(item => `
+                <article class="vocab-card ${sec.cardClass}">
+                  <div class="card-top">
+                    <div class="word-main">
+                      <span class="en-word">${item.en}</span>
+                      <span class="pos-tag">${item.pos}</span>
+                    </div>
+                    <button type="button" class="audio-btn" data-speak="${item.en}" data-rate="0.92">🔊 Word</button>
+                  </div>
+                  <div class="ar-meaning">${item.ar}</div>
+                  <div class="example-box">
+                    <div class="example-en">${item.exEn}</div>
+                    <div class="example-ar">${item.exAr}</div>
+                    <button type="button" class="audio-btn small" data-speak="${item.exEn}" data-rate="0.95">▶ Listen Sentence</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html || `<p style="text-align:center; padding:30px; color:#64748b;">لا توجد كلمات مطابقة للبحث / No matching words found.</p>`;
+    }
+
+    document.getElementById('vocabContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-speak]');
+      if (!btn) return;
+      const text = btn.getAttribute('data-speak');
+      const rate = parseFloat(btn.getAttribute('data-rate') || '0.95');
+      SpeechEngine.speak(text, rate);
+    });
+
+    let activeCat = 'all';
+    document.getElementById('filterGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-filter');
+      if (!btn) return;
+      document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat');
+      renderVocab(activeCat, document.getElementById('searchInput').value);
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      renderVocab(activeCat, e.target.value);
+    });
+
+    document.getElementById('testVoiceBtn').addEventListener('click', () => {
+      SpeechEngine.speak('Hello! Welcome to Top Goal 3, Unit 2: Lifestyles.', 0.95);
+    });
+
+    renderVocab();
+  </script>
+</body>
+</html>

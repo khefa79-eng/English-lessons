@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 13: What Are You Going to Wear There? | Comprehensive Exam</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; }
+  .tb-btn { border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.86rem; cursor: pointer; color: #fff; }
+  .btn-show { background: var(--teal); }
+  .btn-hide { background: var(--gold); }
+  .btn-print { background: var(--navy); }
+
+  .sec-card { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
+  .sec-card.teal { border-top-color: var(--teal); }
+  .sec-card.gold { border-top-color: var(--gold); }
+  .sec-card h2 { font-size: 1.18rem; color: var(--navy-dark); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0; }
+
+  .passage { direction: ltr; text-align: left; background: #f8fafc; border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; font-size: 0.98rem; color: #1e293b; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 14px; margin-bottom: 9px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 5px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.91rem; color: #334155; margin-bottom: 7px; }
+  .q-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ans { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .btn-aud { background: var(--teal); color: #fff; border: none; border-radius: 7px; padding: 5px 11px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 7px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 7px 11px; border-radius: 7px; font-size: 0.89rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+  @media print { .toolbar, .btn-aud, .btn-ans { display: none !important; } .ans-box { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 13: Comprehensive Exam (36 Questions)</h1>
+      <p>اختبار شامل على الوحدة الثالثة عشرة: الملابس والألوان، المستقبل بـ <span dir="ltr">going to</span>، قطعة فهم، ومراجعة سريعة بإجابات مخفية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="font-weight:700;color:var(--navy);">إجمالي الأسئلة: 36 سؤالًا</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="tb-btn btn-show" onclick="setAll(true)">إظهار جميع الإجابات</button>
+      <button class="tb-btn btn-hide" onclick="setAll(false)">إخفاء جميع الإجابات</button>
+      <button class="tb-btn btn-print" onclick="window.print()">🖨 طباعة الاختبار</button>
+    </div>
+  </div>
+
+  <section class="sec-card">
+    <h2>Section A: Vocabulary — Clothes &amp; Colors (10 Questions)</h2>
+    <div id="secA"></div>
+  </section>
+
+  <section class="sec-card teal">
+    <h2>Section B: Grammar — Future (be + going to) &amp; Arrangements (12 Questions)</h2>
+    <div id="secB"></div>
+  </section>
+
+  <section class="sec-card gold">
+    <h2>Section C: Reading Comprehension — Reem's Trip (8 Questions)</h2>
+    <div class="passage">
+      Next week, Reem and her family are going to travel to Taif. Before the trip, Reem is going to pack her suitcase tonight. Because the weather in Taif is cool in the evening, she is going to take a warm gray sweater and a blue jacket. She is also packing comfortable white sneakers for walking in the parks. She isn't going to take boots because it isn't going to snow. Reem is very excited about the trip!
+    </div>
+    <button class="btn-aud" style="margin-bottom:12px;" onclick="speakPassage()">🔊 الاستماع للقطعة كاملة</button>
+    <div id="secC"></div>
+  </section>
+
+  <section class="sec-card">
+    <h2>Section D: Quick Check — Fix &amp; Reorder (6 Questions)</h2>
+    <div id="secD"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 13: What Are You Going to Wear There? (Comprehensive Exam)
+  </footer>
+</div>
+
+<script>
+const secA = [
+  { q: "1. I am going to ___ my suitcase tonight.", o: "A) pack  B) wear  C) drive  D) fly", a: "A) pack" },
+  { q: "2. Wear a warm ___ when it is very cold.", o: "A) sandals  B) sunglasses  C) coat  D) T-shirt", a: "C) coat" },
+  { q: "3. People wear ___ on the beach in summer.", o: "A) boots  B) sandals  C) heavy coats  D) scarves", a: "B) sandals" },
+  { q: "4. Bring your ___ to protect your eyes from the sun.", o: "A) socks  B) sunglasses  C) pants  D) suit", a: "B) sunglasses" },
+  { q: "5. Comfortable ___ are best for walking all day.", o: "A) sneakers  B) ties  C) hats  D) scarves", a: "A) sneakers" },
+  { q: "6. He wears a clean white ___ on Friday.", o: "A) dress  B) thobe  C) skirt  D) boot", a: "B) thobe" },
+  { q: "7. My dad wears a gray ___ to important meetings.", o: "A) shorts  B) suit  C) sandals  D) T-shirt", a: "B) suit" },
+  { q: "8. She wrapped a red ___ around her neck.", o: "A) shoe  B) scarf  C) sock  D) hat", a: "B) scarf" },
+  { q: "9. Always check the weather ___ before you travel.", o: "A) suitcase  B) forecast  C) shirt  D) color", a: "B) forecast" },
+  { q: "10. White, black, blue, and green are ___.", o: "A) sports  B) colors  C) places  D) jobs", a: "B) colors" }
+];
+
+const secB = [
+  { q: "11. I ___ going to buy a new T-shirt.", o: "A) am  B) is  C) are  D) be", a: "A) am" },
+  { q: "12. He ___ going to wear his blue jeans.", o: "A) am  B) is  C) are  D) do", a: "B) is" },
+  { q: "13. They are going to ___ to Riyadh tomorrow.", o: "A) travel  B) travels  C) traveling  D) traveled", a: "A) travel" },
+  { q: "14. We ___ going to take umbrellas today.", o: "A) isn't  B) aren't  C) am not  D) don't", a: "B) aren't" },
+  { q: "15. ___ she going to pack a sweater? — Yes, she is.", o: "A) Are  B) Am  C) Is  D) Does", a: "C) Is" },
+  { q: "16. What are you going to ___ at the party?", o: "A) wear  B) wears  C) wearing  D) wore", a: "A) wear" },
+  { q: "17. Are you going to travel tomorrow? — No, ___.", o: "A) I'm not  B) I don't  C) I aren't  D) he isn't", a: "A) I'm not" },
+  { q: "18. We are flying to Abha ___ week.", o: "A) last  B) yesterday  C) next  D) ago", a: "C) next" },
+  { q: "19. She is ___ her suitcase tonight.", o: "A) pack  B) packs  C) packing  D) packed", a: "C) packing" },
+  { q: "20. I'm going to buy boots ___.", o: "A) yesterday  B) last month  C) tomorrow  D) ago", a: "C) tomorrow" },
+  { q: "21. Is Omar going to wear a tie? — Yes, ___.", o: "A) he is  B) he does  C) he can  D) I am", a: "A) he is" },
+  { q: "22. They ___ going to visit the museum this weekend.", o: "A) is  B) are  C) am  D) be", a: "B) are" }
+];
+
+const secC = [
+  { q: "23. Where are Reem and her family going to travel?", o: "A) To Jeddah  B) To Taif  C) To AlUla  D) To Abha", a: "B) To Taif" },
+  { q: "24. When is Reem going to pack her suitcase?", o: "A) Tomorrow  B) Next week  C) Tonight  D) Yesterday", a: "C) Tonight" },
+  { q: "25. What is the weather like in Taif in the evening?", o: "A) Hot  B) Cool  C) Snowy  D) Rainy", a: "B) Cool" },
+  { q: "26. What color is Reem's sweater?", o: "A) Blue  B) White  C) Gray  D) Red", a: "C) Gray" },
+  { q: "27. What color is her jacket?", o: "A) Gray  B) Blue  C) Green  D) Black", a: "B) Blue" },
+  { q: "28. What shoes is she packing for walking?", o: "A) Boots  B) Sandals  C) White sneakers  D) Black shoes", a: "C) White sneakers" },
+  { q: "29. True or False: Reem is going to take boots.", o: "A) True  B) False", a: "B) False" },
+  { q: "30. How does Reem feel about the trip?", o: "A) Bored  B) Tired  C) Very excited  D) Sad", a: "C) Very excited" }
+];
+
+const secD = [
+  { q: "31. Fix: He are going to wear a red shirt.", o: "صحح الخطأ", a: "He is going to wear a red shirt." },
+  { q: "32. Fix: We are going to buying new shoes.", o: "صحح الخطأ", a: "We are going to buy new shoes." },
+  { q: "33. Fix: I going to travel next month.", o: "صحح الخطأ", a: "I am going to travel next month." },
+  { q: "34. Reorder: going to / What / wear / you / are / ?", o: "رتب الكلمات", a: "What are you going to wear?" },
+  { q: "35. Reorder: pack / tonight / my suitcase / I'm going to / .", o: "رتب الكلمات", a: "I'm going to pack my suitcase tonight." },
+  { q: "36. Short answer: Are they going to fly tomorrow? (Yes)", o: "اكتب إجابة قصيرة", a: "Yes, they are." }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g, " ").replace(/___/g, "blank").trim());
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function speakPassage() {
+  speak(document.querySelector(".passage").innerText, 0.95);
+}
+function renderSec(id, items) {
+  document.getElementById(id).innerHTML = items.map((item, i) => `
+    <div class="q-card">
+      <div class="q-en">${item.q}</div>
+      <div class="q-opts">${item.o}</div>
+      <div class="q-actions">
+        <button class="btn-ans" onclick="document.getElementById('${id}-a-${i}').classList.toggle('show')">إظهار الإجابة</button>
+        <button class="btn-aud" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*/,""))}, 0.95)'>🔊 نطق</button>
+      </div>
+      <div class="ans-box" id="${id}-a-${i}">الإجابة النموذجية: <span class="ans-en">${item.a}</span></div>
+    </div>
+  `).join("");
+}
+renderSec("secA", secA);
+renderSec("secB", secB);
+renderSec("secC", secC);
+renderSec("secD", secD);
+function setAll(show) {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

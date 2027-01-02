@@ -42,20 +42,19 @@ fetch(api)
   .then(data => {
     const files = (data.tree || []).filter(f =>
       f.type === "blob" &&
-      !f.path.toLowerCase().endsWith("/index.html") &&
-      f.path.toLowerCase() !== "index.html"
+      f.path.includes("/") &&
+      !f.path.toLowerCase().endsWith("/index.html")
     );
     list.style.textAlign = "right";
     count.textContent = "إجمالي كل الملفات: " + files.length;
     if (!files.length) { list.textContent = "لا توجد ملفات حالياً."; return; }
 
-    // ترتيب على مستويين: فولدر رئيسي ← فولدر فرعي (وحدة)
     const tree = {};
     files.forEach(f => {
       const parts = f.path.split("/");
-      const main = parts.length > 1 ? parts[0] : "ملفات رئيسية";
+      const main = parts[0];
       const sub = parts.length > 2 ? parts[1] : "_root";
-      const name = parts.length > 2 ? parts.slice(2).join(" / ") : (parts.length > 1 ? parts[1] : parts[0]);
+      const name = parts.length > 2 ? parts.slice(2).join(" / ") : parts[1];
       if (!tree[main]) tree[main] = {};
       if (!tree[main][sub]) tree[main][sub] = [];
       tree[main][sub].push({ path: f.path, name });

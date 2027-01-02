@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 Reading — Top Goal 3 | Mrs. Kheffa El-Etriby</title>
+  <style>
+    
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #0f4c81;
+    --primary-dark: #093256;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --violet: #7c3aed;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success-bg: #ecfdf5;
+    --success-bd: #10b981;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Repeating Diagonal Watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+    opacity: 0.055;
+  }
+  .watermark-grid {
+    position: absolute;
+    width: 220%;
+    height: 220%;
+    top: -60%;
+    left: -60%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(360px, 1fr));
+    gap: 72px;
+    transform: rotate(-28deg);
+  }
+  .watermark-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f4c81;
+    white-space: nowrap;
+    user-select: none;
+    text-align: center;
+  }
+
+  /* Header & Navigation */
+  .top-header {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--teal) 100%);
+    color: #fff;
+    padding: 18px 20px 26px;
+    box-shadow: 0 6px 22px rgba(9, 50, 86, 0.22);
+  }
+  .brand-bar {
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 12px 16px;
+    backdrop-filter: blur(6px);
+  }
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .brand-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-name-en {
+    font-size: 1.15rem;
+    font-weight: 800;
+    direction: ltr;
+  }
+  .brand-name-ar {
+    font-size: 1.05rem;
+    font-weight: 700;
+    direction: rtl;
+    color: #fde68a;
+  }
+  .brand-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    margin-top: 2px;
+  }
+  .voice-status {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(110, 231, 183, 0.5);
+    color: #ecfdf5;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    direction: ltr;
+  }
+
+  .top-nav {
+    max-width: 1120px;
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .nav-btn {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
+  }
+  .nav-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .en-inline { direction: ltr; }
+  .ar-inline { direction: rtl; font-size: 0.88rem; }
+
+  .page-banner {
+    max-width: 1120px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .en-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .ar-subtitle {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 1120px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+  }
+
+  /* Audio / Reveal Buttons */
+  .audio-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    direction: ltr;
+  }
+  .audio-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .audio-btn:active { transform: scale(0.98); }
+  .btn-word { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+  .btn-sent { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+
+  .reveal-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .reveal-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .answer-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: var(--success-bg);
+    border-right: 4px solid var(--success-bd);
+    border-left: 4px solid var(--success-bd);
+    color: #064e3b;
+  }
+  .answer-box.open { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Footer */
+  .bottom-footer {
+    position: relative;
+    z-index: 10;
+    background: var(--primary-dark);
+    color: #e2e8f0;
+    padding: 18px 20px;
+    margin-top: 40px;
+    border-top: 4px solid var(--accent);
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 640px) {
+    .brand-bar { padding: 10px 12px; }
+    .container { padding: 0 12px; margin-top: 18px; }
+  }
+
+    .player-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-right: 5px solid var(--teal);
+    }
+    .player-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ctrl-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-play { background: #10b981; color: #fff; }
+    .btn-pause { background: #f59e0b; color: #fff; }
+    .btn-resume { background: #0284c7; color: #fff; }
+
+    .word-inspector {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .insp-en { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); direction: ltr; }
+    .insp-ar { font-size: 1.15rem; font-weight: 700; color: var(--teal); direction: rtl; }
+
+    .passage-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .para-block { margin-bottom: 18px; }
+    .para-heading {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.2rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    .para-text { font-size: 1.06rem; line-height: 1.9; margin: 0; }
+    .click-word {
+      cursor: pointer;
+      padding: 1px 3px;
+      border-radius: 5px;
+      transition: background 0.15s ease;
+    }
+    .click-word:hover { background: #fef08a; }
+    .sent-span.active-sent {
+      background: #fef9c3;
+      border-radius: 6px;
+      padding: 2px 4px;
+      box-shadow: 0 0 0 2px #fde047;
+    }
+
+    .rq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .rq-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+    .rq-num { font-size: 0.85rem; font-weight: 800; color: var(--muted); }
+    .rq-q { font-weight: 800; font-size: 1.03rem; margin: 4px 0 8px; color: var(--primary-dark); }
+    .rq-opts { font-size: 0.92rem; color: #334155; }
+  </style>
+</head>
+<body>
+  
+    <div class="watermark-layer" aria-hidden="true">
+      <div class="watermark-grid" id="watermarkGrid"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-avatar">🦁</div>
+          <div>
+            <div class="brand-name-row">
+              <span class="brand-name-en">Mrs. Kheffa El-Etriby</span>
+              <span class="brand-name-ar">(أ. خفه الاتربي)</span>
+            </div>
+            <div class="brand-meta">
+              <span>🎓 Online English Teacher</span>
+              <span>•</span>
+              <span dir="ltr">📞 01090570624</span>
+              <span>•</span>
+              <span>Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</span>
+            </div>
+          </div>
+        </div>
+        <div class="voice-status" id="voiceStatus">🔊 Ready (en-US)</div>
+      </div>
+
+      <nav class="top-nav" aria-label="Revision Sections">
+        <a href="01-Vocabulary.html" class="nav-btn"><span class="en-inline">01 • Vocabulary</span><span class="ar-inline">الكلمات</span></a>
+<a href="02-Grammar.html" class="nav-btn"><span class="en-inline">02 • Grammar</span><span class="ar-inline">القواعد</span></a>
+<a href="03-Reading.html" class="nav-btn active"><span class="en-inline">03 • Reading</span><span class="ar-inline">القراءة</span></a>
+<a href="04-Comprehensive-Exam.html" class="nav-btn"><span class="en-inline">04 • Unit Exam</span><span class="ar-inline">الاختبار الشامل</span></a>
+
+      </nav>
+
+      <div class="page-banner">
+        <h1 class="en-title" dir="ltr">Unit 1: Living Things — Different Animal Environments</h1>
+        <p class="ar-subtitle" dir="rtl">اضغط على أي كلمة لسماع نطقها وترجمتها بالعربية، أو استخدم مشغل القراءة الكامل مع 10 أسئلة</p>
+      </div>
+    </header>
+    
+
+  <main class="container">
+    <div class="player-card">
+      <div>
+        <strong dir="ltr">🎧 Full Passage Audio Player</strong>
+        <div id="playerProgress" style="font-size:0.88rem; color:var(--muted);">Sentence 0 / 12</div>
+      </div>
+      <div class="player-controls">
+        <button class="ctrl-btn btn-play" onclick="playPassageFromStart()">▶ Play</button>
+        <button class="ctrl-btn btn-pause" onclick="pausePassage()">⏸ Pause</button>
+        <button class="ctrl-btn btn-resume" onclick="resumePassage()">⏯ Resume</button>
+      </div>
+    </div>
+
+    <div class="word-inspector">
+      <span class="insp-en" id="inspWord">Click any word in the passage</span>
+      <span class="insp-ar" id="inspMeaning">اضغط على أي كلمة لمعرفة معناها</span>
+    </div>
+
+    <article class="passage-box">
+      <h2 class="rule-title-en" style="margin-bottom:14px;">Different Animal Environments</h2>
+      
+    <div class="para-block">
+      <h3 class="para-heading" dir="ltr">Water-based</h3>
+      <p class="para-text" dir="ltr"><span class="sent-span" id="sent-0"><span class="click-word" onclick="onWordClick('Some', 'بعض')">Some</span> <span class="click-word" onclick="onWordClick('animals', 'الحيوانات')">animals,</span> <span class="click-word" onclick="onWordClick('like', 'مثل')">like</span> <span class="click-word" onclick="onWordClick('the', 'الـ')">the</span> <span class="click-word" onclick="onWordClick('shark', 'سمكة القرش')">shark,</span> <span class="click-word" onclick="onWordClick('octopus', 'الأخطبوط')">octopus,</span> <span class="click-word" onclick="onWordClick('or', 'أو')">or</span> <span class="click-word" onclick="onWordClick('fish', 'الأسماك')">fish,</span> <span class="click-word" onclick="onWordClick('live', 'تعيش')">live</span> <span class="click-word" onclick="onWordClick('in', 'في')">in</span> <span class="click-word" onclick="onWordClick('the', 'الـ')">the</span> <span class="click-word" onclick="onWordClick('ocean', 'المحيط')">ocean.</span></span> <span class="sent-span" id="sent-1"><span class="click-word" onclick="onWordClick('That\'s', 'ذلك هو')">That's</span> <span class="click-word" onclick="onWordClick('where', 'أين / حيث')">where</span> <span class="click-word" onclick="onWordClick('the', 'الـ')">the</span> <span class="click-word" onclick="onWordClick('water', 'الماء')">water</span> <span class="click-word" onclick="onWordClick('is', 'يكون')">is</span> <span class="click-word" onclick="onWordClick('most', 'الأكثر')">most</span> <span class="click-word" onclick="onWordClick('salty', 'مالحاً')">salty</span> <span class="click-word" onclick="onWordClick('and', 'و')">and</span> <span class="click-word" onclick="onWordClick('cold', 'بارداً')">cold.</span></span> <span class="sent-span" id="sent-2"><span class="click-word" onclick="onWordClick('These', 'هذه')">These</span> <span class="click-word" onclick="onWordClick('animals', 'الحيوانات')">animals</span> <span class="click-word" onclick="onWordClick('can', 'يمكنها')">can</span> <span class="click-word" onclick="onWordClick('breathe', 'تتنفس')">breathe</span> <span class="click-word" onclick="onWordClick('underwater', 'تحت الماء')">underwater!</span></span> <span class="sent-span" id="sent-3"><span class="click-word" onclick="onWordClick('Many', 'العديد من')">Many</span> <span class="click-word" onclick="onWordClick('fish', 'الأسماك')">fish</span> <span class="click-word" onclick="onWordClick('are', 'تكون / تُـ')">are</span> <span class="click-word" onclick="onWordClick('eaten', 'تُؤكل')">eaten</span> <span class="click-word" onclick="onWordClick('by', 'بواسطة')">by</span> <span class="click-word" onclick="onWordClick('sharks', 'أسماك القرش')">sharks</span> <span class="click-word" onclick="onWordClick('deep', 'عميقاً')">deep</span> <span class="click-word" onclick="onWordClick('underwater', 'تحت الماء')">underwater.</span></span> <span class="sent-span" id="sent-4"><span class="click-word" onclick="onWordClick('Others', 'آخرون')">Others</span> <span class="click-word" onclick="onWordClick('live', 'تعيش')">live</span> <span class="click-word" onclick="onWordClick('in', 'في')">in</span> <span class="click-word" onclick="onWordClick('rivers', 'الأنهار')">rivers,</span> <span class="click-word" onclick="onWordClick('which', 'التي / وهو ما')">which</span> <span class="click-word" onclick="onWordClick('is', 'يكون')">is</span> <span class="click-word" onclick="onWordClick('where', 'أين / حيث')">where</span> <span class="click-word" onclick="onWordClick('many', 'العديد من')">many</span> <span class="click-word" onclick="onWordClick('small', 'صغيرة')">small</span> <span class="click-word" onclick="onWordClick('fish', 'الأسماك')">fish</span> <span class="click-word" onclick="onWordClick('are', 'تكون / تُـ')">are</span> <span class="click-word" onclick="onWordClick('found', 'تُوجد')">found,</span> <span class="click-word" onclick="onWordClick('or', 'أو')">or</span> <span class="click-word" onclick="onWordClick('in', 'في')">in</span> <span class="click-word" onclick="onWordClick('ponds', 'البرك')">ponds</span> <span class="click-word" onclick="onWordClick('and', 'و')">and</span> <span class="click-word" onclick="onWordClick('lakes', 'البحيرات')">lakes.</span></span> <span class="sent-span" id="sent-5"><span class="click-word" onclick="onWordClick('Swans', 'البجع')">Swans</span> <span class="click-word" onclick="onWordClick('don\'t', 'لا')">don't</span> <span class="click-word" onclick="onWordClick('breathe', 'تتنفس')">breathe</span> <span class="click-word" onclick="onWordClick('underwater', 'تحت الماء')">underwater,</span> <span class="click-word" onclick="onWordClick('but', 'لكن')">but</span> <span class="click-word" onclick="onWordClick('they', 'هم / هي')">they</span> <span class="click-word" onclick="onWordClick('swim', 'تسبح')">swim</span> <span class="click-word" onclick="onWordClick('on', 'على')">on</span> <span class="click-word" onclick="onWordClick('top', 'سطح')">top</span> <span class="click-word" onclick="onWordClick('of', 'من')">of</span> <span class="click-word" onclick="onWordClick('it', 'هو / لها')">it.</span></span></p>
+    </div>
+    
+    <div class="para-block">
+      <h3 class="para-heading" dir="ltr">Desert-based</h3>
+      <p class="para-text" dir="ltr"><span class="sent-span" id="sent-6"><span class="click-word" onclick="onWordClick('The', 'الـ')">The</span> <span class="click-word" onclick="onWordClick('desert', 'الصحراء')">desert</span> <span class="click-word" onclick="onWordClick('is', 'يكون')">is</span> <span class="click-word" onclick="onWordClick('where', 'أين / حيث')">where</span> <span class="click-word" onclick="onWordClick('the', 'الـ')">the</span> <span class="click-word" onclick="onWordClick('sun', 'الشمس')">sun</span> <span class="click-word" onclick="onWordClick('is', 'يكون')">is</span> <span class="click-word" onclick="onWordClick('really', 'حقاً')">really</span> <span class="click-word" onclick="onWordClick('hot', 'حارة')">hot</span> <span class="click-word" onclick="onWordClick('and', 'و')">and</span> <span class="click-word" onclick="onWordClick('there', 'هناك')">there</span> <span class="click-word" onclick="onWordClick('isn\'t', 'لا يوجد')">isn't</span> <span class="click-word" onclick="onWordClick('much', 'كثير من')">much</span> <span class="click-word" onclick="onWordClick('rain', 'مطر')">rain,</span> <span class="click-word" onclick="onWordClick('so', 'لذلك')">so</span> <span class="click-word" onclick="onWordClick('not', 'ليس')">not</span> <span class="click-word" onclick="onWordClick('all', 'كل')">all</span> <span class="click-word" onclick="onWordClick('animals', 'الحيوانات')">animals</span> <span class="click-word" onclick="onWordClick('can', 'يمكنها')">can</span> <span class="click-word" onclick="onWordClick('have', 'تمتلك / يكون لها')">have</span> <span class="click-word" onclick="onWordClick('their', 'موطنها / خاصتها')">their</span> <span class="click-word" onclick="onWordClick('home', 'موطن / منزل')">home</span> <span class="click-word" onclick="onWordClick('there', 'هناك')">there.</span></span> <span class="sent-span" id="sent-7"><span class="click-word" onclick="onWordClick('Camels', 'الجمال')">Camels,</span> <span class="click-word" onclick="onWordClick('snakes', 'الثعابين')">snakes,</span> <span class="click-word" onclick="onWordClick('and', 'و')">and</span> <span class="click-word" onclick="onWordClick('tortoises', 'السلاحف البرية')">tortoises</span> <span class="click-word" onclick="onWordClick('all', 'كل')">all</span> <span class="click-word" onclick="onWordClick('live', 'تعيش')">live</span> <span class="click-word" onclick="onWordClick('in', 'في')">in</span> <span class="click-word" onclick="onWordClick('the', 'الـ')">the</span> <span class="click-word" onclick="onWordClick('desert', 'الصحراء')">desert.</span></span> <span class="sent-span" id="sent-8"><span class="click-word" onclick="onWordClick('If', 'إذا / لو')">If</span> <span class="click-word" onclick="onWordClick('you', 'أنت / أنتم')">you</span> <span class="click-word" onclick="onWordClick('wanted', 'أردت')">wanted</span> <span class="click-word" onclick="onWordClick('to', 'أن / إلى')">to</span> <span class="click-word" onclick="onWordClick('see', 'ترى')">see</span> <span class="click-word" onclick="onWordClick('them', 'هم')">them,</span> <span class="click-word" onclick="onWordClick('you', 'أنت / أنتم')">you</span> <span class="click-word" onclick="onWordClick('would', 'سـ / كنت ستـ')">would</span> <span class="click-word" onclick="onWordClick('have', 'تمتلك / يكون لها')">have</span> <span class="click-word" onclick="onWordClick('to', 'أن / إلى')">to</span> <span class="click-word" onclick="onWordClick('put', 'تضع')">put</span> <span class="click-word" onclick="onWordClick('on', 'على')">on</span> <span class="click-word" onclick="onWordClick('strong', 'قوية')">strong</span> <span class="click-word" onclick="onWordClick('sun', 'الشمس')">sun</span> <span class="click-word" onclick="onWordClick('protection', 'حماية')">protection</span> <span class="click-word" onclick="onWordClick('and', 'و')">and</span> <span class="click-word" onclick="onWordClick('drink', 'تشرب')">drink</span> <span class="click-word" onclick="onWordClick('lots', 'الكثير')">lots</span> <span class="click-word" onclick="onWordClick('of', 'من')">of</span> <span class="click-word" onclick="onWordClick('water', 'الماء')">water!</span></span></p>
+    </div>
+    
+    <div class="para-block">
+      <h3 class="para-heading" dir="ltr">Forest-based</h3>
+      <p class="para-text" dir="ltr"><span class="sent-span" id="sent-9"><span class="click-word" onclick="onWordClick('Forests', 'الغابات')">Forests</span> <span class="click-word" onclick="onWordClick('are', 'تكون / تُـ')">are</span> <span class="click-word" onclick="onWordClick('full', 'مليئة')">full</span> <span class="click-word" onclick="onWordClick('of', 'من')">of</span> <span class="click-word" onclick="onWordClick('trees', 'الأشجار')">trees</span> <span class="click-word" onclick="onWordClick('and', 'و')">and</span> <span class="click-word" onclick="onWordClick('offer', 'تقدم / توفر')">offer</span> <span class="click-word" onclick="onWordClick('lots', 'الكثير')">lots</span> <span class="click-word" onclick="onWordClick('of', 'من')">of</span> <span class="click-word" onclick="onWordClick('fresh', 'طازج / نقي')">fresh</span> <span class="click-word" onclick="onWordClick('food', 'طعام')">food</span> <span class="click-word" onclick="onWordClick('for', 'لـ')">for</span> <span class="click-word" onclick="onWordClick('the', 'الـ')">the</span> <span class="click-word" onclick="onWordClick('animals', 'الحيوانات')">animals.</span></span> <span class="sent-span" id="sent-10"><span class="click-word" onclick="onWordClick('You', 'أنت / أنتم')">You</span> <span class="click-word" onclick="onWordClick('might', 'قد / ربما')">might</span> <span class="click-word" onclick="onWordClick('find', 'تجد')">find</span> <span class="click-word" onclick="onWordClick('lots', 'الكثير')">lots</span> <span class="click-word" onclick="onWordClick('of', 'من')">of</span> <span class="click-word" onclick="onWordClick('different', 'مختلفة')">different</span> <span class="click-word" onclick="onWordClick('nests', 'أعشاش')">nests</span> <span class="click-word" onclick="onWordClick('in', 'في')">in</span> <span class="click-word" onclick="onWordClick('the', 'الـ')">the</span> <span class="click-word" onclick="onWordClick('trees', 'الأشجار')">trees</span> <span class="click-word" onclick="onWordClick('', 'كلمة في السياق')">—</span> <span class="click-word" onclick="onWordClick('that\'s', 'ذلك هو')">that's</span> <span class="click-word" onclick="onWordClick('where', 'أين / حيث')">where</span> <span class="click-word" onclick="onWordClick('birds', 'الطيور')">birds</span> <span class="click-word" onclick="onWordClick('lay', 'تضع')">lay</span> <span class="click-word" onclick="onWordClick('their', 'موطنها / خاصتها')">their</span> <span class="click-word" onclick="onWordClick('eggs', 'البيض')">eggs.</span></span> <span class="sent-span" id="sent-11"><span class="click-word" onclick="onWordClick('The', 'الـ')">The</span> <span class="click-word" onclick="onWordClick('forest', 'الغابة')">forest</span> <span class="click-word" onclick="onWordClick('floor', 'أرضية')">floor</span> <span class="click-word" onclick="onWordClick('is', 'يكون')">is</span> <span class="click-word" onclick="onWordClick('where', 'أين / حيث')">where</span> <span class="click-word" onclick="onWordClick('you', 'أنت / أنتم')">you</span> <span class="click-word" onclick="onWordClick('might', 'قد / ربما')">might</span> <span class="click-word" onclick="onWordClick('find', 'تجد')">find</span> <span class="click-word" onclick="onWordClick('lots', 'الكثير')">lots</span> <span class="click-word" onclick="onWordClick('of', 'من')">of</span> <span class="click-word" onclick="onWordClick('insects', 'الحشرات')">insects,</span> <span class="click-word" onclick="onWordClick('as', 'كـ')">as</span> <span class="click-word" onclick="onWordClick('well', 'أيضاً')">well</span> <span class="click-word" onclick="onWordClick('as', 'كـ')">as</span> <span class="click-word" onclick="onWordClick('bigger', 'أكبر')">bigger</span> <span class="click-word" onclick="onWordClick('animals', 'الحيوانات')">animals,</span> <span class="click-word" onclick="onWordClick('like', 'مثل')">like</span> <span class="click-word" onclick="onWordClick('tigers', 'النمور')">tigers.</span></span></p>
+    </div>
+    
+    </article>
+
+    <section>
+      <h2 class="rule-title-en" style="margin-bottom:12px;">Comprehension Questions (10 Questions)</h2>
+      <div class="rq-grid">
+        
+    <div class="rq-card">
+      <div class="rq-num">Question 1 of 10</div>
+      <div class="rq-q" dir="ltr">What does the article describe?</div>
+      <div class="rq-opts" dir="ltr">Where animals live • How to ride a bike • Famous musicians • Space rockets</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-1', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-1">
+        <div dir="ltr"><strong>Answer:</strong> Where animals live</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يصف المقال البيئات المختلفة التي تعيش فيها الحيوانات.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 2 of 10</div>
+      <div class="rq-q" dir="ltr">How many animal environments are described in the passage?</div>
+      <div class="rq-opts" dir="ltr">Two • Three • Four • Five</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-2', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-2">
+        <div dir="ltr"><strong>Answer:</strong> Three</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يذكر النص ثلاث بيئات: المائية (Water-based)، والصحراوية (Desert-based)، والغابات (Forest-based).</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 3 of 10</div>
+      <div class="rq-q" dir="ltr">Where is the water most salty and cold?</div>
+      <div class="rq-opts" dir="ltr">In the ocean • In a small pond • On a tree • In a desert</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-3', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-3">
+        <div dir="ltr"><strong>Answer:</strong> In the ocean</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يذكر النص أن المحيط هو المكان الذي تكون فيه المياه مالحة وباردة جداً.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 4 of 10</div>
+      <div class="rq-q" dir="ltr">What do swans do on water?</div>
+      <div class="rq-opts" dir="ltr">They breathe underwater • They swim on top of it • They build nests in the ocean • They sleep under the sand</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-4', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-4">
+        <div dir="ltr"><strong>Answer:</strong> They swim on top of it</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> البجع لا يتنفس تحت الماء ولكنه يسبح فوق سطحه.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 5 of 10</div>
+      <div class="rq-q" dir="ltr">What is the climate like in the desert?</div>
+      <div class="rq-opts" dir="ltr">Cold and snowy • Really hot with little rain • Rainy every day • Full of ice</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-5', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-5">
+        <div dir="ltr"><strong>Answer:</strong> Really hot with little rain</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الصحراء حارة جداً ولا يوجد بها مطر كثير.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 6 of 10</div>
+      <div class="rq-q" dir="ltr">Which animals live in the desert according to the text?</div>
+      <div class="rq-opts" dir="ltr">Camels, snakes, and tortoises • Sharks, octopuses, and swans • Penguins and polar bears • Tigers and monkeys</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-6', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-6">
+        <div dir="ltr"><strong>Answer:</strong> Camels, snakes, and tortoises</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يعيش في الصحراء الجمال والثعابين والسلاحف البرية.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 7 of 10</div>
+      <div class="rq-q" dir="ltr">Where do birds lay their eggs in the forest?</div>
+      <div class="rq-opts" dir="ltr">In nests in the trees • Under the ocean • Inside caves • In desert sand</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-7', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-7">
+        <div dir="ltr"><strong>Answer:</strong> In nests in the trees</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> تضع الطيور بيضها في الأعشاش الموجودة في الأشجار.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 8 of 10</div>
+      <div class="rq-q" dir="ltr">What might you find on the forest floor?</div>
+      <div class="rq-opts" dir="ltr">Insects and bigger animals like tigers • Only sharks • Snow and ice • Boats and trains</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-8', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-8">
+        <div dir="ltr"><strong>Answer:</strong> Insects and bigger animals like tigers</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> على أرضية الغابة نجد الحشرات وحيوانات أكبر مثل النمور.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 9 of 10</div>
+      <div class="rq-q" dir="ltr">True or False: Many small fish are eaten by sharks deep underwater.</div>
+      <div class="rq-opts" dir="ltr">True • False</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-9', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-9">
+        <div dir="ltr"><strong>Answer:</strong> True</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> العبارة صحيحة (True) كما ورد في فقرة Water-based.</div>
+      </div>
+    </div>
+    
+    <div class="rq-card">
+      <div class="rq-num">Question 10 of 10</div>
+      <div class="rq-q" dir="ltr">What should you do if you visit the desert to see desert animals?</div>
+      <div class="rq-opts" dir="ltr">Put on strong sun protection and drink lots of water • Wear heavy winter boots only • Swim in the ocean • Stay without water</div>
+      <button class="reveal-btn" onclick="toggleAnswer('r-ans-10', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="r-ans-10">
+        <div dir="ltr"><strong>Answer:</strong> Put on strong sun protection and drink lots of water</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يجب وضع واقٍ قوي من الشمس وشرب الكثير من الماء.</div>
+      </div>
+    </div>
+    
+      </div>
+    </section>
+  </main>
+
+  
+    <footer class="bottom-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher
+        </div>
+        <div dir="ltr">📞 01090570624 • Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</div>
+      </div>
+    </footer>
+    
+
+  <script>
+    
+  // Populate Watermark
+  (function initWatermark() {
+    const grid = document.getElementById('watermarkGrid');
+    if (!grid) return;
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'watermark-item';
+      el.textContent = 'Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624';
+      grid.appendChild(el);
+    }
+  })();
+
+  // Web Speech API (en-US) Helper
+  function speakEnglish(text, rate = 0.82, onEndCallback = null) {
+    if (!('speechSynthesis' in window)) {
+      updateVoiceStatus('⚠️ Audio not supported');
+      if (onEndCallback) onEndCallback();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = rate;
+    utter.pitch = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const usVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-us'))
+                 || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (usVoice) utter.voice = usVoice;
+
+    utter.onstart = () => updateVoiceStatus('🔊 Speaking (en-US)...');
+    utter.onend = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    utter.onerror = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function updateVoiceStatus(msg) {
+    const el = document.getElementById('voiceStatus');
+    if (el) el.textContent = msg;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  function toggleAnswer(id, btn) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const isOpen = box.classList.toggle('open');
+    btn.innerHTML = isOpen
+      ? '🙈 إخفاء الإجابة / Hide Answer'
+      : '👁️ إظهار الإجابة / Show Answer';
+  }
+
+
+    const PASSAGE_SENTENCES = ['Some animals, like the shark, octopus, or fish, live in the ocean.', "That's where the water is most salty and cold.", 'These animals can breathe underwater!', 'Many fish are eaten by sharks deep underwater.', 'Others live in rivers, which is where many small fish are found, or in ponds and lakes.', "Swans don't breathe underwater, but they swim on top of it.", "The desert is where the sun is really hot and there isn't much rain, so not all animals can have their home there.", 'Camels, snakes, and tortoises all live in the desert.', 'If you wanted to see them, you would have to put on strong sun protection and drink lots of water!', 'Forests are full of trees and offer lots of fresh food for the animals.', "You might find lots of different nests in the trees — that's where birds lay their eggs.", 'The forest floor is where you might find lots of insects, as well as bigger animals, like tigers.'];
+    let currentSentIdx = 0;
+    let isPlayingPassage = false;
+    let isPausedPassage = false;
+
+    function onWordClick(word, meaningAr) {
+      document.getElementById('inspWord').textContent = '🔤 ' + word;
+      document.getElementById('inspMeaning').textContent = '📖 المعنى: ' + meaningAr;
+      speakEnglish(word, 0.8);
+    }
+
+    function highlightSentence(idx) {
+      document.querySelectorAll('.sent-span').forEach(el => el.classList.remove('active-sent'));
+      if (idx >= 0 && idx < PASSAGE_SENTENCES.length) {
+        const target = document.getElementById('sent-' + idx);
+        if (target) target.classList.add('active-sent');
+        document.getElementById('playerProgress').textContent =
+          'Sentence ' + (idx + 1) + ' / ' + PASSAGE_SENTENCES.length;
+      }
+    }
+
+    function speakSentenceAt(idx) {
+      if (!isPlayingPassage || isPausedPassage) return;
+      if (idx >= PASSAGE_SENTENCES.length) {
+        isPlayingPassage = false;
+        currentSentIdx = 0;
+        highlightSentence(-1);
+        document.getElementById('playerProgress').textContent = 'Finished (' + PASSAGE_SENTENCES.length + ' / ' + PASSAGE_SENTENCES.length + ')';
+        return;
+      }
+      currentSentIdx = idx;
+      highlightSentence(idx);
+      speakEnglish(PASSAGE_SENTENCES[idx], 0.82, () => {
+        if (isPlayingPassage && !isPausedPassage) {
+          speakSentenceAt(currentSentIdx + 1);
+        }
+      });
+    }
+
+    function playPassageFromStart() {
+      isPausedPassage = false;
+      isPlayingPassage = true;
+      currentSentIdx = 0;
+      speakSentenceAt(0);
+    }
+
+    function pausePassage() {
+      if (!isPlayingPassage) return;
+      isPausedPassage = true;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateVoiceStatus('⏸ Paused');
+      document.getElementById('playerProgress').textContent =
+        'Paused at Sentence ' + (currentSentIdx + 1) + ' / ' + PASSAGE_SENTENCES.length;
+    }
+
+    function resumePassage() {
+      if (!isPlayingPassage) {
+        isPlayingPassage = true;
+        isPausedPassage = false;
+        speakSentenceAt(currentSentIdx);
+        return;
+      }
+      isPausedPassage = false;
+      speakSentenceAt(currentSentIdx);
+    }
+  </script>
+</body>
+</html>

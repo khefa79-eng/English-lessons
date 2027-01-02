@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 Grammar — Top Goal 3 | Mrs. Kheffa El-Etriby</title>
+  <style>
+    
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #0f4c81;
+    --primary-dark: #093256;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --violet: #7c3aed;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success-bg: #ecfdf5;
+    --success-bd: #10b981;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Repeating Diagonal Watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+    opacity: 0.055;
+  }
+  .watermark-grid {
+    position: absolute;
+    width: 220%;
+    height: 220%;
+    top: -60%;
+    left: -60%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(360px, 1fr));
+    gap: 72px;
+    transform: rotate(-28deg);
+  }
+  .watermark-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f4c81;
+    white-space: nowrap;
+    user-select: none;
+    text-align: center;
+  }
+
+  /* Header & Navigation */
+  .top-header {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--teal) 100%);
+    color: #fff;
+    padding: 18px 20px 26px;
+    box-shadow: 0 6px 22px rgba(9, 50, 86, 0.22);
+  }
+  .brand-bar {
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 12px 16px;
+    backdrop-filter: blur(6px);
+  }
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .brand-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-name-en {
+    font-size: 1.15rem;
+    font-weight: 800;
+    direction: ltr;
+  }
+  .brand-name-ar {
+    font-size: 1.05rem;
+    font-weight: 700;
+    direction: rtl;
+    color: #fde68a;
+  }
+  .brand-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    margin-top: 2px;
+  }
+  .voice-status {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(110, 231, 183, 0.5);
+    color: #ecfdf5;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    direction: ltr;
+  }
+
+  .top-nav {
+    max-width: 1120px;
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .nav-btn {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
+  }
+  .nav-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .en-inline { direction: ltr; }
+  .ar-inline { direction: rtl; font-size: 0.88rem; }
+
+  .page-banner {
+    max-width: 1120px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .en-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .ar-subtitle {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 1120px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+  }
+
+  /* Audio / Reveal Buttons */
+  .audio-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    direction: ltr;
+  }
+  .audio-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .audio-btn:active { transform: scale(0.98); }
+  .btn-word { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+  .btn-sent { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+
+  .reveal-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .reveal-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .answer-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: var(--success-bg);
+    border-right: 4px solid var(--success-bd);
+    border-left: 4px solid var(--success-bd);
+    color: #064e3b;
+  }
+  .answer-box.open { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Footer */
+  .bottom-footer {
+    position: relative;
+    z-index: 10;
+    background: var(--primary-dark);
+    color: #e2e8f0;
+    padding: 18px 20px;
+    margin-top: 40px;
+    border-top: 4px solid var(--accent);
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 640px) {
+    .brand-bar { padding: 10px 12px; }
+    .container { padding: 0 12px; margin-top: 18px; }
+  }
+
+    .rule-section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border-top: 5px solid var(--primary);
+    }
+    .rule-section.where-rule { border-top-color: var(--teal); }
+    .rule-title-en {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: ltr;
+    }
+    .rule-title-ar {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--teal);
+      direction: rtl;
+    }
+    .formula-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 12px 0 16px;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .c-subj { background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 6px; }
+    .c-verb { background: #fce7f3; color: #9d174d; padding: 2px 7px; border-radius: 6px; }
+    .c-pp   { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 6px; }
+    .c-where{ background: #ccfbf1; color: #115e59; padding: 2px 7px; border-radius: 6px; }
+
+    .subpoint-card {
+      background: #fbfdff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .subpoint-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sub-en { font-weight: 800; color: var(--primary); direction: ltr; }
+    .sub-ar { font-weight: 700; color: #334155; direction: rtl; }
+
+    .examples-list { display: flex; flex-direction: column; gap: 8px; }
+    .ex-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .ex-idx { font-weight: 800; color: var(--amber); margin-right: 6px; }
+    .ex-en { font-weight: 700; color: #0f172a; }
+    .ex-ar { color: #475569; font-size: 0.92rem; margin-right: 6px; }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--accent);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .q-num { font-weight: 800; color: var(--primary); }
+    .q-en { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+    .opts-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  
+    <div class="watermark-layer" aria-hidden="true">
+      <div class="watermark-grid" id="watermarkGrid"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-avatar">🦁</div>
+          <div>
+            <div class="brand-name-row">
+              <span class="brand-name-en">Mrs. Kheffa El-Etriby</span>
+              <span class="brand-name-ar">(أ. خفه الاتربي)</span>
+            </div>
+            <div class="brand-meta">
+              <span>🎓 Online English Teacher</span>
+              <span>•</span>
+              <span dir="ltr">📞 01090570624</span>
+              <span>•</span>
+              <span>Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</span>
+            </div>
+          </div>
+        </div>
+        <div class="voice-status" id="voiceStatus">🔊 Ready (en-US)</div>
+      </div>
+
+      <nav class="top-nav" aria-label="Revision Sections">
+        <a href="01-Vocabulary.html" class="nav-btn"><span class="en-inline">01 • Vocabulary</span><span class="ar-inline">الكلمات</span></a>
+<a href="02-Grammar.html" class="nav-btn active"><span class="en-inline">02 • Grammar</span><span class="ar-inline">القواعد</span></a>
+<a href="03-Reading.html" class="nav-btn"><span class="en-inline">03 • Reading</span><span class="ar-inline">القراءة</span></a>
+<a href="04-Comprehensive-Exam.html" class="nav-btn"><span class="en-inline">04 • Unit Exam</span><span class="ar-inline">الاختبار الشامل</span></a>
+
+      </nav>
+
+      <div class="page-banner">
+        <h1 class="en-title" dir="ltr">Unit 1: Living Things — Grammar Guide & Practice</h1>
+        <p class="ar-subtitle" dir="rtl">شرح قواعد الوحدة الأولى بالألوان الواضحة + 5 أمثلة لكل نقطة فرعية + تدريبات تطبيقية</p>
+      </div>
+    </header>
+    
+
+  <main class="container">
+    <!-- RULE 1: PRESENT PASSIVE -->
+    <section class="rule-section">
+      <h2 class="rule-title-en">1. Present Passive (المبني للمجهول في المضارع البسيط)</h2>
+      <p class="rule-title-ar">نستخدم المبني للمجهول عندما يكون التركيز على الشيء الذي يقع عليه الفعل وليس على مَن قام بالفعل.</p>
+      <div class="formula-box">
+        Formula: <span class="c-subj">Subject (Thing)</span> + <span class="c-verb">am / is / are (not)</span> + <span class="c-pp">Past Participle (V3)</span> + (by + agent)
+      </div>
+
+      <div class="subpoint-card">
+        <div class="subpoint-head">
+          <span class="sub-en">1A. Affirmative (الإثبات)</span>
+          <span class="sub-ar">نبدأ بالشيء أو الكائن الحي ثم am / is / are ثم التصريف الثالث للفعل (V3).</span>
+        </div>
+        <div class="examples-list">
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">1.</span>
+            <span class="ex-en" dir="ltr">Insects are eaten by other animals.</span>
+            <span class="ex-ar" dir="rtl">— تؤكل الحشرات بواسطة حيوانات أخرى.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Insects are eaten by other animals.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">2.</span>
+            <span class="ex-en" dir="ltr">A tortoise is found in the mountains.</span>
+            <span class="ex-ar" dir="rtl">— تُوجد السلحفاة البرية في الجبال.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('A tortoise is found in the mountains.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">3.</span>
+            <span class="ex-en" dir="ltr">Camels are found in dry deserts.</span>
+            <span class="ex-ar" dir="rtl">— تُوجد الجمال في الصحاري الجافة.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Camels are found in dry deserts.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">4.</span>
+            <span class="ex-en" dir="ltr">Dinosaurs' bones are studied by scientists.</span>
+            <span class="ex-ar" dir="rtl">— تُدرس عظام الديناصورات بواسطة العلماء.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Dinosaurs\' bones are studied by scientists.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">5.</span>
+            <span class="ex-en" dir="ltr">Animals are protected by kind people.</span>
+            <span class="ex-ar" dir="rtl">— تُحمى الحيوانات بواسطة أشخاص لطفاء.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Animals are protected by kind people.', 0.82)">🔊 Listen</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="subpoint-card">
+        <div class="subpoint-head">
+          <span class="sub-en">1B. Negative (النفي)</span>
+          <span class="sub-ar">ننفي بإضافة not بعد am / is / are (isn't / aren't) قبل التصريف الثالث.</span>
+        </div>
+        <div class="examples-list">
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">1.</span>
+            <span class="ex-en" dir="ltr">Butterflies aren't seen in cold seasons.</span>
+            <span class="ex-ar" dir="rtl">— لا تُرى الفراشات في الفصول الباردة.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Butterflies aren\'t seen in cold seasons.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">2.</span>
+            <span class="ex-en" dir="ltr">Wild animals aren't seen in houses.</span>
+            <span class="ex-ar" dir="rtl">— لا تُرى الحيوانات البرية في المنازل.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Wild animals aren\'t seen in houses.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">3.</span>
+            <span class="ex-en" dir="ltr">Dinosaurs aren't found in the wild today.</span>
+            <span class="ex-ar" dir="rtl">— لا تُوجد الديناصورات في البرية اليوم.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Dinosaurs aren\'t found in the wild today.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">4.</span>
+            <span class="ex-en" dir="ltr">Tigers aren't found in the park.</span>
+            <span class="ex-ar" dir="rtl">— لا تُوجد النمور في الحديقة.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Tigers aren\'t found in the park.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">5.</span>
+            <span class="ex-en" dir="ltr">An octopus isn't kept in a desert.</span>
+            <span class="ex-ar" dir="rtl">— لا يُربّى الأخطبوط في الصحراء.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('An octopus isn\'t kept in a desert.', 0.82)">🔊 Listen</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="subpoint-card">
+        <div class="subpoint-head">
+          <span class="sub-en">1C. Yes / No Questions (السؤال بـ هل)</span>
+          <span class="sub-ar">نبدأ بـ Am / Is / Are ثم الفاعل (الشيء) ثم التصريف الثالث (V3).</span>
+        </div>
+        <div class="examples-list">
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">1.</span>
+            <span class="ex-en" dir="ltr">Are dinosaur bones found on the Moon?</span>
+            <span class="ex-ar" dir="rtl">— هل تُوجد عظام الديناصورات على القمر؟</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Are dinosaur bones found on the Moon?', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">2.</span>
+            <span class="ex-en" dir="ltr">Are butterflies seen in hot places?</span>
+            <span class="ex-ar" dir="rtl">— هل تُرى الفراشات في الأماكن الحارة؟</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Are butterflies seen in hot places?', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">3.</span>
+            <span class="ex-en" dir="ltr">Are tortoises found in the mountains?</span>
+            <span class="ex-ar" dir="rtl">— هل تُوجد السلاحف البرية في الجبال؟</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Are tortoises found in the mountains?', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">4.</span>
+            <span class="ex-en" dir="ltr">Is it found in houses?</span>
+            <span class="ex-ar" dir="rtl">— هل يُوجد في المنازل؟</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Is it found in houses?', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">5.</span>
+            <span class="ex-en" dir="ltr">Are wild animals hunted by people?</span>
+            <span class="ex-ar" dir="rtl">— هل تُصاد بعض الحيوانات البرية بواسطة الناس؟</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Are wild animals hunted by people?', 0.82)">🔊 Listen</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULE 2: WHERE CLAUSES -->
+    <section class="rule-section where-rule">
+      <h2 class="rule-title-en">2. Where Clauses (جمل الوصل المكانية باستخدام where)</h2>
+      <p class="rule-title-ar">نستخدم كلمة (where) لربط المكان بما يحدث فيه أو يعيش فيه.</p>
+      <div class="formula-box">
+        Formula: <span class="c-subj">Place</span> + <span class="c-verb">is / are</span> + <span class="c-where">where</span> + <span class="c-pp">Subject + Verb (action in that place)</span>
+      </div>
+
+      <div class="subpoint-card">
+        <div class="subpoint-head">
+          <span class="sub-en">2A. Singular & Plural Places with is / are</span>
+          <span class="sub-ar">نستخدم (is) مع المكان المفرد و(are) مع المكان الجمع.</span>
+        </div>
+        <div class="examples-list">
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">1.</span>
+            <span class="ex-en" dir="ltr">The desert is where camels live.</span>
+            <span class="ex-ar" dir="rtl">— الصحراء هي المكان الذي تعيش فيه الجمال.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('The desert is where camels live.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">2.</span>
+            <span class="ex-en" dir="ltr">The jungle is where tigers hunt.</span>
+            <span class="ex-ar" dir="rtl">— الأدغال هي المكان الذي تصطاد فيه النمور.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('The jungle is where tigers hunt.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">3.</span>
+            <span class="ex-en" dir="ltr">The ocean is where fish swim.</span>
+            <span class="ex-ar" dir="rtl">— المحيط هو المكان الذي تسبح فيه الأسماك.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('The ocean is where fish swim.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">4.</span>
+            <span class="ex-en" dir="ltr">Those are the trees where monkeys play.</span>
+            <span class="ex-ar" dir="rtl">— تلك هي الأشجار التي تلعب فيها القرود.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Those are the trees where monkeys play.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">5.</span>
+            <span class="ex-en" dir="ltr">Mountains are where tortoises walk.</span>
+            <span class="ex-ar" dir="rtl">— الجبال هي الأماكن التي تمشي فيها السلاحف البرية.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Mountains are where tortoises walk.', 0.82)">🔊 Listen</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="subpoint-card">
+        <div class="subpoint-head">
+          <span class="sub-en">2B. Using That's / This is where & Questions</span>
+          <span class="sub-ar">يمكن البدء بـ That's where أو تقديم is / are في السؤال.</span>
+        </div>
+        <div class="examples-list">
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">1.</span>
+            <span class="ex-en" dir="ltr">A nest is where eagles lay their eggs.</span>
+            <span class="ex-ar" dir="rtl">— العش هو المكان الذي تضع فيه النسور بيضها.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('A nest is where eagles lay their eggs.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">2.</span>
+            <span class="ex-en" dir="ltr">That's where butterflies fly.</span>
+            <span class="ex-ar" dir="rtl">— ذلك هو المكان الذي تطير فيه الفراشات.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('That\'s where butterflies fly.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">3.</span>
+            <span class="ex-en" dir="ltr">This is where birds build nests.</span>
+            <span class="ex-ar" dir="rtl">— هذا هو المكان الذي تبني فيه الطيور أعشاشها.</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('This is where birds build nests.', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">4.</span>
+            <span class="ex-en" dir="ltr">Are those the trees where the monkeys play?</span>
+            <span class="ex-ar" dir="rtl">— هل تلك هي الأشجار التي تلعب فيها القرود؟</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Are those the trees where the monkeys play?', 0.82)">🔊 Listen</button>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-text">
+            <span class="ex-idx">5.</span>
+            <span class="ex-en" dir="ltr">Is the pond where swans swim?</span>
+            <span class="ex-ar" dir="rtl">— هل البركة هي المكان الذي تسبح فيه البجع؟</span>
+          </div>
+          <button class="audio-btn btn-sent" onclick="speakEnglish('Is the pond where swans swim?', 0.82)">🔊 Listen</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE EXERCISES -->
+    <section>
+      <h2 class="rule-title-en">3. Grammar Practice Exercises</h2>
+      <p class="rule-title-ar" style="direction:rtl; font-weight:700; color:var(--primary);">تدريبات قواعد متدرجة — اضغط على «إظهار الإجابة» للتحقق من حلك.</p>
+      <div class="practice-grid">
+        
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q01</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('Insects are eaten by other animals.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">Insects ______ by other animals.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">are eaten</span><span class="opt-chip" dir="ltr">is eaten</span><span class="opt-chip" dir="ltr">eat</span><span class="opt-chip" dir="ltr">eating</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-1', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-1">
+        <div dir="ltr"><strong>Answer:</strong> are eaten</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> الجمع (Insects) يأخذ (are + التصريف الثالث eaten) في المبني للمجهول في المضارع.</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q02</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('Butterflies aren't seen in cold seasons.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">Butterflies ______ seen in cold seasons.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">aren't</span><span class="opt-chip" dir="ltr">isn't</span><span class="opt-chip" dir="ltr">don't</span><span class="opt-chip" dir="ltr">doesn't</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-2', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-2">
+        <div dir="ltr"><strong>Answer:</strong> aren't</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> نفي الجمع في المضارع المبني للمجهول يكون بـ (aren't + التصريف الثالث seen).</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q03</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('A tortoise is found in the mountains.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">A tortoise ______ found in the mountains.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">is</span><span class="opt-chip" dir="ltr">are</span><span class="opt-chip" dir="ltr">find</span><span class="opt-chip" dir="ltr">finding</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-3', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-3">
+        <div dir="ltr"><strong>Answer:</strong> is</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> الاسم المفرد (A tortoise) يأخذ (is + التصريف الثالث found).</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q04</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('Are dinosaur bones found on the Moon?', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">______ dinosaur bones found on the Moon?</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">Are</span><span class="opt-chip" dir="ltr">Is</span><span class="opt-chip" dir="ltr">Do</span><span class="opt-chip" dir="ltr">Does</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-4', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-4">
+        <div dir="ltr"><strong>Answer:</strong> Are</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> السؤال بـ (هل) في المضارع المبني للمجهول مع الجمع (dinosaur bones) يبدأ بـ (Are).</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q05</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('Wild animals aren't seen in houses.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">Wild animals ______ seen in houses.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">aren't</span><span class="opt-chip" dir="ltr">isn't</span><span class="opt-chip" dir="ltr">can't see</span><span class="opt-chip" dir="ltr">are</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-5', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-5">
+        <div dir="ltr"><strong>Answer:</strong> aren't</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> الحيوانات البرية لا تُرى في المنازل: (aren't seen).</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q06</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('The desert is where camels live.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">The desert is ______ camels live.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">where</span><span class="opt-chip" dir="ltr">who</span><span class="opt-chip" dir="ltr">what</span><span class="opt-chip" dir="ltr">when</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-6', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-6">
+        <div dir="ltr"><strong>Answer:</strong> where</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> نستخدم (where) للإشارة إلى المكان (the desert).</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q07</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('A nest is where eagles lay their eggs.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">A nest is ______ eagles lay their eggs.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">where</span><span class="opt-chip" dir="ltr">which</span><span class="opt-chip" dir="ltr">who</span><span class="opt-chip" dir="ltr">how</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-7', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-7">
+        <div dir="ltr"><strong>Answer:</strong> where</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> العش هو المكان الذي تضع فيه النسور بيضها: (where).</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q08</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('Are those the trees where the monkeys play?', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">______ those the trees where the monkeys play?</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">Are</span><span class="opt-chip" dir="ltr">Is</span><span class="opt-chip" dir="ltr">Where</span><span class="opt-chip" dir="ltr">Does</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-8', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-8">
+        <div dir="ltr"><strong>Answer:</strong> Are</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> الأشجار جمع (those trees)، لذا نستخدم (Are) في بداية السؤال.</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q09</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('That\'s where butterflies fly in the sky.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">That's ______ butterflies fly in the sky.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">where</span><span class="opt-chip" dir="ltr">is</span><span class="opt-chip" dir="ltr">are</span><span class="opt-chip" dir="ltr">who</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-9', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-9">
+        <div dir="ltr"><strong>Answer:</strong> where</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> نستخدم (That's where + جملة) لوصف ما يحدث في مكان ما.</div>
+      </div>
+    </div>
+    
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Q10</span>
+        <button class="audio-btn btn-word" onclick="speakEnglish('Animals are looked after by kind people.', 0.82)">🔊 Model Audio</button>
+      </div>
+      <div class="q-en" dir="ltr">Animals ______ looked after by kind people.</div>
+      <div class="opts-row"><span class="opt-chip" dir="ltr">are</span><span class="opt-chip" dir="ltr">is</span><span class="opt-chip" dir="ltr">look</span><span class="opt-chip" dir="ltr">looking</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer('g-ans-10', this)">👁️ إظهار الإجابة / Show Answer</button>
+      <div class="answer-box" id="g-ans-10">
+        <div dir="ltr"><strong>Answer:</strong> are</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>الشرح:</strong> الجمع (Animals) في المبني للمجهول المضارع يأخذ (are looked after).</div>
+      </div>
+    </div>
+    
+      </div>
+    </section>
+  </main>
+
+  
+    <footer class="bottom-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher
+        </div>
+        <div dir="ltr">📞 01090570624 • Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</div>
+      </div>
+    </footer>
+    
+
+  <script>
+    
+  // Populate Watermark
+  (function initWatermark() {
+    const grid = document.getElementById('watermarkGrid');
+    if (!grid) return;
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'watermark-item';
+      el.textContent = 'Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624';
+      grid.appendChild(el);
+    }
+  })();
+
+  // Web Speech API (en-US) Helper
+  function speakEnglish(text, rate = 0.82, onEndCallback = null) {
+    if (!('speechSynthesis' in window)) {
+      updateVoiceStatus('⚠️ Audio not supported');
+      if (onEndCallback) onEndCallback();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = rate;
+    utter.pitch = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const usVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-us'))
+                 || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (usVoice) utter.voice = usVoice;
+
+    utter.onstart = () => updateVoiceStatus('🔊 Speaking (en-US)...');
+    utter.onend = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    utter.onerror = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function updateVoiceStatus(msg) {
+    const el = document.getElementById('voiceStatus');
+    if (el) el.textContent = msg;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  function toggleAnswer(id, btn) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const isOpen = box.classList.toggle('open');
+    btn.innerHTML = isOpen
+      ? '🙈 إخفاء الإجابة / Hide Answer'
+      : '👁️ إظهار الإجابة / Show Answer';
+  }
+
+  </script>
+</body>
+</html>

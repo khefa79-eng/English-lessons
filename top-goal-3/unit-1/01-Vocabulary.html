@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 Vocabulary — Top Goal 3 | Mrs. Kheffa El-Etriby</title>
+  <style>
+    
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #0f4c81;
+    --primary-dark: #093256;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --violet: #7c3aed;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success-bg: #ecfdf5;
+    --success-bd: #10b981;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Repeating Diagonal Watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+    opacity: 0.055;
+  }
+  .watermark-grid {
+    position: absolute;
+    width: 220%;
+    height: 220%;
+    top: -60%;
+    left: -60%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(360px, 1fr));
+    gap: 72px;
+    transform: rotate(-28deg);
+  }
+  .watermark-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f4c81;
+    white-space: nowrap;
+    user-select: none;
+    text-align: center;
+  }
+
+  /* Header & Navigation */
+  .top-header {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--teal) 100%);
+    color: #fff;
+    padding: 18px 20px 26px;
+    box-shadow: 0 6px 22px rgba(9, 50, 86, 0.22);
+  }
+  .brand-bar {
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 12px 16px;
+    backdrop-filter: blur(6px);
+  }
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .brand-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-name-en {
+    font-size: 1.15rem;
+    font-weight: 800;
+    direction: ltr;
+  }
+  .brand-name-ar {
+    font-size: 1.05rem;
+    font-weight: 700;
+    direction: rtl;
+    color: #fde68a;
+  }
+  .brand-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    margin-top: 2px;
+  }
+  .voice-status {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(110, 231, 183, 0.5);
+    color: #ecfdf5;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    direction: ltr;
+  }
+
+  .top-nav {
+    max-width: 1120px;
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .nav-btn {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
+  }
+  .nav-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .en-inline { direction: ltr; }
+  .ar-inline { direction: rtl; font-size: 0.88rem; }
+
+  .page-banner {
+    max-width: 1120px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .en-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .ar-subtitle {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 1120px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+  }
+
+  /* Audio / Reveal Buttons */
+  .audio-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    direction: ltr;
+  }
+  .audio-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .audio-btn:active { transform: scale(0.98); }
+  .btn-word { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+  .btn-sent { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+
+  .reveal-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .reveal-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .answer-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: var(--success-bg);
+    border-right: 4px solid var(--success-bd);
+    border-left: 4px solid var(--success-bd);
+    color: #064e3b;
+  }
+  .answer-box.open { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Footer */
+  .bottom-footer {
+    position: relative;
+    z-index: 10;
+    background: var(--primary-dark);
+    color: #e2e8f0;
+    padding: 18px 20px;
+    margin-top: 40px;
+    border-top: 4px solid var(--accent);
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 640px) {
+    .brand-bar { padding: 10px 12px; }
+    .container { padding: 0 12px; margin-top: 18px; }
+  }
+
+    .toolbar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .count-pill {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .vocab-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vocab-num {
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-right: 6px;
+    }
+    .pos-badge {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .word-en {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .word-ar {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .example-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .example-en {
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  
+    <div class="watermark-layer" aria-hidden="true">
+      <div class="watermark-grid" id="watermarkGrid"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-avatar">🦁</div>
+          <div>
+            <div class="brand-name-row">
+              <span class="brand-name-en">Mrs. Kheffa El-Etriby</span>
+              <span class="brand-name-ar">(أ. خفه الاتربي)</span>
+            </div>
+            <div class="brand-meta">
+              <span>🎓 Online English Teacher</span>
+              <span>•</span>
+              <span dir="ltr">📞 01090570624</span>
+              <span>•</span>
+              <span>Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</span>
+            </div>
+          </div>
+        </div>
+        <div class="voice-status" id="voiceStatus">🔊 Ready (en-US)</div>
+      </div>
+
+      <nav class="top-nav" aria-label="Revision Sections">
+        <a href="01-Vocabulary.html" class="nav-btn active"><span class="en-inline">01 • Vocabulary</span><span class="ar-inline">الكلمات</span></a>
+<a href="02-Grammar.html" class="nav-btn"><span class="en-inline">02 • Grammar</span><span class="ar-inline">القواعد</span></a>
+<a href="03-Reading.html" class="nav-btn"><span class="en-inline">03 • Reading</span><span class="ar-inline">القراءة</span></a>
+<a href="04-Comprehensive-Exam.html" class="nav-btn"><span class="en-inline">04 • Unit Exam</span><span class="ar-inline">الاختبار الشامل</span></a>
+
+      </nav>
+
+      <div class="page-banner">
+        <h1 class="en-title" dir="ltr">Unit 1: Living Things — Vocabulary Bank</h1>
+        <p class="ar-subtitle" dir="rtl">بنك كلمات الوحدة الأولى (الكائنات الحية) — نطق أمريكي بطيء وواضح مع جمل بسيطة للمبتدئين</p>
+      </div>
+    </header>
+    
+
+  <main class="container">
+    <div class="toolbar">
+      <input type="text" id="vocabSearch" class="search-input" placeholder="Search English or Arabic word... ابحث عن كلمة..." oninput="filterVocab()" />
+      <div class="count-pill" id="vocabCount">Showing 30 words</div>
+    </div>
+
+    <section class="vocab-grid" id="vocabGrid">
+      
+    <div class="vocab-card" data-word="beetle" data-ar="خنفساء">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#01</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('beetle', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">beetle</div>
+      <div class="word-ar" dir="rtl">خنفساء</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“A black beetle is on the leaf.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('A black beetle is on the leaf.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="butterfly" data-ar="فراشة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#02</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('butterfly', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">butterfly</div>
+      <div class="word-ar" dir="rtl">فراشة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The colorful butterfly has two wings.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The colorful butterfly has two wings.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="camel" data-ar="جمل">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#03</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('camel', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">camel</div>
+      <div class="word-ar" dir="rtl">جمل</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The camel walks in the hot desert.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The camel walks in the hot desert.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="creature" data-ar="مخلوق / كائن حي">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#04</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('creature', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">creature</div>
+      <div class="word-ar" dir="rtl">مخلوق / كائن حي</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Many small creatures live in the grass.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Many small creatures live in the grass.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="desert" data-ar="صحراء">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#05</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('desert', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">desert</div>
+      <div class="word-ar" dir="rtl">صحراء</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The desert is hot and dry.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The desert is hot and dry.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="dinosaur" data-ar="ديناصور">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#06</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('dinosaur', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">dinosaur</div>
+      <div class="word-ar" dir="rtl">ديناصور</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Dinosaurs lived a long time ago.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Dinosaurs lived a long time ago.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="eagle" data-ar="نسر">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#07</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('eagle', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">eagle</div>
+      <div class="word-ar" dir="rtl">نسر</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The eagle builds a nest high in a tree.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The eagle builds a nest high in a tree.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="extinct" data-ar="منقرض">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#08</span>
+          <span class="pos-badge">adjective</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('extinct', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">extinct</div>
+      <div class="word-ar" dir="rtl">منقرض</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Dinosaurs are extinct now.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Dinosaurs are extinct now.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="fur" data-ar="فرو">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#09</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('fur', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">fur</div>
+      <div class="word-ar" dir="rtl">فرو</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The cat has soft fur.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The cat has soft fur.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="furry" data-ar="ذو فرو / فروي">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#10</span>
+          <span class="pos-badge">adjective</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('furry', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">furry</div>
+      <div class="word-ar" dir="rtl">ذو فرو / فروي</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The furry fox lives in the wild.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The furry fox lives in the wild.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="heavy" data-ar="ثقيل">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#11</span>
+          <span class="pos-badge">adjective</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('heavy', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">heavy</div>
+      <div class="word-ar" dir="rtl">ثقيل</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The beetle is heavy.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The beetle is heavy.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="insect" data-ar="حشرة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#12</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('insect', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">insect</div>
+      <div class="word-ar" dir="rtl">حشرة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“An ant is a small insect.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('An ant is a small insect.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="journey" data-ar="رحلة طويلة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#13</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('journey', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">journey</div>
+      <div class="word-ar" dir="rtl">رحلة طويلة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Camels make a long journey.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Camels make a long journey.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="look after" data-ar="يعتني بـ / يرعى">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#14</span>
+          <span class="pos-badge">phrasal verb</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('look after', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">look after</div>
+      <div class="word-ar" dir="rtl">يعتني بـ / يرعى</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Zookeepers look after wild animals.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Zookeepers look after wild animals.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="look like" data-ar="يشبه / يبدو مثل">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#15</span>
+          <span class="pos-badge">phrase</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('look like', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">look like</div>
+      <div class="word-ar" dir="rtl">يشبه / يبدو مثل</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“A tortoise can look like a rock.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('A tortoise can look like a rock.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="nest" data-ar="عش">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#16</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('nest', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">nest</div>
+      <div class="word-ar" dir="rtl">عش</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Birds lay eggs in a nest.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Birds lay eggs in a nest.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="octopus" data-ar="أخطبوط">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#17</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('octopus', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">octopus</div>
+      <div class="word-ar" dir="rtl">أخطبوط</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The octopus swims in the ocean.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The octopus swims in the ocean.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="pond" data-ar="بركة ماء صغيرة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#18</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('pond', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">pond</div>
+      <div class="word-ar" dir="rtl">بركة ماء صغيرة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Small fish swim in the pond.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Small fish swim in the pond.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="quiet" data-ar="هادئ">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#19</span>
+          <span class="pos-badge">adjective</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('quiet', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">quiet</div>
+      <div class="word-ar" dir="rtl">هادئ</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Please be quiet near the birds.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Please be quiet near the birds.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="scratch" data-ar="يخدش / يحك">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#20</span>
+          <span class="pos-badge">verb</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('scratch', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">scratch</div>
+      <div class="word-ar" dir="rtl">يخدش / يحك</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The cat can scratch with its claws.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The cat can scratch with its claws.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="swan" data-ar="بجعة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#21</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('swan', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">swan</div>
+      <div class="word-ar" dir="rtl">بجعة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“A white swan swims on the pond.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('A white swan swims on the pond.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="tortoise" data-ar="سلحفاة برية">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#22</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('tortoise', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">tortoise</div>
+      <div class="word-ar" dir="rtl">سلحفاة برية</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The tortoise walks slowly on land.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The tortoise walks slowly on land.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="touch" data-ar="يلمس">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#23</span>
+          <span class="pos-badge">verb</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('touch', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">touch</div>
+      <div class="word-ar" dir="rtl">يلمس</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Do not touch wild animals.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Do not touch wild animals.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="wild" data-ar="بري / متوحش">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#24</span>
+          <span class="pos-badge">adjective</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('wild', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">wild</div>
+      <div class="word-ar" dir="rtl">بري / متوحش</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Lions and foxes live in the wild.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Lions and foxes live in the wild.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="wing" data-ar="جناح">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#25</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('wing', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">wing</div>
+      <div class="word-ar" dir="rtl">جناح</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“A bird uses its wing to fly.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('A bird uses its wing to fly.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="environment" data-ar="بيئة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#26</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('environment', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">environment</div>
+      <div class="word-ar" dir="rtl">بيئة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The ocean is a water environment.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The ocean is a water environment.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="trait" data-ar="صفة / سمة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#27</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('trait', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">trait</div>
+      <div class="word-ar" dir="rtl">صفة / سمة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Thick fur is a helpful trait.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Thick fur is a helpful trait.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="hump" data-ar="سنام الجمل">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#28</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('hump', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">hump</div>
+      <div class="word-ar" dir="rtl">سنام الجمل</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“A camel stores fat in its hump.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('A camel stores fat in its hump.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="flipper" data-ar="زعنفة">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#29</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('flipper', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">flipper</div>
+      <div class="word-ar" dir="rtl">زعنفة</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“Penguins use flippers to swim fast.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('Penguins use flippers to swim fast.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    <div class="vocab-card" data-word="polar bear" data-ar="دب قطبي">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-num">#30</span>
+          <span class="pos-badge">noun</span>
+        </div>
+        <button class="audio-btn btn-word" onclick="speakEnglish('polar bear', 0.8)">🔊 Word</button>
+      </div>
+      <div class="word-en" dir="ltr">polar bear</div>
+      <div class="word-ar" dir="rtl">دب قطبي</div>
+      <div class="example-box">
+        <div class="example-en" dir="ltr">“The polar bear has white fur.”</div>
+        <button class="audio-btn btn-sent" onclick="speakEnglish('The polar bear has white fur.', 0.82)">🔊 Sentence</button>
+      </div>
+    </div>
+    
+    </section>
+  </main>
+
+  
+    <footer class="bottom-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher
+        </div>
+        <div dir="ltr">📞 01090570624 • Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</div>
+      </div>
+    </footer>
+    
+
+  <script>
+    
+  // Populate Watermark
+  (function initWatermark() {
+    const grid = document.getElementById('watermarkGrid');
+    if (!grid) return;
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'watermark-item';
+      el.textContent = 'Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624';
+      grid.appendChild(el);
+    }
+  })();
+
+  // Web Speech API (en-US) Helper
+  function speakEnglish(text, rate = 0.82, onEndCallback = null) {
+    if (!('speechSynthesis' in window)) {
+      updateVoiceStatus('⚠️ Audio not supported');
+      if (onEndCallback) onEndCallback();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = rate;
+    utter.pitch = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const usVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-us'))
+                 || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (usVoice) utter.voice = usVoice;
+
+    utter.onstart = () => updateVoiceStatus('🔊 Speaking (en-US)...');
+    utter.onend = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    utter.onerror = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function updateVoiceStatus(msg) {
+    const el = document.getElementById('voiceStatus');
+    if (el) el.textContent = msg;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  function toggleAnswer(id, btn) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const isOpen = box.classList.toggle('open');
+    btn.innerHTML = isOpen
+      ? '🙈 إخفاء الإجابة / Hide Answer'
+      : '👁️ إظهار الإجابة / Show Answer';
+  }
+
+    function filterVocab() {
+      const q = document.getElementById('vocabSearch').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.vocab-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const w = card.getAttribute('data-word') || '';
+        const ar = card.getAttribute('data-ar') || '';
+        const match = !q || w.includes(q) || ar.includes(q);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('vocabCount').textContent = 'Showing ' + visible + ' words';
+    }
+  </script>
+</body>
+</html>

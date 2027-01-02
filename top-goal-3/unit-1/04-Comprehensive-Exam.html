@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 Comprehensive Exam — Top Goal 3 | Mrs. Kheffa El-Etriby</title>
+  <style>
+    
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #0f4c81;
+    --primary-dark: #093256;
+    --accent: #0ea5e9;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --violet: #7c3aed;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success-bg: #ecfdf5;
+    --success-bd: #10b981;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Repeating Diagonal Watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+    opacity: 0.055;
+  }
+  .watermark-grid {
+    position: absolute;
+    width: 220%;
+    height: 220%;
+    top: -60%;
+    left: -60%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(360px, 1fr));
+    gap: 72px;
+    transform: rotate(-28deg);
+  }
+  .watermark-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f4c81;
+    white-space: nowrap;
+    user-select: none;
+    text-align: center;
+  }
+
+  /* Header & Navigation */
+  .top-header {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--teal) 100%);
+    color: #fff;
+    padding: 18px 20px 26px;
+    box-shadow: 0 6px 22px rgba(9, 50, 86, 0.22);
+  }
+  .brand-bar {
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 12px 16px;
+    backdrop-filter: blur(6px);
+  }
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .brand-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand-name-en {
+    font-size: 1.15rem;
+    font-weight: 800;
+    direction: ltr;
+  }
+  .brand-name-ar {
+    font-size: 1.05rem;
+    font-weight: 700;
+    direction: rtl;
+    color: #fde68a;
+  }
+  .brand-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    margin-top: 2px;
+  }
+  .voice-status {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(110, 231, 183, 0.5);
+    color: #ecfdf5;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    direction: ltr;
+  }
+
+  .top-nav {
+    max-width: 1120px;
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .nav-btn {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
+  }
+  .nav-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .en-inline { direction: ltr; }
+  .ar-inline { direction: rtl; font-size: 0.88rem; }
+
+  .page-banner {
+    max-width: 1120px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .en-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .ar-subtitle {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 1120px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+  }
+
+  /* Audio / Reveal Buttons */
+  .audio-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    direction: ltr;
+  }
+  .audio-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .audio-btn:active { transform: scale(0.98); }
+  .btn-word { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+  .btn-sent { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+
+  .reveal-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .reveal-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .answer-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: var(--success-bg);
+    border-right: 4px solid var(--success-bd);
+    border-left: 4px solid var(--success-bd);
+    color: #064e3b;
+  }
+  .answer-box.open { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Footer */
+  .bottom-footer {
+    position: relative;
+    z-index: 10;
+    background: var(--primary-dark);
+    color: #e2e8f0;
+    padding: 18px 20px;
+    margin-top: 40px;
+    border-top: 4px solid var(--accent);
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 640px) {
+    .brand-bar { padding: 10px 12px; }
+    .container { padding: 0 12px; margin-top: 18px; }
+  }
+
+    .exam-banner-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 4px solid var(--violet);
+    }
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .exam-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--violet);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exam-top { display: flex; justify-content: space-between; align-items: center; }
+    .exam-qnum { font-weight: 800; color: var(--primary-dark); font-size: 0.9rem; }
+    .sec-tag {
+      background: #ede9fe;
+      color: #5b21b6;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .exam-q { font-size: 1.04rem; font-weight: 700; color: #0f172a; }
+    .exam-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .opt-pill {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  
+    <div class="watermark-layer" aria-hidden="true">
+      <div class="watermark-grid" id="watermarkGrid"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-avatar">🦁</div>
+          <div>
+            <div class="brand-name-row">
+              <span class="brand-name-en">Mrs. Kheffa El-Etriby</span>
+              <span class="brand-name-ar">(أ. خفه الاتربي)</span>
+            </div>
+            <div class="brand-meta">
+              <span>🎓 Online English Teacher</span>
+              <span>•</span>
+              <span dir="ltr">📞 01090570624</span>
+              <span>•</span>
+              <span>Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</span>
+            </div>
+          </div>
+        </div>
+        <div class="voice-status" id="voiceStatus">🔊 Ready (en-US)</div>
+      </div>
+
+      <nav class="top-nav" aria-label="Revision Sections">
+        <a href="01-Vocabulary.html" class="nav-btn"><span class="en-inline">01 • Vocabulary</span><span class="ar-inline">الكلمات</span></a>
+<a href="02-Grammar.html" class="nav-btn"><span class="en-inline">02 • Grammar</span><span class="ar-inline">القواعد</span></a>
+<a href="03-Reading.html" class="nav-btn"><span class="en-inline">03 • Reading</span><span class="ar-inline">القراءة</span></a>
+<a href="04-Comprehensive-Exam.html" class="nav-btn active"><span class="en-inline">04 • Unit Exam</span><span class="ar-inline">الاختبار الشامل</span></a>
+
+      </nav>
+
+      <div class="page-banner">
+        <h1 class="en-title" dir="ltr">Unit 1: Living Things — Comprehensive Unit Exam (35 Questions)</h1>
+        <p class="ar-subtitle" dir="rtl">اختبار شامل على الوحدة الأولى (كلمات + قواعد + قراءة وفهم) — الإجابات مخفية حتى الضغط على إظهار الإجابة</p>
+      </div>
+    </header>
+    
+
+  <main class="container">
+    <div class="exam-banner-box">
+      <div>
+        <strong dir="ltr">📝 Total Questions: 35 Questions</strong>
+        <div dir="rtl" style="font-size:0.9rem; color:var(--muted);">حلّ الأسئلة أولاً ثم اضغط على «إظهار الإجابة» أسفل كل سؤال لمراجعة إجابتك.</div>
+      </div>
+      <div class="badge-pill" style="background:#f3e8ff; color:#6b21a8; padding:7px 14px; border-radius:999px; font-weight:700;">
+        Top Goal 3 • Unit 1
+      </div>
+    </div>
+
+    <section class="exam-grid">
+      
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 01 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">A ______ is a colorful insect with wings.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">butterfly</span><span class="opt-pill" dir="ltr">camel</span><span class="opt-pill" dir="ltr">pond</span><span class="opt-pill" dir="ltr">nest</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('A ______ is a colorful insect with wings.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-1', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-1">
+        <div dir="ltr"><strong>Model Answer:</strong> butterfly</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الفراشة حشرة ملونة ولها أجنحة.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 02 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">Dinosaurs are ______; they do not live on Earth anymore.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">extinct</span><span class="opt-pill" dir="ltr">furry</span><span class="opt-pill" dir="ltr">quiet</span><span class="opt-pill" dir="ltr">heavy</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Dinosaurs are ______; they do not live on Earth anymore.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-2', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-2">
+        <div dir="ltr"><strong>Model Answer:</strong> extinct</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> كلمة extinct تعني منقرض.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 03 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">An ______ is a sea animal that lives underwater.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">octopus</span><span class="opt-pill" dir="ltr">eagle</span><span class="opt-pill" dir="ltr">tortoise</span><span class="opt-pill" dir="ltr">beetle</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('An ______ is a sea animal that lives underwater.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-3', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-3">
+        <div dir="ltr"><strong>Model Answer:</strong> octopus</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الأخطبوط يعيش تحت الماء في المحيط.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 04 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">Birds build a ______ to lay their eggs.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">nest</span><span class="opt-pill" dir="ltr">pond</span><span class="opt-pill" dir="ltr">fur</span><span class="opt-pill" dir="ltr">wing</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Birds build a ______ to lay their eggs.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-4', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-4">
+        <div dir="ltr"><strong>Model Answer:</strong> nest</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> تبني الطيور عشاً (nest) لتضع فيه بيضها.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 05 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">Camels live in the hot ______.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">desert</span><span class="opt-pill" dir="ltr">pond</span><span class="opt-pill" dir="ltr">wing</span><span class="opt-pill" dir="ltr">nest</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Camels live in the hot ______.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-5', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-5">
+        <div dir="ltr"><strong>Model Answer:</strong> desert</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> تعيش الجمال في الصحراء (desert).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 06 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">A ______ is a slow animal that walks on land and has a shell.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">tortoise</span><span class="opt-pill" dir="ltr">eagle</span><span class="opt-pill" dir="ltr">butterfly</span><span class="opt-pill" dir="ltr">shark</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('A ______ is a slow animal that walks on land and has a shell.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-6', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-6">
+        <div dir="ltr"><strong>Model Answer:</strong> tortoise</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> السلحفاة البرية (tortoise) تمشي ببطء على اليابسة.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 07 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">Wild animals live in the ______.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">wild</span><span class="opt-pill" dir="ltr">extinct</span><span class="opt-pill" dir="ltr">salty</span><span class="opt-pill" dir="ltr">quiet</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Wild animals live in the ______.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-7', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-7">
+        <div dir="ltr"><strong>Model Answer:</strong> wild</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> تعيش الحيوانات البرية في البرية (the wild).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 08 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">The furry fox has soft ______ on its body.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">fur</span><span class="opt-pill" dir="ltr">wing</span><span class="opt-pill" dir="ltr">pond</span><span class="opt-pill" dir="ltr">desert</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('The furry fox has soft ______ on its body.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-8', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-8">
+        <div dir="ltr"><strong>Model Answer:</strong> fur</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الفرو (fur) يغطي جسم الثعلب.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 09 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">An ______ can fly high and has a nest in a tree.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">eagle</span><span class="opt-pill" dir="ltr">octopus</span><span class="opt-pill" dir="ltr">tortoise</span><span class="opt-pill" dir="ltr">camel</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('An ______ can fly high and has a nest in a tree.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-9', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-9">
+        <div dir="ltr"><strong>Model Answer:</strong> eagle</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> النسر (eagle) يطير عالياً ويبني عشه في الأشجار.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 10 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">Small fish swim in the ______.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">pond</span><span class="opt-pill" dir="ltr">desert</span><span class="opt-pill" dir="ltr">nest</span><span class="opt-pill" dir="ltr">fur</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Small fish swim in the ______.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-10', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-10">
+        <div dir="ltr"><strong>Model Answer:</strong> pond</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> تسبح الأسماك الصغيرة في البركة (pond).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 11 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">Zookeepers ______ wild and injured animals.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">look after</span><span class="opt-pill" dir="ltr">look like</span><span class="opt-pill" dir="ltr">scratch</span><span class="opt-pill" dir="ltr">fly</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Zookeepers ______ wild and injured animals.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-11', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-11">
+        <div dir="ltr"><strong>Model Answer:</strong> look after</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يعتني حراس الحيوان بالحيوانات (look after).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 12 / 35</span>
+        <span class="sec-tag">Vocabulary</span>
+      </div>
+      <div class="exam-q" dir="ltr">A camel makes a long ______ across the desert.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">journey</span><span class="opt-pill" dir="ltr">wing</span><span class="opt-pill" dir="ltr">pond</span><span class="opt-pill" dir="ltr">nest</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('A camel makes a long ______ across the desert.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-12', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-12">
+        <div dir="ltr"><strong>Model Answer:</strong> journey</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يقوم الجمل برحلة طويلة (journey).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 13 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">Insects ______ by other animals.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">are eaten</span><span class="opt-pill" dir="ltr">is eaten</span><span class="opt-pill" dir="ltr">eat</span><span class="opt-pill" dir="ltr">eats</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Insects ______ by other animals.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-13', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-13">
+        <div dir="ltr"><strong>Model Answer:</strong> are eaten</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> جمع + المضارع المبني للمجهول = are + V3.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 14 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">Butterflies ______ seen in cold seasons.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">aren't</span><span class="opt-pill" dir="ltr">isn't</span><span class="opt-pill" dir="ltr">don't</span><span class="opt-pill" dir="ltr">doesn't</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Butterflies ______ seen in cold seasons.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-14', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-14">
+        <div dir="ltr"><strong>Model Answer:</strong> aren't</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> نفي الجمع في المضارع المبني للمجهول = aren't + V3.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 15 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">A tortoise ______ found in the mountains.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">is</span><span class="opt-pill" dir="ltr">are</span><span class="opt-pill" dir="ltr">find</span><span class="opt-pill" dir="ltr">found</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('A tortoise ______ found in the mountains.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-15', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-15">
+        <div dir="ltr"><strong>Model Answer:</strong> is</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> مفرد + المضارع المبني للمجهول = is + V3.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 16 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">______ dinosaur bones found on the Moon?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">Are</span><span class="opt-pill" dir="ltr">Is</span><span class="opt-pill" dir="ltr">Do</span><span class="opt-pill" dir="ltr">Does</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('______ dinosaur bones found on the Moon?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-16', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-16">
+        <div dir="ltr"><strong>Model Answer:</strong> Are</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> سؤال بهل في المبني للمجهول مع جمع = Are + فاعل + V3.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 17 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">Wild animals ______ seen in houses.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">aren't</span><span class="opt-pill" dir="ltr">isn't</span><span class="opt-pill" dir="ltr">are</span><span class="opt-pill" dir="ltr">is</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Wild animals ______ seen in houses.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-17', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-17">
+        <div dir="ltr"><strong>Model Answer:</strong> aren't</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الحيوانات البرية لا تُرى في المنازل (aren't seen).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 18 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">Dinosaur bones ______ studied by scientists.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">are</span><span class="opt-pill" dir="ltr">is</span><span class="opt-pill" dir="ltr">study</span><span class="opt-pill" dir="ltr">studying</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Dinosaur bones ______ studied by scientists.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-18', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-18">
+        <div dir="ltr"><strong>Model Answer:</strong> are</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> عظام الديناصورات تُدرس بواسطة العلماء (are studied).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 19 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">The desert is ______ camels live.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">where</span><span class="opt-pill" dir="ltr">who</span><span class="opt-pill" dir="ltr">what</span><span class="opt-pill" dir="ltr">when</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('The desert is ______ camels live.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-19', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-19">
+        <div dir="ltr"><strong>Model Answer:</strong> where</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> نستخدم where للإشارة إلى المكان.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 20 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">A nest is ______ eagles lay their eggs.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">where</span><span class="opt-pill" dir="ltr">which</span><span class="opt-pill" dir="ltr">who</span><span class="opt-pill" dir="ltr">when</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('A nest is ______ eagles lay their eggs.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-20', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-20">
+        <div dir="ltr"><strong>Model Answer:</strong> where</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> العش هو المكان الذي تضع فيه النسور بيضها.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 21 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">______ those the trees where the monkeys play?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">Are</span><span class="opt-pill" dir="ltr">Is</span><span class="opt-pill" dir="ltr">Where</span><span class="opt-pill" dir="ltr">Does</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('______ those the trees where the monkeys play?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-21', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-21">
+        <div dir="ltr"><strong>Model Answer:</strong> Are</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الأشجار جمع لذلك نستخدم Are في السؤال.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 22 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">That's ______ butterflies fly.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">where</span><span class="opt-pill" dir="ltr">who</span><span class="opt-pill" dir="ltr">which</span><span class="opt-pill" dir="ltr">what</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('That\'s ______ butterflies fly.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-22', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-22">
+        <div dir="ltr"><strong>Model Answer:</strong> where</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> نستخدم That's where لوصف ما يحدث في مكان.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 23 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">Animals ______ looked after by kind people.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">are</span><span class="opt-pill" dir="ltr">is</span><span class="opt-pill" dir="ltr">look</span><span class="opt-pill" dir="ltr">looking</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Animals ______ looked after by kind people.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-23', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-23">
+        <div dir="ltr"><strong>Model Answer:</strong> are</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الجمع في المبني للمجهول يأخذ are + التصريف الثالث.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 24 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">Is it ______ in houses?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">found</span><span class="opt-pill" dir="ltr">find</span><span class="opt-pill" dir="ltr">finds</span><span class="opt-pill" dir="ltr">finding</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Is it ______ in houses?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-24', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-24">
+        <div dir="ltr"><strong>Model Answer:</strong> found</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> بعد is في المبني للمجهول نضع التصريف الثالث (found).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 25 / 35</span>
+        <span class="sec-tag">Grammar</span>
+      </div>
+      <div class="exam-q" dir="ltr">The ocean is ______ sharks and octopuses live.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">where</span><span class="opt-pill" dir="ltr">who</span><span class="opt-pill" dir="ltr">what</span><span class="opt-pill" dir="ltr">when</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('The ocean is ______ sharks and octopuses live.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-25', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-25">
+        <div dir="ltr"><strong>Model Answer:</strong> where</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> المحيط مكان لذلك نستخدم where.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 26 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">True or False: Penguins use their wings as flippers to swim.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">True</span><span class="opt-pill" dir="ltr">False</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('True or False: Penguins use their wings as flippers to swim.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-26', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-26">
+        <div dir="ltr"><strong>Model Answer:</strong> True</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> صحيح (True)، تستخدم البطاريق أجنحتها كزعانف للسباحة.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 27 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">True or False: Polar bears have white fur that helps them hide in snow.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">True</span><span class="opt-pill" dir="ltr">False</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('True or False: Polar bears have white fur that helps them hide in snow.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-27', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-27">
+        <div dir="ltr"><strong>Model Answer:</strong> True</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> صحيح (True)، الفرو الأبيض يساعد الدب القطبي على التخفي في الثلج.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 28 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">True or False: Dinosaurs are still walking in parks today.</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">True</span><span class="opt-pill" dir="ltr">False</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('True or False: Dinosaurs are still walking in parks today.', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-28', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-28">
+        <div dir="ltr"><strong>Model Answer:</strong> False</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> خطأ (False)، الديناصورات منقرضة (extinct).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 29 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">Where do camels store extra food to survive without water for months?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">In their furry hump</span><span class="opt-pill" dir="ltr">In a pond</span><span class="opt-pill" dir="ltr">In a nest</span><span class="opt-pill" dir="ltr">Under the sea</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Where do camels store extra food to survive without water for months?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-29', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-29">
+        <div dir="ltr"><strong>Model Answer:</strong> In their furry hump</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يخزن الجمل الدهون/الغذاء الإضافي في سنامه (hump).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 30 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">Which animal can change the color and texture of its skin to hide?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">Octopus</span><span class="opt-pill" dir="ltr">Camel</span><span class="opt-pill" dir="ltr">Tortoise</span><span class="opt-pill" dir="ltr">Swan</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Which animal can change the color and texture of its skin to hide?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-30', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-30">
+        <div dir="ltr"><strong>Model Answer:</strong> Octopus</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> يستطيع الأخطبوط تغيير لون وملمس جلده للاختباء.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 31 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">Where do raccoons live according to the science text?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">In urban (city-like) environments</span><span class="opt-pill" dir="ltr">In the ocean</span><span class="opt-pill" dir="ltr">On the Moon</span><span class="opt-pill" dir="ltr">In polar ice</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Where do raccoons live according to the science text?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-31', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-31">
+        <div dir="ltr"><strong>Model Answer:</strong> In urban (city-like) environments</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> تعيش الراكون في البيئات الحضرية (المدن).</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 32 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">What are the three kinds of animal traits mentioned in Unit 1?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">Body parts, body coverings, and behavior</span><span class="opt-pill" dir="ltr">Cars, trains, and planes</span><span class="opt-pill" dir="ltr">Books, pens, and desks</span><span class="opt-pill" dir="ltr">Rain, snow, and wind</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('What are the three kinds of animal traits mentioned in Unit 1?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-32', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-32">
+        <div dir="ltr"><strong>Model Answer:</strong> Body parts, body coverings, and behavior</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الصفات الثلاث هي: أجزاء الجسم، أغطية الجسم، والسلوك.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 33 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">Why do chameleons change their body covering color?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">To hide from danger and reflect emotions</span><span class="opt-pill" dir="ltr">To fly in the sky</span><span class="opt-pill" dir="ltr">To swim underwater</span><span class="opt-pill" dir="ltr">To build nests</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Why do chameleons change their body covering color?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-33', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-33">
+        <div dir="ltr"><strong>Model Answer:</strong> To hide from danger and reflect emotions</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> تغير الحرباوات لونها للاختباء من الخطر وعكس المشاعر.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 34 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">Which environment is full of trees with nests and tigers?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">Forest-based environment</span><span class="opt-pill" dir="ltr">Desert-based environment</span><span class="opt-pill" dir="ltr">Water-based environment</span><span class="opt-pill" dir="ltr">Space environment</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('Which environment is full of trees with nests and tigers?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-34', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-34">
+        <div dir="ltr"><strong>Model Answer:</strong> Forest-based environment</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> الغابة مليئة بالأشجار والأعشاش وتعيش فيها النمور.</div>
+      </div>
+    </div>
+    
+    <div class="exam-card">
+      <div class="exam-top">
+        <span class="exam-qnum">Question 35 / 35</span>
+        <span class="sec-tag">Reading</span>
+      </div>
+      <div class="exam-q" dir="ltr">In 'Fun in the Park', what did Oli and Amber see near the water?</div>
+      <div class="exam-opts"><span class="opt-pill" dir="ltr">A tortoise and a beetle</span><span class="opt-pill" dir="ltr">A real dinosaur and a tiger</span><span class="opt-pill" dir="ltr">A whale and a polar bear</span><span class="opt-pill" dir="ltr">An eagle's nest in the sea</span></div>
+      <div class="exam-actions">
+        <button class="audio-btn btn-word" onclick="speakEnglish('In \'Fun in the Park\', what did Oli and Amber see near the water?', 0.82)">🔊 Listen</button>
+        <button class="reveal-btn" style="margin-top:0;" onclick="toggleAnswer('e-ans-35', this)">👁️ إظهار الإجابة / Show Answer</button>
+      </div>
+      <div class="answer-box" id="e-ans-35">
+        <div dir="ltr"><strong>Model Answer:</strong> A tortoise and a beetle</div>
+        <div dir="rtl" style="margin-top:4px;"><strong>التوضيح:</strong> رأى أولي وأمبر سلحفاة برية وخنفساء قرب الماء.</div>
+      </div>
+    </div>
+    
+    </section>
+  </main>
+
+  
+    <footer class="bottom-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher
+        </div>
+        <div dir="ltr">📞 01090570624 • Saudi Curriculum • Top Goal 3 • Unit 1: Living Things</div>
+      </div>
+    </footer>
+    
+
+  <script>
+    
+  // Populate Watermark
+  (function initWatermark() {
+    const grid = document.getElementById('watermarkGrid');
+    if (!grid) return;
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'watermark-item';
+      el.textContent = 'Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624';
+      grid.appendChild(el);
+    }
+  })();
+
+  // Web Speech API (en-US) Helper
+  function speakEnglish(text, rate = 0.82, onEndCallback = null) {
+    if (!('speechSynthesis' in window)) {
+      updateVoiceStatus('⚠️ Audio not supported');
+      if (onEndCallback) onEndCallback();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = rate;
+    utter.pitch = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const usVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-us'))
+                 || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (usVoice) utter.voice = usVoice;
+
+    utter.onstart = () => updateVoiceStatus('🔊 Speaking (en-US)...');
+    utter.onend = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    utter.onerror = () => {
+      updateVoiceStatus('🔊 Ready (en-US)');
+      if (onEndCallback) onEndCallback();
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function updateVoiceStatus(msg) {
+    const el = document.getElementById('voiceStatus');
+    if (el) el.textContent = msg;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  function toggleAnswer(id, btn) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const isOpen = box.classList.toggle('open');
+    btn.innerHTML = isOpen
+      ? '🙈 إخفاء الإجابة / Hide Answer'
+      : '👁️ إظهار الإجابة / Show Answer';
+  }
+
+  </script>
+</body>
+</html>

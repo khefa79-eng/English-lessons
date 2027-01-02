@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Goal 3 - Unit 3: Interests | 02 Grammar</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142842;
+      --teal: #0f766e;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --c-hl: #b91c1c; --c-hl-bg: #fee2e2;
+      --c-aux: #1d4ed8; --c-aux-bg: #dbeafe;
+      --c-v3: #047857; --c-v3-bg: #d1fae5;
+      --c-for: #7c3aed; --c-for-bg: #ede9fe;
+      --c-since: #c2410c; --c-since-bg: #ffedd5;
+      --c-just: #0369a1; --c-just-bg: #e0f2fe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Cairo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Ctext x='20' y='140' transform='rotate(-22 260 130)' fill='%231e3a5f' font-family='Segoe UI, Arial, sans-serif' font-size='16' font-weight='700'%3EMrs. Kheffa El-Etriby | Online English Teacher | 01090570624%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .page-wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+    .brand-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 55%, var(--teal));
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 24px rgba(30, 58, 95, 0.18);
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .brand-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+    }
+    .teacher-badge strong { color: #fde68a; }
+
+    .unit-title-box h1 { font-size: 26px; direction: ltr; text-align: left; margin-bottom: 4px; }
+    .unit-title-box p { font-size: 15px; color: #e2e8f0; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 700; }
+
+    .tag-hl, .tag-aux, .tag-v3, .tag-for, .tag-since, .tag-just {
+      padding: 2px 7px; border-radius: 6px; font-weight: 800; display: inline-block;
+    }
+    .tag-hl { color: var(--c-hl); background: var(--c-hl-bg); }
+    .tag-aux { color: var(--c-aux); background: var(--c-aux-bg); }
+    .tag-v3 { color: var(--c-v3); background: var(--c-v3-bg); }
+    .tag-for { color: var(--c-for); background: var(--c-for-bg); }
+    .tag-since { color: var(--c-since); background: var(--c-since-bg); }
+    .tag-just { color: var(--c-just); background: var(--c-just-bg); }
+
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--navy);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .rule-card.teal { border-right-color: var(--teal); }
+    .rule-card.gold { border-right-color: var(--gold); }
+
+    .rule-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .rule-header h2 { font-size: 21px; color: var(--navy); direction: ltr; text-align: left; }
+    .rule-header span { font-size: 16px; font-weight: 700; color: var(--teal); }
+
+    .ar-explain {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .formula-box {
+      direction: ltr; text-align: left; background: #f1f5f9; border: 2px dashed var(--navy);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 16px; font-weight: 700;
+    }
+
+    .sub-heading {
+      font-size: 16px; font-weight: 800; color: var(--navy); margin: 16px 0 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .sub-heading .en { direction: ltr; text-align: left; }
+
+    .examples-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .example-row {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      direction: ltr; text-align: left;
+    }
+    .example-text { flex: 1; min-width: 240px; }
+    .example-en { font-size: 16px; font-weight: 600; direction: ltr; text-align: left; }
+    .example-ar { font-size: 14px; color: var(--muted); direction: rtl; text-align: right; margin-top: 2px; }
+
+    .speak-btn {
+      background: var(--teal); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .speak-btn:hover { background: var(--navy); }
+
+    .compare-table {
+      width: 100%; border-collapse: collapse; margin: 12px 0; direction: ltr; text-align: left;
+    }
+    .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px 12px; font-size: 15px; }
+    .compare-table th { background: var(--navy); color: #fff; }
+
+    .section-banner {
+      background: var(--navy); color: #fff; border-right: 6px solid var(--gold); border-radius: 12px;
+      padding: 12px 18px; margin: 26px 0 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .section-banner .en { direction: ltr; text-align: left; font-weight: 700; font-size: 18px; }
+    .section-banner .ar { color: #fde68a; font-weight: 700; }
+
+    .q-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 12px; direction: ltr; text-align: left;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .q-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; direction: ltr; text-align: left; }
+    .q-type {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: var(--gold-light); color: #92400e; margin-right: 8px;
+    }
+
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 8px 0 10px; }
+    .choice-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 15px; direction: ltr; text-align: left; }
+
+    .reveal-btn {
+      background: var(--navy); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .reveal-btn:hover { background: var(--teal); }
+
+    .answer-box {
+      display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #6ee7b7; border-left: 5px solid #047857;
+    }
+    .answer-box.show { display: block; }
+    .answer-en { color: #065f46; font-weight: 800; direction: ltr; text-align: left; }
+    .answer-ar { color: #334155; font-size: 14px; direction: rtl; text-align: right; margin-top: 4px; }
+
+    .brand-footer {
+      margin-top: 32px; background: var(--navy-dark); color: #e2e8f0; border-top: 4px solid var(--gold);
+      border-radius: 16px; padding: 18px 22px; text-align: center; font-size: 14px;
+    }
+    .brand-footer strong { color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="brand-top">
+        <div class="unit-title-box">
+          <h1>Top Goal 3 &bull; Unit 3: Interests &mdash; Grammar Guide</h1>
+          <p>شرح القواعد بالألوان مع 5 أمثلة لكل نقطة وتدريبات متدرجة بإجابات مخفية</p>
+        </div>
+        <div class="teacher-badge">
+          <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+          <div><strong>Title:</strong> Online English Teacher</div>
+          <div><strong>Phone:</strong> 01090570624</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="legend">
+        <span class="tag-hl">How long</span>
+        <span class="tag-aux">have / has</span>
+        <span class="tag-v3">Past Participle (V3)</span>
+        <span class="tag-for">for + مدة زمنية</span>
+        <span class="tag-since">since + نقطة بداية</span>
+        <span class="tag-just">just / never</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold" id="testVoiceBtn" type="button">🔊 Test Voice</button>
+        <button class="btn btn-navy" id="toggleAllBtn" type="button">إظهار كل الإجابات / Show All</button>
+      </div>
+    </div>
+
+    <!-- RULE 1 -->
+    <section class="rule-card">
+      <div class="rule-header">
+        <h2>1. Present Perfect Questions &amp; with for / since</h2>
+        <span>المضارع التام مع How long و for و since</span>
+      </div>
+
+      <div class="ar-explain">
+        نستخدم <strong>المضارع التام (Present Perfect)</strong> للتحدث عن نشاط بدأ في الماضي وما زال مستمراً حتى الآن.
+        <br/>• مع الضمائر <strong>I / You / We / They</strong> نستخدم <span class="tag-aux">have</span> + <span class="tag-v3">V3</span>.
+        <br/>• مع الضمائر <strong>He / She / It</strong> نستخدم <span class="tag-aux">has</span> + <span class="tag-v3">V3</span>.
+        <br/>• نستخدم <span class="tag-for">for</span> مع <strong>طول المدة الزمنية</strong> (مثل: <em>two years, six years, three weeks, 1.5 hours</em>).
+        <br/>• نستخدم <span class="tag-since">since</span> مع <strong>وقت بداية الحدث</strong> (مثل: <em>February, 2019, last week, she was a baby</em>).
+      </div>
+
+      <div class="formula-box">
+        <span class="tag-hl">How long</span> + <span class="tag-aux">have / has</span> + Subject + <span class="tag-v3">Past Participle (V3)</span> ...?<br/>
+        Subject + <span class="tag-aux">have / has</span> + <span class="tag-v3">V3</span> + <span class="tag-for">for</span> + amount of time / <span class="tag-since">since</span> + starting time.
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr><th>for + Amount of Time (مدة زمنية)</th><th>since + Starting Point (بداية الزمن)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>for two years, for six years, for three weeks, for 1.5 hours, for ten years</td><td>since February, since 2010, since 2019, since March, since last week, since I was 7</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-heading"><span class="en">A. How long Questions (أسئلة المدة الزمنية)</span><span>5 أمثلة</span></div>
+      <div class="examples-list" id="exHowLong"></div>
+
+      <div class="sub-heading"><span class="en">B. Present Perfect with for (مدة زمنية)</span><span>5 أمثلة</span></div>
+      <div class="examples-list" id="exFor"></div>
+
+      <div class="sub-heading"><span class="en">C. Present Perfect with since (وقت البداية)</span><span>5 أمثلة</span></div>
+      <div class="examples-list" id="exSince"></div>
+    </section>
+
+    <!-- RULE 2 -->
+    <section class="rule-card teal">
+      <div class="rule-header">
+        <h2>2. Present Perfect vs. Simple Past with just</h2>
+        <span>المضارع التام مقابل الماضي البسيط مع just و never</span>
+      </div>
+
+      <div class="ar-explain">
+        <ul>
+          <li>نستخدم <strong>Present Perfect</strong> للأحداث المستمرة أو المتكررة التي بدأت في الماضي، أو مع <span class="tag-just">never</span> للأشياء التي لم تحدث أبداً من قبل.</li>
+          <li>نستخدم <strong>Simple Past with just</strong> لوصف حدث <strong>انتهى منذ لحظة قصيرة جداً</strong> (مثل: <em>I just returned from a trip this morning.</em>).</li>
+        </ul>
+      </div>
+
+      <div class="formula-box">
+        Present Perfect: Subject + <span class="tag-aux">have / has</span> + (<span class="tag-just">never / just</span>) + <span class="tag-v3">V3</span><br/>
+        Simple Past with just: Subject + <span class="tag-just">just</span> + <strong>Past Verb (V2)</strong>
+      </div>
+
+      <div class="sub-heading"><span class="en">A. Present Perfect (Unfinished / Repeated / never)</span><span>5 أمثلة</span></div>
+      <div class="examples-list" id="exPP"></div>
+
+      <div class="sub-heading"><span class="en">B. Simple Past &amp; Present Perfect with just</span><span>5 أمثلة</span></div>
+      <div class="examples-list" id="exJust"></div>
+    </section>
+
+    <!-- RULE 3: WORD WORK (-ion) -->
+    <section class="rule-card gold">
+      <div class="rule-header">
+        <h2>3. Word Work: Suffix -ion (Making Nouns)</h2>
+        <span>تكوين الأسماء بإضافة اللاحقة ion- (صفحة 43)</span>
+      </div>
+      <div class="ar-explain">نضيف <strong>-ion</strong> إلى نهاية بعض الأفعال لتحويلها إلى <strong>أسماء (Things/Nouns)</strong>:</div>
+      <table class="compare-table">
+        <thead><tr><th>Action (Verb) — الفعل</th><th>Thing (Noun) — الاسم</th><th>Arabic Meaning — المعنى</th></tr></thead>
+        <tbody>
+          <tr><td>invite</td><td><strong>invitation</strong></td><td>يدعو ← دعوة</td></tr>
+          <tr><td>collect</td><td><strong>collection</strong></td><td>يجمع ← مجموعة</td></tr>
+          <tr><td>correct</td><td><strong>correction</strong></td><td>يصحح ← تصحيح</td></tr>
+          <tr><td>invent</td><td><strong>invention</strong></td><td>يخترع ← اختراع</td></tr>
+          <tr><td>educate</td><td><strong>education</strong></td><td>يعلّم ← تعليم</td></tr>
+          <tr><td>react</td><td><strong>reaction</strong></td><td>يتفاعل ← رد فعل</td></tr>
+          <tr><td>reflect</td><td><strong>reflection</strong></td><td>يعكس ← انعكاس</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="section-banner">
+      <span class="en">Grammar Practice Exercises (20 Questions)</span>
+      <span class="ar">تدريبات شاملة على القواعد &mdash; اضغط لإظهار الإجابة</span>
+    </div>
+    <div id="practiceContainer"></div>
+
+    <footer class="brand-footer">
+      <div><strong>Top Goal 3</strong> &bull; Unit 3: Interests &mdash; Interactive Grammar Revision</div>
+      <div style="margin-top:6px;">
+        <strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) |
+        <strong>Title:</strong> Online English Teacher |
+        <strong>Phone:</strong> 01090570624
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SpeechEngine = {
+      voice: null,
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+          for (const name of preferred) {
+            const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us') && v.name.includes(name));
+            if (match) { this.voice = match; return; }
+          }
+          this.voice =
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us' && /natural|online|google/i.test(v.name)) ||
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us') ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-')) || null;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+      clean(raw) { return String(raw || '').replace(/<[^>]*>/g, ' ').replace(/[\/|]+/g, ' ').replace(/\s+/g, ' ').trim(); },
+      speak(rawText, rate = 0.95) {
+        if (!('speechSynthesis' in window)) return;
+        const text = this.clean(rawText);
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        if (this.voice) utter.voice = this.voice;
+        utter.rate = Math.min(1.05, Math.max(0.88, rate));
+        window.speechSynthesis.speak(utter);
+      }
+    };
+    SpeechEngine.init();
+
+    const EXAMPLES = {
+      exHowLong: [
+        { html: `<span class="tag-hl">How long</span> <span class="tag-aux">have</span> you <span class="tag-v3">played</span> the drums?`, ar: 'منذ متى وأنت تعزف على الطبول؟' },
+        { html: `<span class="tag-hl">How long</span> <span class="tag-aux">has</span> she <span class="tag-v3">liked</span> music?`, ar: 'منذ متى وهي تحب الموسيقى؟' },
+        { html: `<span class="tag-hl">How long</span> <span class="tag-aux">have</span> you <span class="tag-v3">had</span> violin lessons?`, ar: 'منذ متى وأنت تأخذ دروس الكمان؟' },
+        { html: `<span class="tag-hl">How long</span> <span class="tag-aux">has</span> Miss Jones <span class="tag-v3">taught</span> violin?`, ar: 'منذ متى والأستاذة جونز تدرّس الكمان؟' },
+        { html: `<span class="tag-hl">How long</span> <span class="tag-aux">have</span> you <span class="tag-v3">been</span> at the beach?`, ar: 'منذ متى وأنت على الشاطئ؟' }
+      ],
+      exFor: [
+        { html: `I <span class="tag-aux">have</span> <span class="tag-v3">taken</span> lessons <span class="tag-for">for</span> six years.`, ar: 'أخذت دروساً لمدة ست سنوات.' },
+        { html: `I <span class="tag-aux">have</span> <span class="tag-v3">played</span> the drums <span class="tag-for">for</span> two years.`, ar: 'عزفت الطبول لمدة عامين.' },
+        { html: `She <span class="tag-aux">has</span> <span class="tag-v3">taught</span> violin <span class="tag-for">for</span> three years.`, ar: 'درّست الكمان لمدة ثلاث سنوات.' },
+        { html: `I <span class="tag-aux">have</span> <span class="tag-v3">known</span> her <span class="tag-for">for</span> five years.`, ar: 'أعرفها منذ خمس سنوات.' },
+        { html: `I <span class="tag-aux">have</span> <span class="tag-v3">been</span> in a band <span class="tag-for">for</span> three weeks.`, ar: 'أنا في فرقة منذ ثلاثة أسابيع.' }
+      ],
+      exSince: [
+        { html: `She <span class="tag-aux">has</span> <span class="tag-v3">been</span> interested <span class="tag-since">since</span> she was a baby.`, ar: 'هي مهتمة بالموسيقى منذ أن كانت طفلة.' },
+        { html: `She <span class="tag-aux">has</span> <span class="tag-v3">liked</span> music <span class="tag-since">since</span> February.`, ar: 'هي تحب الموسيقى منذ فبراير.' },
+        { html: `I <span class="tag-aux">have</span> <span class="tag-v3">taken</span> lessons <span class="tag-since">since</span> January.`, ar: 'أخذت دروساً منذ يناير.' },
+        { html: `She <span class="tag-aux">has</span> <span class="tag-v3">been</span> a teacher <span class="tag-since">since</span> 2010.`, ar: 'هي معلمة منذ عام 2010.' },
+        { html: `Victor <span class="tag-aux">has</span> <span class="tag-v3">played</span> the violin <span class="tag-since">since</span> he was three.`, ar: 'يعزف فيكتور الكمان منذ أن كان في الثالثة.' }
+      ],
+      exPP: [
+        { html: `I <span class="tag-aux">have</span> <span class="tag-v3">visited</span> the pyramids every summer.`, ar: 'زرت الأهرامات كل صيف.' },
+        { html: `I <span class="tag-aux">have</span> <span class="tag-just">never</span> <span class="tag-v3">been</span> there.`, ar: 'لم أذهب إلى هناك أبداً.' },
+        { html: `I <span class="tag-aux">have</span> <span class="tag-v3">collected</span> 33 stamps so far.`, ar: 'جمعت 33 طابعاً حتى الآن.' },
+        { html: `Olivia <span class="tag-aux">has</span> <span class="tag-v3">shown</span> me that photo before.`, ar: 'أرتني أوليفيا تلك الصورة من قبل.' },
+        { html: `I <span class="tag-aux">have</span> <span class="tag-just">never</span> <span class="tag-v3">seen</span> her stamp collection.`, ar: 'لم أرَ مجموعة طوابعها أبداً.' }
+      ],
+      exJust: [
+        { html: `I <span class="tag-just">just</span> <strong>returned</strong> from a trip this morning.`, ar: 'عدت للتو من رحلة هذا الصباح.' },
+        { html: `Olivia <span class="tag-just">just</span> <strong>told</strong> me about your stamps.`, ar: 'أخبرتني أوليفيا للتو عن طوابعك.' },
+        { html: `I <span class="tag-just">just</span> <strong>won</strong> a chess game against my mom!`, ar: 'فزت للتو في لعبة شطرنج ضد أمي!' },
+        { html: `I <span class="tag-just">just</span> <strong>found</strong> an awesome stamp for you.`, ar: 'وجدت للتو طابعاً رائعاً لك.' },
+        { html: `She <span class="tag-aux">has</span> <span class="tag-just">just</span> <span class="tag-v3">visited</span> the pyramids.`, ar: 'لقد زارت الأهرامات للتو.' }
+      ]
+    };
+
+    Object.entries(EXAMPLES).forEach(([id, list]) => {
+      document.getElementById(id).innerHTML = list.map((ex, i) => `
+        <div class="example-row">
+          <div class="example-text">
+            <div class="example-en">${i + 1}. ${ex.html}</div>
+            <div class="example-ar">${ex.ar}</div>
+          </div>
+          <button class="speak-btn" type="button" data-speak-html="${ex.html.replace(/"/g, '&quot;')}">🔊 Listen</button>
+        </div>
+      `).join('');
+    });
+
+    const PRACTICE = [
+      { type: 'MCQ', q: '1. How long _______ you played the drums?', opts: ['a) have', 'b) has', 'c) did', 'd) are'], ans: 'a) have', exp: 'مع الفاعل you نستخدم have في المضارع التام.' },
+      { type: 'MCQ', q: '2. She has taken violin lessons _______ six years.', opts: ['a) since', 'b) for', 'c) ago', 'd) in'], ans: 'b) for', exp: 'six years مدة زمنية كاملة، لذا نستخدم for.' },
+      { type: 'MCQ', q: '3. Emily has been interested in music _______ she was a baby.', opts: ['a) for', 'b) since', 'c) just', 'd) yet'], ans: 'b) since', exp: 'نقطة بداية زمنية (she was a baby) ← since.' },
+      { type: 'MCQ', q: '4. How long _______ Miss Jones taught violin?', opts: ['a) have', 'b) has', 'c) do', 'd) is'], ans: 'b) has', exp: 'Miss Jones مفرد، لذا نستخدم has.' },
+      { type: 'MCQ', q: '5. I _______ never been to the pyramids.', opts: ['a) has', 'b) have', 'c) am', 'd) did'], ans: 'b) have', exp: 'مع I نستخدم have.' },
+      { type: 'MCQ', q: '6. I _______ returned from a trip this morning.', opts: ['a) just', 'b) since', 'c) for', 'd) never'], ans: 'a) just', exp: 'الماضي البسيط مع just يعبّر عن حدث انتهى منذ لحظة قصيرة.' },
+      { type: 'MCQ', q: '7. She has taught drums _______ 2010.', opts: ['a) for', 'b) since', 'c) at', 'd) in'], ans: 'b) since', exp: 'السنة المحددة (2010) تأتي مع since.' },
+      { type: 'MCQ', q: '8. Mona has been in a traditional band _______ three weeks.', opts: ['a) since', 'b) for', 'c) from', 'd) ago'], ans: 'b) for', exp: 'three weeks مدة زمنية ← for.' },
+      { type: 'MCQ', q: '9. I have collected 33 stamps _______.', opts: ['a) yesterday', 'b) so far', 'c) last week', 'd) ago'], ans: 'b) so far', exp: 'so far (حتى الآن) من كلمات المضارع التام.' },
+      { type: 'MCQ', q: '10. Have you _______ read a sports magazine?', opts: ['a) ever', 'b) for', 'c) since', 'd) last'], ans: 'a) ever', exp: 'في السؤال عن التجارب نستخدم ever.' },
+      { type: 'Fill in', q: '11. Complete with (for) or (since): I have liked jazz music _______ 2019.', ans: 'since', exp: '2019 وقت بداية محدد.' },
+      { type: 'Fill in', q: '12. Complete with (for) or (since): We have been at the concert _______ 1.5 hours.', ans: 'for', exp: 'ساعة ونصف مدة زمنية.' },
+      { type: 'Fill in', q: '13. Complete with (for) or (since): She has taken online lessons _______ March.', ans: 'since', exp: 'اسم الشهر (March) نقطه بداية.' },
+      { type: 'Correct', q: '14. Correct the verb: Olivia just (tell) me you have a stamp collection.', ans: 'just told', exp: 'ماضٍ بسيط مع just.' },
+      { type: 'Correct', q: '15. Correct the verb: I (never / see) your stamps before.', ans: 'have never seen', exp: 'مضارع تام مع never.' },
+      { type: 'Do as shown', q: '16. Make a question using (How long): (you / like / jazz music?)', ans: 'How long have you liked jazz music?', exp: 'How long + have + you + V3.' },
+      { type: 'Do as shown', q: '17. Make a question using (How long): (she / play / the oud?)', ans: 'How long has she played the oud?', exp: 'How long + has + she + V3.' },
+      { type: 'Do as shown', q: '18. Change the verb to a noun using (-ion): invite / collect', ans: 'invitation / collection', exp: 'إضافة اللاحقة -ion لتكوين الاسم.' },
+      { type: 'Do as shown', q: '19. Fix the mistake: He has played the drums since two years.', ans: 'He has played the drums for two years.', exp: 'two years مدة زمنية تأخذ for.' },
+      { type: 'Do as shown', q: '20. Change the verb to a noun using (-ion): invent / educate', ans: 'invention / education', exp: 'إضافة اللاحقة -ion.' }
+    ];
+
+    document.getElementById('practiceContainer').innerHTML = PRACTICE.map((item, idx) => `
+      <article class="q-card">
+        <div class="q-title"><span class="q-type">${item.type}</span>${item.q}</div>
+        ${item.opts ? `<div class="choices">${item.opts.map(o => `<div class="choice-item">${o}</div>`).join('')}</div>` : ''}
+        <button type="button" class="reveal-btn" data-target="ans-${idx}">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box" id="ans-${idx}">
+          <div class="answer-en">Answer: ${item.ans}</div>
+          <div class="answer-ar">${item.exp}</div>
+        </div>
+      </article>
+    `).join('');
+
+    document.addEventListener('click', (e) => {
+      const speakBtn = e.target.closest('button[data-speak-html]');
+      if (speakBtn) { SpeechEngine.speak(speakBtn.getAttribute('data-speak-html'), 0.95); return; }
+      const revBtn = e.target.closest('.reveal-btn');
+      if (revBtn) {
+        const box = document.getElementById(revBtn.getAttribute('data-target'));
+        const shown = box.classList.toggle('show');
+        revBtn.textContent = shown ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+      }
+    });
+
+    let allShown = false;
+    document.getElementById('toggleAllBtn').addEventListener('click', (e) => {
+      allShown = !allShown;
+      document.querySelectorAll('.answer-box').forEach(box => box.classList.toggle('show', allShown));
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.textContent = allShown ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+      });
+      e.target.textContent = allShown ? 'إخفاء كل الإجابات / Hide All' : 'إظهار كل الإجابات / Show All';
+    });
+
+    document.getElementById('testVoiceBtn').addEventListener('click', () => {
+      SpeechEngine.speak('How long have you played the drums? I have taken lessons for six years.', 0.95);
+    });
+  </script>
+</body>
+</html>

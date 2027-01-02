@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Goal 3 - Unit 3: Interests | 04 Comprehensive Exam</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142842;
+      --teal: #0f766e;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Cairo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Ctext x='20' y='140' transform='rotate(-22 260 130)' fill='%231e3a5f' font-family='Segoe UI, Arial, sans-serif' font-size='16' font-weight='700'%3EMrs. Kheffa El-Etriby | Online English Teacher | 01090570624%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .page-wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 16px; }
+
+    .brand-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 55%, var(--teal));
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 24px rgba(30, 58, 95, 0.18);
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .brand-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+    }
+    .teacher-badge strong { color: #fde68a; }
+
+    .unit-title-box h1 { font-size: 26px; direction: ltr; text-align: left; margin-bottom: 4px; }
+    .unit-title-box p { font-size: 15px; color: #e2e8f0; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 20px;
+    }
+    .exam-meta { font-size: 14px; font-weight: 700; color: var(--navy); display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+
+    .section-banner {
+      background: var(--navy); color: #fff; border-right: 6px solid var(--gold); border-radius: 12px;
+      padding: 12px 18px; margin: 24px 0 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .section-banner .en { direction: ltr; text-align: left; font-weight: 700; font-size: 18px; }
+    .section-banner .ar { color: #fde68a; font-weight: 700; }
+
+    .mini-passage {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid var(--gold);
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; direction: ltr; text-align: left; font-size: 16px; line-height: 1.85;
+    }
+
+    .q-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 12px; direction: ltr; text-align: left;
+    }
+    .q-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; direction: ltr; text-align: left; }
+    .q-num {
+      display: inline-block; background: var(--teal); color: #fff; font-size: 12px;
+      font-weight: 800; border-radius: 6px; padding: 2px 7px; margin-right: 8px;
+    }
+
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 8px 0 10px; }
+    .choice-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 15px; direction: ltr; text-align: left; }
+
+    .reveal-btn {
+      background: var(--navy); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .reveal-btn:hover { background: var(--teal); }
+
+    .answer-box {
+      display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #6ee7b7; border-left: 5px solid #047857;
+    }
+    .answer-box.show { display: block; }
+    .answer-en { color: #065f46; font-weight: 800; direction: ltr; text-align: left; }
+    .answer-ar { color: #334155; font-size: 14px; direction: rtl; text-align: right; margin-top: 4px; }
+
+    .brand-footer {
+      margin-top: 32px; background: var(--navy-dark); color: #e2e8f0; border-top: 4px solid var(--gold);
+      border-radius: 16px; padding: 18px 22px; text-align: center; font-size: 14px;
+    }
+    .brand-footer strong { color: #fde68a; }
+
+    @media print {
+      .toolbar, .reveal-btn { display: none !important; }
+      .watermark-layer { opacity: 0.04; }
+      .q-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="brand-top">
+        <div class="unit-title-box">
+          <h1>Top Goal 3 &bull; Unit 3: Interests &mdash; Comprehensive Exam</h1>
+          <p>اختبار شامل على الوحدة الثالثة (36 سؤالاً متنوعاً) بإجابات مخفية</p>
+        </div>
+        <div class="teacher-badge">
+          <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+          <div><strong>Title:</strong> Online English Teacher</div>
+          <div><strong>Phone:</strong> 01090570624</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="exam-meta">
+        <span>📝 Total Questions: 36</span>
+        <span>📚 Unit 3: Interests (Top Goal 3)</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold" id="printBtn" type="button">🖨 Print</button>
+        <button class="btn btn-navy" id="toggleAllBtn" type="button">إظهار كل الإجابات / Show All</button>
+      </div>
+    </div>
+
+    <main id="examContainer"></main>
+
+    <footer class="brand-footer">
+      <div><strong>Top Goal 3</strong> &bull; Unit 3: Interests &mdash; Comprehensive Unit Exam</div>
+      <div style="margin-top:6px;">
+        <strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) |
+        <strong>Title:</strong> Online English Teacher |
+        <strong>Phone:</strong> 01090570624
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      {
+        en: 'Section 1: Vocabulary & Spelling (10 Questions)',
+        ar: 'القسم الأول: المفردات والإملاء',
+        items: [
+          { q: 'I love writing _______ about nature.', opts: ['a) poetry', 'b) drums', 'c) stamps', 'd) pyramids'], ans: 'a) poetry', exp: 'نكتب الشِّعر (poetry).' },
+          { q: 'We do science _______ in the school laboratory.', opts: ['a) concerts', 'b) experiments', 'c) festivals', 'd) invitations'], ans: 'b) experiments', exp: 'نجري التجارب العلمية (experiments).' },
+          { q: 'Check the time on the _______ carefully.', opts: ['a) invitation', 'b) puzzle', 'c) coin', 'd) chess'], ans: 'a) invitation', exp: 'بطاقة الدعوة (invitation).' },
+          { q: 'I usually eat my lunch at _______ (12:00 p.m.).', opts: ['a) midnight', 'b) midday', 'c) winter', 'd) online'], ans: 'b) midday', exp: 'منتصف النهار = midday.' },
+          { q: 'The band plays _______ Saudi music with the oud and drums.', opts: ['a) traditional', 'b) bored', 'c) greedy', 'd) rude'], ans: 'a) traditional', exp: 'موسيقى سعودية تقليدية (traditional).' },
+          { q: 'Write the missing letters: f _ s t _ v _ l', ans: 'festival (e, i, a)', exp: 'مهرجان.' },
+          { q: 'Write the missing letters: v _ _ l _ n', ans: 'violin (i, o, i)', exp: 'آلة الكمان.' },
+          { q: 'Write the missing letters: p _ r _ m _ d', ans: 'pyramid (y, a, i)', exp: 'هرم.' },
+          { q: 'Write the missing letters: m _ d n _ g h t', ans: 'midnight (i, i)', exp: 'منتصف الليل.' },
+          { q: 'Name two musical instruments from Unit 3.', ans: 'Examples: drums, violin, oud.', exp: 'أمثلة: الطبول، الكمان، العود.' }
+        ]
+      },
+      {
+        en: 'Section 2: Grammar — Present Perfect & Simple Past with just (12 Questions)',
+        ar: 'القسم الثاني: القواعد (المضارع التام و for/since و just)',
+        items: [
+          { q: 'How long _______ you played the drums?', opts: ['a) have', 'b) has', 'c) did', 'd) are'], ans: 'a) have', exp: 'مع you نستخدم have.' },
+          { q: 'I have taken violin lessons _______ six years.', opts: ['a) since', 'b) for', 'c) ago', 'd) just'], ans: 'b) for', exp: 'six years مدة زمنية ← for.' },
+          { q: 'She has been interested in music _______ she was a baby.', opts: ['a) for', 'b) since', 'c) yet', 'd) ever'], ans: 'b) since', exp: 'نقطة بداية ← since.' },
+          { q: 'I _______ never visited the pyramids.', opts: ['a) has', 'b) have', 'c) am', 'd) did'], ans: 'b) have', exp: 'مع I نستخدم have.' },
+          { q: 'She has taught drums _______ 2010.', opts: ['a) for', 'b) since', 'c) in', 'd) at'], ans: 'b) since', exp: '2010 وقت بداية محدد.' },
+          { q: 'I _______ returned from a trip this morning.', opts: ['a) just', 'b) since', 'c) for', 'd) never'], ans: 'a) just', exp: 'حدث انتهى منذ قليل.' },
+          { q: 'How long _______ Miss Jones taught violin?', opts: ['a) have', 'b) has', 'c) do', 'd) is'], ans: 'b) has', exp: 'الفاعل مفرد ← has.' },
+          { q: 'Mona has been in a band _______ three weeks.', opts: ['a) since', 'b) for', 'c) from', 'd) ago'], ans: 'b) for', exp: 'three weeks مدة زمنية.' },
+          { q: 'Complete with (for) or (since): I have liked jazz music _______ 2019.', ans: 'since', exp: '2019 نقطة بداية.' },
+          { q: 'Correct the verb: Olivia just _______ (tell) me you collect stamps.', ans: 'told', exp: 'ماضٍ بسيط مع just.' },
+          { q: 'Reorder: (played / have / long / how / piano / the / you / ?)', ans: 'How long have you played the piano?', exp: 'سؤال بالمضارع التام.' },
+          { q: 'Fix the mistake: I have known her since five years.', ans: 'I have known her for five years.', exp: 'five years مدة زمنية تأخذ for.' }
+        ]
+      },
+      {
+        en: 'Section 3: Reading Comprehension (6 Questions)',
+        ar: 'القسم الثالث: فهم المقروء',
+        passage: "Hey, Nouf! I'm not really interested in collecting stamps anymore. I'm playing more music! I've been a member of a traditional Saudi band for three weeks, and I love it! I've also taken some chess classes. I just won a game against my mom! Anyway, I wanted to invite you to our concert next month. The invitation is attached to the e-mail. I also added a photo of my new oud! See you soon! Mona",
+        items: [
+          { q: 'Who wrote the e-mail?', opts: ['a) Nouf', 'b) Mona', 'c) Victor'], ans: 'b) Mona', exp: 'المرسِلة هي منى.' },
+          { q: 'What is Mona NOT interested in anymore?', ans: 'Collecting stamps.', exp: 'لم تعد مهتمة بجمع الطوابع.' },
+          { q: 'How long has Mona been in a traditional Saudi band?', opts: ['a) Three days', 'b) Three weeks', 'c) Three months'], ans: 'b) Three weeks', exp: 'ثلاثة أسابيع.' },
+          { q: 'Who did Mona just win a chess game against?', ans: 'Her mom.', exp: 'فازت على والدتها.' },
+          { q: 'True or False: Mona attached a concert invitation to the e-mail.', ans: 'True', exp: 'صحيح.' },
+          { q: 'What photo did Mona add to the e-mail?', ans: 'A photo of her new oud.', exp: 'صورة لعودها الجديد.' }
+        ]
+      },
+      {
+        en: 'Section 4: Word Work (-ion) & Cultural Traditions (8 Questions)',
+        ar: 'القسم الرابع: اللاحقة (ion-) والتقاليد الثقافية',
+        items: [
+          { q: 'Change the verb "invite" into a noun using -ion.', ans: 'invitation', exp: 'دعوة.' },
+          { q: 'Change the verb "collect" into a noun using -ion.', ans: 'collection', exp: 'مجموعة.' },
+          { q: 'Change the verb "correct" into a noun using -ion.', ans: 'correction', exp: 'تصحيح.' },
+          { q: 'When was the first Janadriyah festival celebrated?', opts: ['a) 1985', 'b) 2005', 'c) 1995'], ans: 'a) 1985', exp: 'أول مهرجان للجنادرية كان عام 1985 (صفحة 44).' },
+          { q: 'How long have drums existed?', opts: ['a) 800 years', 'b) More than 8,000 years', 'c) 500 years'], ans: 'b) More than 8,000 years', exp: 'أكثر من 8,000 سنة (صفحة 44).' },
+          { q: 'Where might people think you are rude if you arrive late?', opts: ['a) Germany', 'b) Venezuela', 'c) Egypt'], ans: 'a) Germany', exp: 'في ألمانيا (صفحة 44).' },
+          { q: 'How long have people been building pyramids?', opts: ['a) Almost 5,000 years', 'b) 100 years', 'c) 500 years'], ans: 'a) Almost 5,000 years', exp: 'حوالي 5,000 عام (صفحة 44).' },
+          { q: 'Around how many pyramids are there in the world?', opts: ['a) 250', 'b) 2,500', 'c) 25,000'], ans: 'b) 2,500', exp: 'حوالي 2,500 هرم في العالم (صفحة 44).' }
+        ]
+      }
+    ];
+
+    let qCounter = 1;
+    document.getElementById('examContainer').innerHTML = SECTIONS.map((sec, sIdx) => `
+      <section>
+        <div class="section-banner">
+          <span class="en">${sec.en}</span>
+          <span class="ar">${sec.ar}</span>
+        </div>
+        ${sec.passage ? `<div class="mini-passage"><strong>Read the text and answer the questions below:</strong><br/>${sec.passage}</div>` : ''}
+        ${sec.items.map((item, iIdx) => {
+          const num = qCounter++;
+          return `
+            <article class="q-card">
+              <div class="q-title"><span class="q-num">Q${num}</span>${item.q}</div>
+              ${item.opts ? `<div class="choices">${item.opts.map(o => `<div class="choice-item">${o}</div>`).join('')}</div>` : ''}
+              <button type="button" class="reveal-btn" data-target="ex-${sIdx}-${iIdx}">إظهار الإجابة / Show Answer</button>
+              <div class="answer-box" id="ex-${sIdx}-${iIdx}">
+                <div class="answer-en">Answer: ${item.ans}</div>
+                <div class="answer-ar">${item.exp}</div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </section>
+    `).join('');
+
+    document.addEventListener('click', (e) => {
+      const revBtn = e.target.closest('.reveal-btn');
+      if (revBtn) {
+        const box = document.getElementById(revBtn.getAttribute('data-target'));
+        const shown = box.classList.toggle('show');
+        revBtn.textContent = shown ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+      }
+    });
+
+    let allShown = false;
+    document.getElementById('toggleAllBtn').addEventListener('click', (e) => {
+      allShown = !allShown;
+      document.querySelectorAll('.answer-box').forEach(box => box.classList.toggle('show', allShown));
+      document.querySelectorAll('.reveal-btn').forEach(btn => {
+        btn.textContent = allShown ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+      });
+      e.target.textContent = allShown ? 'إخفاء كل الإجابات / Hide All' : 'إظهار كل الإجابات / Show All';
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

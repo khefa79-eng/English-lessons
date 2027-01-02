@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Goal 3 - Unit 3: Interests | 03 Reading</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142842;
+      --teal: #0f766e;
+      --teal-light: #e6f6f4;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --hl: #fef08a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Cairo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.8;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Ctext x='20' y='140' transform='rotate(-22 260 130)' fill='%231e3a5f' font-family='Segoe UI, Arial, sans-serif' font-size='16' font-weight='700'%3EMrs. Kheffa El-Etriby | Online English Teacher | 01090570624%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .page-wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 16px; }
+
+    .brand-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 55%, var(--teal));
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 24px rgba(30, 58, 95, 0.18);
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .brand-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      direction: ltr;
+      text-align: left;
+    }
+    .teacher-badge strong { color: #fde68a; }
+
+    .unit-title-box h1 { font-size: 26px; direction: ltr; text-align: left; margin-bottom: 4px; }
+    .unit-title-box p { font-size: 15px; color: #e2e8f0; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tab-btn {
+      background: #e2e8f0; color: var(--navy); border: none; border-radius: 12px;
+      padding: 10px 16px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+
+    .player-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ctrl-btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 700;
+      cursor: pointer; color: #fff; background: var(--teal);
+    }
+    .ctrl-btn.play { background: #047857; }
+    .ctrl-btn.pause { background: var(--gold); }
+    .ctrl-btn.resume { background: #0284c7; }
+    .ctrl-btn.stop { background: #b91c1c; }
+    .ctrl-btn.voice { background: var(--navy); }
+
+    .word-banner {
+      position: sticky; top: 10px; z-index: 20; background: var(--navy-dark); color: #fff;
+      border: 2px solid var(--gold); border-radius: 14px; padding: 10px 18px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    }
+    .wb-en { direction: ltr; text-align: left; font-size: 20px; font-weight: 800; color: #fde68a; }
+    .wb-ar { direction: rtl; text-align: right; font-size: 20px; font-weight: 700; color: #fff; }
+    .wb-hint { font-size: 13px; color: #cbd5e1; }
+
+    .passage-card {
+      background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--teal);
+      border-radius: 16px; padding: 22px 24px; margin-bottom: 24px; direction: ltr; text-align: left;
+    }
+    .passage-title {
+      font-size: 22px; color: var(--navy); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .passage-subtitle { font-size: 14px; color: var(--teal); font-weight: 700; }
+
+    .sentence { display: inline; padding: 3px 5px; border-radius: 6px; transition: background 0.2s ease; }
+    .sentence.active { background: var(--hl); box-shadow: 0 0 0 2px #eab308; }
+
+    .para { margin-bottom: 14px; font-size: 18px; line-height: 2.05; direction: ltr; text-align: left; }
+
+    .word-token { cursor: pointer; padding: 1px 3px; border-radius: 5px; display: inline-block; }
+    .word-token:hover { background: var(--teal-light); color: var(--teal); font-weight: 700; }
+    .word-token.selected { background: var(--gold); color: #fff; font-weight: 700; }
+
+    .section-banner {
+      background: var(--navy); color: #fff; border-right: 6px solid var(--gold); border-radius: 12px;
+      padding: 12px 18px; margin: 26px 0 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .section-banner .en { direction: ltr; text-align: left; font-weight: 700; font-size: 18px; }
+    .section-banner .ar { color: #fde68a; font-weight: 700; }
+
+    .q-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 12px; direction: ltr; text-align: left;
+    }
+    .q-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; direction: ltr; text-align: left; }
+    .q-type {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: var(--gold-light); color: #92400e; margin-right: 8px;
+    }
+
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 8px 0 10px; }
+    .choice-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 15px; direction: ltr; text-align: left; }
+
+    .reveal-btn {
+      background: var(--navy); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .reveal-btn:hover { background: var(--teal); }
+
+    .answer-box {
+      display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #6ee7b7; border-left: 5px solid #047857;
+    }
+    .answer-box.show { display: block; }
+    .answer-en { color: #065f46; font-weight: 800; direction: ltr; text-align: left; }
+    .answer-ar { color: #334155; font-size: 14px; direction: rtl; text-align: right; margin-top: 4px; }
+
+    .brand-footer {
+      margin-top: 32px; background: var(--navy-dark); color: #e2e8f0; border-top: 4px solid var(--gold);
+      border-radius: 16px; padding: 18px 22px; text-align: center; font-size: 14px;
+    }
+    .brand-footer strong { color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="brand-top">
+        <div class="unit-title-box">
+          <h1>Top Goal 3 &bull; Unit 3: Interests &mdash; Interactive Reading</h1>
+          <p>اضغط على أي كلمة لسماع النطق الأمريكي وعرض معناها بالعربي + قراءة كاملة للنص</p>
+        </div>
+        <div class="teacher-badge">
+          <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+          <div><strong>Title:</strong> Online English Teacher</div>
+          <div><strong>Phone:</strong> 01090570624</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="email">1. Friendly E-mail: Hello! (p. 42)</button>
+      <button type="button" class="tab-btn" data-tab="story">2. Story: Victor's Violin (p. 38)</button>
+    </div>
+
+    <div class="player-bar">
+      <div class="controls">
+        <button type="button" class="ctrl-btn play" id="playAllBtn">▶ Play Full Text</button>
+        <button type="button" class="ctrl-btn pause" id="pauseBtn">⏸ Pause</button>
+        <button type="button" class="ctrl-btn resume" id="resumeBtn">▶ Resume</button>
+        <button type="button" class="ctrl-btn stop" id="stopBtn">⏹ Stop</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span id="playerStatus" style="font-size:13px; color:#475569; font-weight:700;">Ready • 0.95x natural pace</span>
+        <button type="button" class="ctrl-btn voice" id="testVoiceBtn">🔊 Test Voice</button>
+      </div>
+    </div>
+
+    <div class="word-banner">
+      <span class="wb-en" id="wbEn">Click any word</span>
+      <span class="wb-hint">نطق أمريكي واضح + ترجمة عربية</span>
+      <span class="wb-ar" id="wbAr">اضغط على أي كلمة لترجمتها</span>
+    </div>
+
+    <main id="passageContainer"></main>
+
+    <div class="section-banner">
+      <span class="en">Reading Comprehension Questions (10 Questions)</span>
+      <span class="ar">أسئلة الفهم على نص القراءة &mdash; اضغط لإظهار الإجابة</span>
+    </div>
+    <div id="questionsContainer"></div>
+
+    <footer class="brand-footer">
+      <div><strong>Top Goal 3</strong> &bull; Unit 3: Interests &mdash; Interactive Reading Revision</div>
+      <div style="margin-top:6px;">
+        <strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) |
+        <strong>Title:</strong> Online English Teacher |
+        <strong>Phone:</strong> 01090570624
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const DICT = {
+      hey: 'أهلاً', nouf: 'نوف', i: 'أنا', hope: 'آمل', youre: 'أنك', ok: 'بخير', and: 'و', enjoying: 'تستمتعين بـ',
+      your: 'ـكِ', vacation: 'إجازة', how: 'كم / كيف', long: 'مدة', have: 'هل', been: 'كنتِ', at: 'في',
+      the: 'الـ', beach: 'الشاطئ', now: 'الآن', bet: 'أراهن', its: 'إنه', awesome: 'رائع', wish: 'أتمنى',
+      was: 'كنت', wanted: 'أردت', to: 'أن / إلى', ask: 'أسأل', you: 'أنتِ', if: 'إذا', youve: 'قد',
+      tried: 'جربتِ', collect: 'تجمعين', any: 'أي', stamps: 'طوابع', while: 'بينما', away: 'بعيدة / مسافرة',
+      just: 'للتو', found: 'وجدت', an: 'ـة', one: 'واحداً', thought: 'اعتقدت', could: 'تستطيعين', add: 'إضافته',
+      collection: 'مجموعة', can: 'أستطيع', keep: 'أحتفظ به', it: 'هو', safe: 'آمناً', for: 'لكِ / لمدة',
+      like: 'أحب / تودين', im: 'أنا', not: 'لست', really: 'حقاً', interested: 'مهتمة', in: 'في',
+      collecting: 'جمع', anymore: 'بعد الآن', playing: 'أعزف', more: 'المزيد', music: 'موسيقى',
+      ive: 'لقد', a: 'ـة', member: 'عضو', of: 'من', traditional: 'تقليدية', saudi: 'سعودية', band: 'فرقة',
+      three: 'ثلاثة', weeks: 'أسابيع', love: 'أحب', say: 'يقولون', good: 'جيدة', because: 'لأن',
+      play: 'أعزف / نلعب', with: 'بـ', lot: 'الكثير', energy: 'طاقة', my: 'ـي', interests: 'اهتماماتي',
+      are: 'تكون', changing: 'تتغير', dont: 'لا', same: 'نفس', or: 'أو', games: 'الألعاب', as: 'مثل',
+      before: 'من قبل', wonder: 'أتساءل', why: 'لماذا', that: 'ذلك', is: 'يكون', also: 'أيضاً',
+      taken: 'أخذت', some: 'بعض', chess: 'الشطرنج', classes: 'دروس', won: 'فزت', game: 'مباراة',
+      against: 'ضد', mom: 'أمي', maybe: 'ربما', learn: 'تتعلمين', too: 'أيضاً', so: 'لكي', we: 'نحن',
+      together: 'معاً', anyway: 'على أي حال', invite: 'أدعوكِ', our: 'لدينا', concert: 'حفلة', next: 'القادم',
+      month: 'شهر', invitation: 'الدعوة', attached: 'مرفقة', email: 'البريد الإلكتروني', added: 'أضفت',
+      photo: 'صورة', new: 'جديد', oud: 'العود', come: 'تحضري', see: 'أراكِ', soon: 'قريباً', mona: 'منى',
+      // Story words
+      victor: 'فيكتور', has: 'قد', played: 'عزف', violin: 'الكمان', since: 'منذ', he: 'هو', years: 'سنوات',
+      old: 'عمره', loves: 'يحب', sound: 'الصوت', makes: 'يصنعه', feel: 'إحساس', making: 'صنع',
+      his: 'ـه', instrument: 'آلته الموسيقية', going: 'الذهاب', concerts: 'حفلات', other: 'آخرين',
+      musicians: 'موسيقيين', festival: 'مهرجان', every: 'كل', year: 'عام', four: 'أربعة', there: 'هناك',
+      nothing: 'لا شيء', likes: 'يحبه', than: 'أكثر من', problem: 'مشكلة', isnt: 'ليس', popular: 'شائعة',
+      classmates: 'زملاؤه', classical: 'كلاسيكية', nobody: 'لا أحد', understands: 'يفهم', passion: 'شغفه',
+      day: 'يوم', when: 'عندما', practicing: 'يتدرب', hears: 'يسمع', small: 'صغير', voice: 'صوت',
+      from: 'من', under: 'تحت', chin: 'ذقنه', looks: 'ينظر', down: 'أسفل', sees: 'يرى', face: 'وجه',
+      looking: 'ينظر', alive: 'حي', listen: 'اسمع', up: 'جيداً', kid: 'يا فتى', says: 'يقول', need: 'نحتاج',
+      make: 'نجعلك', famous: 'مشهوراً', had: 'امتلكت', me: 'لي', surprised: 'متفاجئاً', barely: 'بالكاد',
+      speak: 'يتكلم', um: 'أم', ten: 'عشر', arent: 'لست', yet: 'بعد', asked: 'سأل', worry: 'تقلق',
+      idea: 'فكرة', go: 'يذهبان', school: 'المدرسة', starts: 'يبدأ', usual: 'كالمعتاد', then: 'ثم',
+      sing: 'يغني', mixes: 'يمزج', jazz: 'الجاز', tune: 'لحن', suddenly: 'فجأة', everyone: 'الجميع',
+      wants: 'يريد', kids: 'الأطفال', where: 'أين', learned: 'تعلّم', put: 'وضعوا', videos: 'فيديوهات',
+      online: 'على الإنترنت', star: 'نجم', did: 'فعلت', do: 'تفعل', but: 'لكن', doesnt: 'لا',
+      appear: 'يظهر', fact: 'الحقيقة', never: 'أبداً', does: 'يفعل', again: 'مرة أخرى'
+    };
+
+    const PASSAGES = {
+      email: {
+        title: "Friendly E-mail: Hello! (From Mona to Nouf — Book p. 42)",
+        subtitle: "رسالة إلكترونية ودية من منى إلى نوف عن تغيير الاهتمامات",
+        paragraphs: [
+          ["Hey, Nouf!"],
+          [
+            "I hope you're OK and enjoying your vacation.",
+            "How long have you been at the beach now?",
+            "I bet it's awesome.",
+            "I wish I was at the beach!",
+            "I wanted to ask you if you've tried to collect any stamps while you're away.",
+            "I just found an awesome one, and I thought you could add it to your collection.",
+            "I can keep it safe for you if you like."
+          ],
+          [
+            "I'm not really interested in collecting stamps anymore.",
+            "I'm playing more music!",
+            "I've been a member of a traditional Saudi band for three weeks, and I love it!",
+            "The band say I'm really good because I play with a lot of energy.",
+            "My interests are changing a lot.",
+            "I don't really like the same music or games as before.",
+            "I wonder why that is."
+          ],
+          [
+            "I've also taken some chess classes.",
+            "I just won a game against my mom!",
+            "Maybe you can learn too, so we can play together!"
+          ],
+          [
+            "Anyway, I wanted to invite you to our concert next month.",
+            "The invitation is attached to the e-mail.",
+            "I also added a photo of my new oud!",
+            "Hope you can come!",
+            "See you soon! Mona"
+          ]
+        ]
+      },
+      story: {
+        title: "Victor's Violin (Story — Book p. 38)",
+        subtitle: "قصة: كمان فيكتور",
+        paragraphs: [
+          [
+            "Victor has played the violin since he was three years old.",
+            "He loves the sound it makes and the feel of making music with his instrument.",
+            "He loves going to concerts to see other musicians play and has been to a music festival every year for four years.",
+            "There is nothing he likes more than the violin."
+          ],
+          [
+            "Victor's problem is that the violin isn't a popular instrument.",
+            "His classmates don't listen to classical music.",
+            "Nobody understands his passion."
+          ],
+          [
+            "One day, when Victor is practicing, he hears a small voice from under his chin.",
+            "He looks down and sees a face looking at him.",
+            "Is his violin alive?"
+          ],
+          [
+            "\"Listen up, kid,\" says the violin. \"We need to make you famous. How long have you had me now?\"",
+            "Victor was so surprised he could barely speak! \"Um ... ten years. I've had you for ten years.\"",
+            "\"So why aren't you famous yet?\" asked the violin. \"Don't worry. I have an idea.\""
+          ],
+          [
+            "The next day, Victor and his violin go to school, and he starts to play.",
+            "As usual, nobody is interested.",
+            "Then, the violin starts to sing.",
+            "The sound mixes jazz music with Victor's tune.",
+            "Suddenly, everyone wants more!",
+            "Kids at school ask Victor where he learned to play.",
+            "Some put videos online, and soon famous musicians want to make him a star!",
+            "\"How did you do that?\" Victor asks the violin.",
+            "But the face doesn't appear. In fact, it never does again."
+          ]
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      { type: 'MCQ', q: '1. What kind of text is "Hello!" on page 42?', opts: ['a) A text message', 'b) A magazine', 'c) An e-mail'], ans: 'c) An e-mail', exp: 'النص رسالة بريد إلكتروني (e-mail).' },
+      { type: 'MCQ', q: '2. Who is the e-mail for?', opts: ['a) A friend (Nouf)', 'b) A parent', 'c) A teacher'], ans: 'a) A friend (Nouf)', exp: 'الرسالة موجهة لصديقتها نوف.' },
+      { type: 'Short Answer', q: '3. Who is at the beach?', ans: 'Nouf is at the beach.', exp: 'نوف في إجازة على الشاطئ.' },
+      { type: 'Short Answer', q: '4. What does Nouf collect?', ans: 'Stamps.', exp: 'نوف تجمع الطوابع.' },
+      { type: 'True / False', q: '5. Mona still collects stamps.', ans: 'False (She is not really interested in collecting stamps anymore.)', exp: 'خطأ، لم تعد مهتمة بجمع الطوابع.' },
+      { type: 'MCQ', q: '6. How long has Mona been a member of a traditional Saudi band?', opts: ['a) For three weeks', 'b) For three years', 'c) For two months'], ans: 'a) For three weeks', exp: 'انضمت للفرقة منذ ثلاثة أسابيع.' },
+      { type: 'Short Answer', q: '7. Why does Mona want Nouf to learn to play chess?', ans: 'So they can play together.', exp: 'لكي يلعبا الشطرنج معاً.' },
+      { type: 'Short Answer', q: '8. What is attached to Mona\'s e-mail?', ans: 'The concert invitation and a photo of her new oud.', exp: 'أرفقت دعوة الحفلة وصورة لعودها الجديد.' },
+      { type: 'True / False', q: '9. In "Victor\'s Violin", Victor started playing the violin when he was three years old.', ans: 'True', exp: 'صحيح، يعزف الكمان منذ أن كان عمره ثلاث سنوات.' },
+      { type: 'MCQ', q: '10. How did Victor become famous?', opts: ['a) His violin sang jazz music with his tune', 'b) He stopped practicing', 'c) He played chess'], ans: 'a) His violin sang jazz music with his tune', exp: 'غنى الكمان موسيقى الجاز مع لحن فيكتور فأصبح مشهوراً.' }
+    ];
+
+    const AudioPlayer = {
+      voice: null, sentences: [], currentIndex: 0, isPlaying: false, isPaused: false,
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+          for (const name of preferred) {
+            const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us') && v.name.includes(name));
+            if (match) { this.voice = match; return; }
+          }
+          this.voice =
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us' && /natural|online|google/i.test(v.name)) ||
+            voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us') ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-')) || null;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+      clean(raw) { return String(raw || '').replace(/<[^>]*>/g, ' ').replace(/[\/|]+/g, ' ').replace(/\s+/g, ' ').trim(); },
+      speakWord(word) {
+        this.stop();
+        const text = this.clean(word);
+        if (!text || !('speechSynthesis' in window)) return;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        if (this.voice) utter.voice = this.voice;
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      },
+      clearHighlight() { document.querySelectorAll('.sentence.active').forEach(el => el.classList.remove('active')); },
+      highlight(idx) {
+        this.clearHighlight();
+        const el = document.querySelector(`.sentence[data-sidx="${idx}"]`);
+        if (el) { el.classList.add('active'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      },
+      playFrom(startIdx = 0) {
+        this.stop();
+        this.sentences = Array.from(document.querySelectorAll('.sentence')).map(el => el.getAttribute('data-text'));
+        if (!this.sentences.length) return;
+        this.currentIndex = startIdx; this.isPlaying = true; this.isPaused = false;
+        this.speakNext();
+      },
+      speakNext() {
+        if (!this.isPlaying || this.isPaused) return;
+        if (this.currentIndex >= this.sentences.length) {
+          this.stop();
+          document.getElementById('playerStatus').textContent = 'Finished reading • Ready';
+          return;
+        }
+        const text = this.clean(this.sentences[this.currentIndex]);
+        this.highlight(this.currentIndex);
+        document.getElementById('playerStatus').textContent = `Reading sentence ${this.currentIndex + 1} / ${this.sentences.length} (0.95x)`;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        if (this.voice) utter.voice = this.voice;
+        utter.rate = 0.95;
+        utter.onend = () => {
+          if (!this.isPlaying || this.isPaused) return;
+          this.currentIndex++;
+          this.speakNext();
+        };
+        window.speechSynthesis.speak(utter);
+      },
+      pause() {
+        if (!this.isPlaying) return;
+        this.isPaused = true;
+        window.speechSynthesis.cancel();
+        document.getElementById('playerStatus').textContent = `Paused at sentence ${this.currentIndex + 1}`;
+      },
+      resume() {
+        if (!this.isPlaying || !this.isPaused) return;
+        this.isPaused = false;
+        this.speakNext();
+      },
+      stop() {
+        this.isPlaying = false; this.isPaused = false; this.currentIndex = 0;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        this.clearHighlight();
+        const st = document.getElementById('playerStatus');
+        if (st) st.textContent = 'Ready • 0.95x natural pace';
+      }
+    };
+    AudioPlayer.init();
+
+    function tokenizeSentence(sent) {
+      return sent.split(/(\s+)/).map(part => {
+        if (/^\s+$/.test(part)) return part;
+        const cleanKey = part.toLowerCase().replace(/[^a-z]/g, '');
+        const speakTxt = part.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
+        if (!speakTxt) return part;
+        return `<span class="word-token" data-word="${speakTxt}" data-key="${cleanKey}">${part}</span>`;
+      }).join('');
+    }
+
+    function renderPassage(tabKey) {
+      AudioPlayer.stop();
+      const data = PASSAGES[tabKey];
+      let sIdx = 0;
+      document.getElementById('passageContainer').innerHTML = `
+        <article class="passage-card">
+          <div class="passage-title">
+            <span>${data.title}</span>
+            <span class="passage-subtitle">${data.subtitle}</span>
+          </div>
+          ${data.paragraphs.map(p => `
+            <p class="para">
+              ${p.map(sent => {
+                const safeText = sent.replace(/"/g, '&quot;');
+                const out = `<span class="sentence" data-sidx="${sIdx}" data-text="${safeText}">${tokenizeSentence(sent)}</span>`;
+                sIdx++;
+                return out;
+              }).join(' ')}
+            </p>
+          `).join('')}
+        </article>
+      `;
+    }
+
+    document.getElementById('questionsContainer').innerHTML = QUESTIONS.map((item, idx) => `
+      <article class="q-card">
+        <div class="q-title"><span class="q-type">${item.type}</span>${item.q}</div>
+        ${item.opts ? `<div class="choices">${item.opts.map(o => `<div class="choice-item">${o}</div>`).join('')}</div>` : ''}
+        <button type="button" class="reveal-btn" data-target="rq-${idx}">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box" id="rq-${idx}">
+          <div class="answer-en">Answer: ${item.ans}</div>
+          <div class="answer-ar">${item.exp}</div>
+        </div>
+      </article>
+    `).join('');
+
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('.tab-btn');
+      if (tabBtn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        tabBtn.classList.add('active');
+        renderPassage(tabBtn.getAttribute('data-tab'));
+        return;
+      }
+      const wordEl = e.target.closest('.word-token');
+      if (wordEl) {
+        document.querySelectorAll('.word-token.selected').forEach(el => el.classList.remove('selected'));
+        wordEl.classList.add('selected');
+        const word = wordEl.getAttribute('data-word');
+        const key = wordEl.getAttribute('data-key');
+        document.getElementById('wbEn').textContent = word;
+        document.getElementById('wbAr').textContent = DICT[key] || DICT[word.toLowerCase()] || 'كلمة في السياق';
+        AudioPlayer.speakWord(word);
+        return;
+      }
+      const revBtn = e.target.closest('.reveal-btn');
+      if (revBtn) {
+        const box = document.getElementById(revBtn.getAttribute('data-target'));
+        const shown = box.classList.toggle('show');
+        revBtn.textContent = shown ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+      }
+    });
+
+    document.getElementById('playAllBtn').addEventListener('click', () => AudioPlayer.playFrom(0));
+    document.getElementById('pauseBtn').addEventListener('click', () => AudioPlayer.pause());
+    document.getElementById('resumeBtn').addEventListener('click', () => AudioPlayer.resume());
+    document.getElementById('stopBtn').addEventListener('click', () => AudioPlayer.stop());
+    document.getElementById('testVoiceBtn').addEventListener('click', () => AudioPlayer.speakWord('Traditional Saudi music and instruments!'));
+
+    renderPassage('email');
+  </script>
+</body>
+</html>

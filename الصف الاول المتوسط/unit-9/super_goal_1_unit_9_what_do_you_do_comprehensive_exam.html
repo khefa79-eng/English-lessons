@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 9: What Do You Do? | Comprehensive Exam</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+  .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .section-head { border-bottom: 2px solid var(--teal-light); padding-bottom: 10px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .section-head h2 { color: var(--navy); font-size: 1.2rem; }
+  .section-count { background: var(--gold-light); color: #92400e; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 10px; font-size: 0.82rem; font-weight: 700; }
+  .passage-box { direction: ltr; text-align: left; background: #f0f9ff; border: 1.5px solid #bae6fd; border-left: 5px solid var(--navy); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 1.02rem; line-height: 1.85; }
+  .q-card { background: #fafcff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .q-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .q-text { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); font-size: 1rem; flex: 1; }
+  .q-num { display: inline-block; background: var(--navy); color: #fff; font-size: 0.78rem; padding: 1px 8px; border-radius: 6px; margin-right: 6px; }
+  .audio-mini { border: 1px solid #cbd5e1; background: #fff; color: var(--teal); border-radius: 8px; padding: 2px 8px; font-size: 0.8rem; cursor: pointer; }
+  .opts { direction: ltr; text-align: left; margin: 8px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-pill { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.9rem; }
+  .ans-btn { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: #ecfdf5; border-right: 4px solid var(--teal); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; color: #065f46; }
+  .ans-box.show { display: block; }
+  .en-ans { direction: ltr; text-align: left; display: inline-block; font-weight: 800; color: var(--navy); }
+  .brand-footer { text-align: center; margin-top: 26px; padding: 18px; background: var(--navy-dark); color: #e2e8f0; border-radius: 14px; font-size: 0.92rem; }
+  .brand-footer strong { color: #fde68a; }
+  .brand-footer .phone { direction: ltr; display: inline-block; font-weight: 700; color: #fff; }
+  @media print { body::before { opacity: 0.03; } .toolbar, .ans-btn, .audio-mini { display: none !important; } .section-card { break-inside: avoid-page; box-shadow: none; } .q-card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Unit 9</span>
+      <h1>What Do You Do? — الاختبار الشامل للوحدة</h1>
+      <p>36 سؤالاً شاملاً لكل مهارات الوحدة التاسعة مع إجابات نموذجية مخفية ونطق أمريكي وزر طباعة.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-role">Online English Teacher</div>
+      <div class="t-phone">01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="font-weight:700; color:var(--navy);">إجمالي الأسئلة: <span id="totalQ">36</span> سؤالاً (إجابات مخفية)</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button class="btn btn-teal" onclick="toggleAll(true)">Show All Answers</button>
+      <button class="btn btn-outline" onclick="toggleAll(false)">Hide All Answers</button>
+      <button class="btn btn-gold" onclick="window.print()">🖨 Print Exam</button>
+    </div>
+  </div>
+
+  <div id="examRoot"></div>
+
+  <footer class="brand-footer">
+    إعداد: <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher | واتساب / تواصل: <span class="phone">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 9: What Do You Do?
+  </footer>
+
+</div>
+
+<script>
+const sections = [
+  {
+    title: "Part 1: Jobs & Workplaces Vocabulary",
+    arTitle: "القسم الأول: الوظائف وأماكن العمل",
+    items: [
+      { q: "A ______ prepares meals in a restaurant.", opts: ["chef", "pilot", "mechanic", "nurse"], ans: "chef", note: "الطاهي يجهز الوجبات." },
+      { q: "A ______ helps sick or injured people in a hospital.", opts: ["doctor", "salesperson", "driver", "journalist"], ans: "doctor", note: "الطبيب." },
+      { q: "A ______ flies airplanes.", opts: ["pilot", "architect", "teacher", "waiter"], ans: "pilot", note: "الطيار." },
+      { q: "A ______ designs buildings.", opts: ["architect", "mechanic", "nurse", "chef"], ans: "architect", note: "المهندس المعماري." },
+      { q: "A ______ fixes cars in a garage.", opts: ["mechanic", "lawyer", "teacher", "driver"], ans: "mechanic", note: "الميكانيكي." },
+      { q: "A ______ writes news articles.", opts: ["journalist", "pilot", "chef", "salesperson"], ans: "journalist", note: "الصحفي." },
+      { q: "A ______ serves food to customers.", opts: ["waiter", "doctor", "architect", "engineer"], ans: "waiter", note: "النادل." },
+      { q: "A ______ sells things at a store.", opts: ["salesperson", "nurse", "pilot", "mechanic"], ans: "salesperson", note: "البائع." },
+      { q: "A ______ takes photos with a camera.", opts: ["photographer", "lawyer", "chef", "driver"], ans: "photographer", note: "المصور." },
+      { q: "A teacher works at a ______.", opts: ["school", "garage", "airport", "restaurant"], ans: "school", note: "المدرسة." }
+    ]
+  },
+  {
+    title: "Part 2: Grammar — Simple Present, What/Where & so/because",
+    arTitle: "القسم الثاني: القواعد (المضارع البسيط، الأسئلة، وso / because)",
+    items: [
+      { q: "Fahd ______ at a school.", opts: ["work", "works", "working"], ans: "works", note: "الفاعل مفرد غائب." },
+      { q: "My sister ______ math to young students.", opts: ["teach", "teaches", "teachs"], ans: "teaches", note: "نضيف es بعد ch." },
+      { q: "He ______ planes between Riyadh and London.", opts: ["fly", "flys", "flies"], ans: "flies", note: "y تتحول إلى ies." },
+      { q: "A mechanic ______ cars every day.", opts: ["fix", "fixes", "fixs"], ans: "fixes", note: "نضيف es بعد x." },
+      { q: "What ______ your mother do?", opts: ["do", "does", "is"], ans: "does", note: "مفرد غائب." },
+      { q: "Where ______ they work?", opts: ["do", "does", "are"], ans: "do", note: "الضمير they." },
+      { q: "She loves helping people, ______ she wants to be a nurse.", opts: ["so", "because", "why"], ans: "so", note: "نتيجة = so." },
+      { q: "He wants to be a chef ______ he enjoys cooking.", opts: ["because", "so", "but"], ans: "because", note: "سبب = because." },
+      { q: "______ does Omar work so hard? — Because he loves his job.", opts: ["Why", "What", "Where"], ans: "Why", note: "للسؤال عن السبب." },
+      { q: "We ______ in an office downtown.", opts: ["work", "works", "working"], ans: "work", note: "الضمير we." },
+      { q: "He ______ to the airport by car.", opts: ["go", "goes", "gos"], ans: "goes", note: "go + es = goes." },
+      { q: "Correct the mistake: A doctor work at a hospital.", opts: ["A doctor works at a hospital.", "A doctor working at a hospital."], ans: "A doctor works at a hospital.", note: "مفرد غائب يأخذ s." }
+    ]
+  },
+  {
+    title: "Part 3: Reading Comprehension",
+    arTitle: "القسم الثالث: قطعة القراءة والفهم",
+    passage: "Khalid is a pilot, and he loves his job because he travels to many countries. His sister, Amal, is a graphic designer. She works in a modern office in Jeddah and designs websites. Their cousin, Sami, is a mechanic. He loves cars, so he fixes them in his own garage.",
+    items: [
+      { q: "What is Khalid's job?", opts: ["Pilot", "Mechanic", "Graphic designer"], ans: "Pilot", note: "خالد طيار." },
+      { q: "Why does Khalid love his job?", opts: ["Because he travels to many countries", "Because he works in a garage", "Because he designs websites"], ans: "Because he travels to many countries", note: "لأنه يسافر إلى دول كثيرة." },
+      { q: "Where does Amal work?", opts: ["In an office in Jeddah", "At an airport", "In a garage"], ans: "In an office in Jeddah", note: "في مكتب عصري بجدة." },
+      { q: "What does Amal design?", opts: ["Websites", "Cars", "Airplanes"], ans: "Websites", note: "تصمم المواقع الإلكترونية." },
+      { q: "What is Sami's job?", opts: ["Mechanic", "Pilot", "Doctor"], ans: "Mechanic", note: "سامي ميكانيكي." },
+      { q: "True or False: Sami works in his own garage.", opts: ["True", "False"], ans: "True", note: "صحيح." }
+    ]
+  },
+  {
+    title: "Part 4: Quick Check — Job Descriptions & Conjunctions",
+    arTitle: "القسم الرابع: مراجعة سريعة للوظائف والروابط",
+    items: [
+      { q: "A ______ helps passengers on an airplane.", opts: ["flight attendant", "mechanic", "architect"], ans: "flight attendant", note: "مضيف الطيران." },
+      { q: "A ______ works in a law office.", opts: ["lawyer", "chef", "driver"], ans: "lawyer", note: "المحامي." },
+      { q: "Lee puts ______ on the products in the store.", opts: ["price tags", "meals", "homework"], ans: "price tags", note: "بطاقات الأسعار." },
+      { q: "David checks ______ in the evening.", opts: ["homework", "cars", "prices"], ans: "homework", note: "الواجبات المنزلية." },
+      { q: "I am tired, ______ I'm going to sleep early.", opts: ["so", "because", "why"], ans: "so", note: "نتيجة." },
+      { q: "I'm smiling ______ I'm happy.", opts: ["because", "so", "or"], ans: "because", note: "سبب." },
+      { q: "Which question asks about someone's job?", opts: ["What do you do?", "Where are you from?", "How old are you?"], ans: "What do you do?", note: "ما هي مهنتك؟" },
+      { q: "A 'dream job' is the job you ______ the most.", opts: ["want", "hate", "forget"], ans: "want", note: "الوظيفة التي تحلم بها." }
+    ]
+  }
+];
+
+function stripHtml(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const preferred = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+  for (const name of preferred) {
+    const f = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us") && v.name.includes(name));
+    if (f) return f;
+  }
+  return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+         voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function speak(text, rate = 0.95) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+let globalNum = 1;
+document.getElementById("examRoot").innerHTML = sections.map(sec => {
+  const passageHtml = sec.passage
+    ? `<div class="passage-box">${sec.passage} <button class="audio-mini" onclick='speak(${JSON.stringify(sec.passage)}, 0.95)'>🔊 Listen</button></div>`
+    : "";
+  const cards = sec.items.map(item => {
+    const n = globalNum++;
+    return `
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-text"><span class="q-num">${n}</span>${item.q}</div>
+          <button class="audio-mini" onclick='speak(${JSON.stringify(item.q)}, 0.95)'>🔊</button>
+        </div>
+        <div class="opts">${item.opts.map(o => `<span class="opt-pill">${o}</span>`).join("")}</div>
+        <button class="ans-btn" onclick="document.getElementById('a-${n}').classList.toggle('show')">إظهار الإجابة</button>
+        <div class="ans-box" id="a-${n}">الإجابة: <span class="en-ans">${item.ans}</span><br>${item.note}</div>
+      </div>
+    `;
+  }).join("");
+  return `
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <h2 style="direction:ltr; text-align:left;">${sec.title}</h2>
+          <div style="color:var(--muted); font-size:0.9rem;">${sec.arTitle}</div>
+        </div>
+        <span class="section-count">${sec.items.length} سؤال</span>
+      </div>
+      ${passageHtml}
+      ${cards}
+    </section>
+  `;
+}).join("");
+
+document.getElementById("totalQ").textContent = globalNum - 1;
+function toggleAll(show) { document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show)); }
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

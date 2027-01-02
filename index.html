@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فهرس الدروس - Mrs. Kheffa El-Etriby</title>
+<title>فهرس كل الدروس - Mrs. Kheffa El-Etriby</title>
 <style>
   body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 15px; margin: 0; }
   .box { max-width: 720px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
@@ -22,42 +21,32 @@
 </head>
 <body>
 <div class="box">
-  <h2 id="title">فهرس الدروس</h2>
+  <h2>فهرس كل دروس English-lessons</h2>
   <div class="sub">Mrs. Kheffa El-Etriby | 01090570624</div>
   <div id="count" class="count"></div>
-  <div id="list" style="text-align:center;color:#666;">جاري تحميل كل الملفات...</div>
+  <div id="list" style="text-align:center;color:#666;">جاري تحميل كل الفولدرات والملفات...</div>
 </div>
 <script>
-const pathParts = window.location.pathname.split("/").filter(Boolean);
-if (pathParts.length && pathParts[pathParts.length - 1].toLowerCase() === "index.html") pathParts.pop();
-const repoName = pathParts[0] || "English-lessons";
-const folderName = pathParts.slice(1).join("/");
-
-document.getElementById("title").textContent = folderName ? "فهرس ملفات: " + decodeURIComponent(folderName) : "فهرس كل الدروس";
-
-const api = `https://api.github.com/repos/khefa79-eng/${repoName}/git/trees/main?recursive=1&t=` + Date.now();
-const base = `${window.location.origin}/${repoName}/`;
+const api = "https://api.github.com/repos/khefa79-eng/English-lessons/git/trees/main?recursive=1&t=" + Date.now();
+const base = "https://khefa79-eng.github.io/English-lessons/";
 const list = document.getElementById("list");
 const count = document.getElementById("count");
 
 fetch(api)
   .then(r => r.json())
   .then(data => {
-    const prefix = folderName ? decodeURIComponent(folderName).toLowerCase() + "/" : "";
     const files = (data.tree || []).filter(f =>
       f.type === "blob" &&
-      (!prefix || f.path.toLowerCase().startsWith(prefix)) &&
       !f.path.toLowerCase().endsWith("/index.html") &&
       f.path.toLowerCase() !== "index.html"
     );
     list.style.textAlign = "right";
-    count.textContent = "إجمالي الملفات: " + files.length;
-    if (!files.length) { list.textContent = "لا توجد ملفات داخل هذا المجلد حالياً."; return; }
+    count.textContent = "إجمالي كل الملفات: " + files.length;
+    if (!files.length) { list.textContent = "لا توجد ملفات حالياً."; return; }
 
     const groups = {};
     files.forEach(f => {
-      const rel = prefix ? f.path.substring(prefix.length) : f.path;
-      const parts = rel.split("/");
+      const parts = f.path.split("/");
       const gName = parts.length > 1 ? parts[0] : "ملفات رئيسية";
       if (!groups[gName]) groups[gName] = [];
       groups[gName].push({ path: f.path, name: parts.slice(parts.length > 1 ? 1 : 0).join(" / ") });

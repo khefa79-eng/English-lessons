@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — EXPANSION Units (6–16) | Readings</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn { flex: 1; min-width: 210px; background: var(--card); color: var(--navy); border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: 0.15s; }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .dict-banner { background: var(--gold-light); border: 1.5px solid #fcd34d; border-radius: 12px; padding: 11px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; }
+  .dict-word { direction: ltr; font-weight: 800; color: var(--navy-dark); font-size: 1.05rem; }
+  .dict-ar { font-weight: 700; color: #92400e; font-size: 1rem; }
+
+  .reader-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; align-items: center; }
+  .ctrl-btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.86rem; font-weight: 700; color: #fff; cursor: pointer; }
+  .btn-play { background: var(--teal); }
+  .btn-pause { background: var(--gold); }
+  .btn-resume { background: var(--navy); }
+  .btn-stop { background: #dc2626; }
+  .status-txt { font-size: 0.85rem; color: var(--muted); margin-right: auto; font-weight: 600; }
+
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); margin-bottom: 20px; }
+  .panel.active { display: block; }
+  .panel h2 { direction: ltr; text-align: left; color: var(--navy-dark); font-size: 1.3rem; margin-bottom: 6px; border-bottom: 2px solid var(--teal-light); padding-bottom: 8px; }
+  .sent-block { direction: ltr; text-align: left; padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; border-left: 4px solid transparent; transition: 0.2s; font-size: 1.05rem; }
+  .sent-block.active-sent { background: #fef9c3; border-left-color: var(--gold); }
+  .w-tok { display: inline-block; padding: 1px 3px; border-radius: 5px; cursor: pointer; transition: 0.12s; }
+  .w-tok:hover { background: #dbeafe; color: var(--navy-dark); }
+  .w-tok.active-word { background: #fde047; color: #111827; font-weight: 700; }
+
+  .qa-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .qa-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .qa-head h3 { color: var(--navy-dark); font-size: 1.2rem; }
+  .btn-all { background: var(--gold); color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+  .q-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .btn-reveal { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • EXPANSION Units</span>
+      <h1>EXPANSION Readings (Units 6–11 &amp; 12–16)</h1>
+      <p>قراءتا المراجعة والتوسّع مع نطق وترجمة فورية لكل كلمة، وقارئ تفاعلي بالتظليل، و10 أسئلة فهم بإجابات مخفية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('p1', this)">📧 EXPANSION 6–11: Email Pals</button>
+    <button class="tab-btn" onclick="switchTab('p2', this)">🏞 EXPANSION 12–16: My Favorite Hangout Place</button>
+  </div>
+
+  <div class="dict-banner">
+    <div><span class="dict-word" id="dictWord">Tap any English word</span></div>
+    <div class="dict-ar" id="dictAr">اضغط على أي كلمة إنجليزية لإظهار معناها وسماع نطقها</div>
+  </div>
+
+  <div class="reader-controls">
+    <button class="ctrl-btn btn-play" onclick="startReading()">▶ تشغيل النص</button>
+    <button class="ctrl-btn btn-pause" onclick="pauseReading()">⏸ إيقاف مؤقت</button>
+    <button class="ctrl-btn btn-resume" onclick="resumeReading()">⏯ استئناف</button>
+    <button class="ctrl-btn btn-stop" onclick="stopReading()">⏹ إيقاف</button>
+    <span class="status-txt" id="readStatus">جاهز للقراءة</span>
+  </div>
+
+  <div class="panel active" id="panel-p1">
+    <h2>EXPANSION Units 6–11: Email Pals</h2>
+    <div id="p1Body"></div>
+  </div>
+
+  <div class="panel" id="panel-p2">
+    <h2>EXPANSION Units 12–16: My Favorite Hangout Place</h2>
+    <div id="p2Body"></div>
+  </div>
+
+  <section class="qa-section">
+    <div class="qa-head">
+      <h3>أسئلة الفهم والاستيعاب (10 أسئلة بإجابات مخفية)</h3>
+      <button class="btn-all" onclick="toggleAll()">إظهار / إخفاء الكل</button>
+    </div>
+    <div id="qaList"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — EXPANSION Units 6–11 &amp; 12–16 (Readings)
+  </footer>
+</div>
+
+<script>
+const dict = {
+  "hi":"مرحبًا", "my":"خاصتي", "name":"اسم", "is":"يكون", "tariq":"طارق", "and":"و",
+  "live":"أعيش", "in":"في", "dammam":"الدمام", "with":"مع", "family":"عائلة", "our":"خاصتنا",
+  "apartment":"شقة", "on":"على / في", "the":"الـ", "second":"الثاني", "floor":"طابق",
+  "near":"قريب من", "a":"أداة نكرة", "big":"كبير", "park":"حديقة", "usually":"عادةً",
+  "get":"يحصل (get up: يستيقظ)", "up":"أعلى", "at":"في", "six":"ستة", "o'clock":"تمامًا",
+  "morning":"صباح", "because":"لأن", "school":"مدرسة", "starts":"يبدأ", "early":"مبكرًا",
+  "father":"والد", "an":"أداة نكرة", "engineer":"مهندس", "he":"هو", "works":"يعمل",
+  "hard":"بجد", "every":"كل", "day":"يوم", "right":"الآن (right now)", "now":"الآن",
+  "writing":"أكتب", "this":"هذا", "email":"بريد إلكتروني", "to":"إلى", "new":"جديد",
+  "pal":"صديق مراسلة", "please":"من فضلك", "tell":"أخبر", "me":"أنا", "about":"عن",
+  "your":"خاصتك", "neighborhood":"حي سكني", "favorite":"مفضل", "hangout":"مكان تجمع",
+  "place":"مكان", "city":"مدينة", "between":"بين", "library":"مكتبة", "bakery":"مخبز",
+  "you":"أنت", "can":"تستطيع", "ride":"يركب", "bikes":"دراجات", "walk":"يمشي",
+  "or":"أو", "have":"يتناول / يقوم بـ", "picnic":"نزهة", "under":"تحت", "trees":"أشجار",
+  "last":"الماضي", "weekend":"عطلة نهاية الأسبوع", "went":"ذهبنا", "there":"هناك",
+  "cousins":"أبناء العم", "played":"لعبنا", "football":"كرة قدم", "ate":"أكلنا",
+  "fresh":"طازج", "sandwiches":"شطائر", "next":"القادم", "saturday":"السبت", "we":"نحن",
+  "are":"نكون", "going":"سوف (going to)", "meet":"نلتقي", "again":"مرة أخرى",
+  "take":"نلتقط", "photos":"صور", "it":"هو/هي", "fun":"ممتع", "relaxing":"مريح"
+};
+
+const p1Sents = [
+  "Hi! My name is Tariq, and I live in Dammam with my family.",
+  "Our apartment is on the second floor near a big, quiet park.",
+  "I usually get up at six o'clock in the morning because school starts early.",
+  "My father is an engineer, and he works hard every day.",
+  "Right now, I am writing this email to my new email pal.",
+  "Please tell me about your neighborhood and your daily routine!"
+];
+
+const p2Sents = [
+  "My favorite hangout place in the city is the green park near our home.",
+  "It is between the public library and a small bakery.",
+  "You can ride bikes, walk on the paths, or have a picnic under the trees.",
+  "Last weekend, I went there with my cousins.",
+  "We played football, ate fresh sandwiches, and had a wonderful time.",
+  "Next Saturday, we are going to meet there again and take fun photos!",
+  "It is always a relaxing and happy place for everyone."
+];
+
+const qa = [
+  { q: "1. Where does Tariq live?", a: "In Dammam with his family.", w: "من نص Email Pals." },
+  { q: "2. What floor is Tariq's apartment on?", a: "On the second floor.", w: "في الطابق الثاني." },
+  { q: "3. Why does Tariq usually get up at six o'clock?", a: "Because school starts early.", w: "لأن المدرسة تبدأ مبكرًا." },
+  { q: "4. What is Tariq's father's job?", a: "He is an engineer.", w: "يعمل مهندسًا." },
+  { q: "5. What is Tariq doing right now?", a: "He is writing an email to his new email pal.", w: "يكتب بريدًا إلكترونيًا الآن." },
+  { q: "6. Where is the writer's favorite hangout place located?", a: "Between the public library and a small bakery.", w: "من نص My Favorite Hangout Place." },
+  { q: "7. Name two activities you can do at the green park.", a: "Ride bikes, walk on the paths, or have a picnic.", w: "أنشطة في الحديقة." },
+  { q: "8. Who did the writer go to the park with last weekend?", a: "With his cousins.", w: "مع أبناء عمه." },
+  { q: "9. What did they eat at the park last weekend?", a: "Fresh sandwiches.", w: "شطائر طازجة." },
+  { q: "10. What are they going to do next Saturday?", a: "Meet there again and take fun photos.", w: "سيلتقون مجددًا ويلتقطون صورًا." }
+];
+
+let currentTab = "p1";
+let speakingQueue = [];
+let qIndex = 0;
+let isReading = false;
+let isPaused = false;
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function cleanKey(w) { return w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ""); }
+function speakWord(w, el) {
+  stopReading();
+  document.querySelectorAll(".w-tok").forEach(t => t.classList.remove("active-word"));
+  el.classList.add("active-word");
+  const key = cleanKey(w);
+  document.getElementById("dictWord").textContent = key || w;
+  document.getElementById("dictAr").textContent = dict[key] || "اضغط تشغيل النص للاستماع للجملة كاملة";
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(key || w);
+  u.lang = "en-US";
+  u.rate = 0.92;
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function tokenize(text) {
+  return text.split(" ").map(tok => `<span class="w-tok" onclick='speakWord(${JSON.stringify(tok)}, this)'>${tok}</span>`).join(" ");
+}
+function renderTexts() {
+  document.getElementById("p1Body").innerHTML = p1Sents.map((s, i) => `<div class="sent-block" id="p1-sent-${i}">${tokenize(s)}</div>`).join("");
+  document.getElementById("p2Body").innerHTML = p2Sents.map((s, i) => `<div class="sent-block" id="p2-sent-${i}">${tokenize(s)}</div>`).join("");
+}
+function switchTab(tab, btn) {
+  stopReading();
+  currentTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("panel-" + tab).classList.add("active");
+}
+function clearHighlights() {
+  document.querySelectorAll(".sent-block").forEach(s => s.classList.remove("active-sent"));
+  document.querySelectorAll(".w-tok").forEach(w => w.classList.remove("active-word"));
+}
+function startReading() {
+  stopReading();
+  if (!("speechSynthesis" in window)) return;
+  speakingQueue = currentTab === "p1" ? p1Sents.map((t, i) => ({ id: `p1-sent-${i}`, txt: t })) : p2Sents.map((t, i) => ({ id: `p2-sent-${i}`, txt: t }));
+  qIndex = 0; isReading = true; isPaused = false;
+  document.getElementById("readStatus").textContent = "جاري القراءة...";
+  playNext();
+}
+function playNext() {
+  if (!isReading || qIndex >= speakingQueue.length) {
+    stopReading();
+    document.getElementById("readStatus").textContent = "انتهت القراءة";
+    return;
+  }
+  clearHighlights();
+  const item = speakingQueue[qIndex];
+  const el = document.getElementById(item.id);
+  if (el) el.classList.add("active-sent");
+  const u = new SpeechSynthesisUtterance(item.txt);
+  u.lang = "en-US";
+  u.rate = 0.95;
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  u.onend = () => { if (isReading && !isPaused) { qIndex++; playNext(); } };
+  window.speechSynthesis.speak(u);
+}
+function pauseReading() {
+  if (window.speechSynthesis && isReading) { window.speechSynthesis.pause(); isPaused = true; document.getElementById("readStatus").textContent = "متوقف مؤقتًا"; }
+}
+function resumeReading() {
+  if (window.speechSynthesis && isPaused) { window.speechSynthesis.resume(); isPaused = false; document.getElementById("readStatus").textContent = "جاري القراءة..."; }
+}
+function stopReading() {
+  isReading = false; isPaused = false;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearHighlights();
+  document.getElementById("readStatus").textContent = "جاهز للقراءة";
+}
+renderTexts();
+document.getElementById("qaList").innerHTML = qa.map((item, i) => `
+  <div class="q-item">
+    <div class="q-en">${item.q}</div>
+    <button class="btn-reveal" onclick="document.getElementById('qans${i}').classList.toggle('show')">إظهار الإجابة</button>
+    <div class="ans-box" id="qans${i}">الإجابة: <span class="ans-en">${item.a}</span> — ${item.w}</div>
+  </div>
+`).join("");
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Units 1–3 | Grammar Guide</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-right: 6px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .rule-card.teal { border-right-color: var(--teal); }
+  .rule-card.gold { border-right-color: var(--gold); }
+  .rule-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rule-title h2 { font-size: 1.2rem; color: var(--navy-dark); }
+  .badge { background: var(--teal-light); color: var(--teal); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .rule-card.gold .badge { background: var(--gold-light); color: #b45309; }
+  .formula { direction: ltr; text-align: left; background: #f8fafc; border: 1.5px dashed var(--teal); border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; font-weight: 700; color: var(--navy-dark); font-size: 0.95rem; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: right; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  td.en { direction: ltr; text-align: left; font-weight: 600; color: var(--navy-dark); }
+
+  .examples { display: grid; gap: 8px; margin-top: 10px; }
+  .ex-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; }
+  .ex-text { direction: ltr; text-align: left; flex: 1; min-width: 220px; }
+  .ex-en { font-weight: 700; color: var(--navy-dark); }
+  .ex-ar { direction: rtl; text-align: right; font-size: 0.88rem; color: var(--muted); }
+  .btn-play { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .btn-play:hover { background: var(--navy); }
+
+  .practice-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-top: 22px; }
+  .practice-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .practice-head h2 { color: var(--navy-dark); font-size: 1.25rem; }
+  .btn-all { background: var(--gold); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.92rem; color: #334155; margin-bottom: 8px; }
+  .q-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn-reveal { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Units 1–3: Grammar Guide &amp; Practice</h1>
+      <p>ملخص شامل لقواعد الوحدات الثلاث الأولى: فعل الكون، صفات الملكية، أدوات الاستفهام، حروف الجر، أسماء الإشارة، الأمر، وأدوات التعريف والتنكير.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <section class="rule-card">
+    <div class="rule-title">
+      <h2>1. Unit 1 — فعل الكون (be) وصفات الملكية (my / your / his / her)</h2>
+      <span class="badge">I am • He/She is • We/You/They are</span>
+    </div>
+    <table>
+      <thead><tr><th>ضمير الفاعل</th><td class="en">I</td><td class="en">You</td><td class="en">He</td><td class="en">She</td><td class="en">We</td><td class="en">They</td></tr></thead>
+      <tbody>
+        <tr><th>فعل الكون (be)</th><td class="en">am ('m)</td><td class="en">are ('re)</td><td class="en">is ('s)</td><td class="en">is ('s)</td><td class="en">are ('re)</td><td class="en">are ('re)</td></tr>
+        <tr><th>صفة الملكية</th><td class="en">my</td><td class="en">your</td><td class="en">his</td><td class="en">her</td><td class="en">our</td><td class="en">their</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup1"></div>
+  </section>
+
+  <section class="rule-card teal">
+    <div class="rule-title">
+      <h2>2. Unit 2 — أدوات الاستفهام وحروف الجر مع التواريخ (in / on)</h2>
+      <span class="badge">What / When / How old • in / on</span>
+    </div>
+    <table>
+      <thead><tr><th>الأداة / حرف الجر</th><th>الاستخدام</th><th>مثال</th></tr></thead>
+      <tbody>
+        <tr><td class="en">in</td><td>مع الشهور والفصول والسنوات</td><td class="en">in January • in September</td></tr>
+        <tr><td class="en">on</td><td>مع الأيام والتاريخ الكامل</td><td class="en">on Sunday • on May 10</td></tr>
+        <tr><td class="en">What / When / How old</td><td>ما / متى / كم عمر</td><td class="en">How old are you? — I'm 12.</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup2"></div>
+  </section>
+
+  <section class="rule-card gold">
+    <div class="rule-title">
+      <h2>3. Unit 3 — أسماء الإشارة، صيغة الأمر، وأدوات (a / an / the)</h2>
+      <span class="badge">this / that / these / those</span>
+    </div>
+    <table>
+      <thead><tr><th>المسافة</th><th>مفرد (Singular)</th><th>جمع (Plural)</th></tr></thead>
+      <tbody>
+        <tr><td>قريب (Near)</td><td class="en">This (is a pen.)</td><td class="en">These (are pens.)</td></tr>
+        <tr><td>بعيد (Far)</td><td class="en">That (is a bag.)</td><td class="en">Those (are bags.)</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">a + consonant sound (a book) &nbsp;|&nbsp; an + vowel sound (an eraser) &nbsp;|&nbsp; the = specific item &nbsp;|&nbsp; Imperative: Open your book! / Don't touch!</div>
+    <div class="examples" id="exGroup3"></div>
+  </section>
+
+  <section class="practice-section">
+    <div class="practice-head">
+      <h2>تدريبات تفاعلية (24 سؤالًا مع إظهار الإجابة)</h2>
+      <button class="btn-all" onclick="toggleAll()">إظهار / إخفاء جميع الإجابات</button>
+    </div>
+    <div id="practiceList"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Units 1–3 (Grammar)
+  </footer>
+</div>
+
+<script>
+const ex1 = [
+  { en: "I am Ali, and this is my friend Omar.", ar: "أنا علي، وهذا صديقي عمر." },
+  { en: "She is a student. Her name is Sara.", ar: "هي طالبة. اسمها سارة." },
+  { en: "We are classmates. Our teacher is very kind.", ar: "نحن زملاء فصل. معلمتنا لطيفة جدًا." },
+  { en: "They are brothers. Their backpack is blue.", ar: "هم إخوة. حقيبتهم زرقاء." }
+];
+const ex2 = [
+  { en: "What day is today? — Today is Monday.", ar: "ما اليوم؟ اليوم هو الاثنين." },
+  { en: "When is your birthday? — It is in March.", ar: "متى يوم ميلادك؟ في شهر مارس." },
+  { en: "Saudi National Day is on September 23.", ar: "اليوم الوطني السعودي في 23 سبتمبر." },
+  { en: "How old is your brother? — He is twelve.", ar: "كم عمر أخيك؟ عمره اثنا عشر عامًا." }
+];
+const ex3 = [
+  { en: "This is an orange, and that is a banana.", ar: "هذه برتقالة، وتلك موزة." },
+  { en: "These are my keys, and those are your glasses.", ar: "هذه مفاتيحي، وتلك نظارتك." },
+  { en: "Open your book, please!", ar: "افتح كتابك من فضلك!" },
+  { en: "Don't touch the paintings in the museum!", ar: "لا تلمس اللوحات في المتحف!" }
+];
+
+const questions = [
+  { q: "1. (U1) I ___ a new student in Grade 7.", o: "A) is  B) am  C) are  D) be", a: "B) am", w: "الضمير I يأخذ am." },
+  { q: "2. (U1) Omar and Ali ___ good friends.", o: "A) is  B) am  C) are  D) be", a: "C) are", w: "الفاعل جمع (Omar and Ali) -> are." },
+  { q: "3. (U1) This is Sara. ___ notebook is green.", o: "A) His  B) Her  C) My  D) Our", a: "B) Her", w: "صفة الملكية للمؤنث (Sara) هي Her." },
+  { q: "4. (U1) He is my teacher. ___ name is Mr. Porter.", o: "A) Her  B) His  C) Their  D) Our", a: "B) His", w: "صفة الملكية للمذكر هي His." },
+  { q: "5. (U1) Good ___, Mr. Smith! (at 8:00 a.m.)", o: "A) evening  B) night  C) morning  D) afternoon", a: "C) morning", w: "الساعة 8 صباحًا نستخدم Good morning." },
+  { q: "6. (U2) We are in Grade 7. ___ school is big.", o: "A) Our  B) Their  C) His  D) Her", a: "A) Our", w: "صفة الملكية من We هي Our." },
+  { q: "7. (U2) They are sisters. ___ mother is a doctor.", o: "A) Our  B) Their  C) My  D) His", a: "B) Their", w: "صفة الملكية من They هي Their." },
+  { q: "8. (U2) ___ old are you? — I am thirteen.", o: "A) What  B) When  C) How  D) Where", a: "C) How", w: "للسؤال عن العمر نستخدم How old." },
+  { q: "9. (U2) My birthday is ___ January.", o: "A) on  B) in  C) at  D) to", a: "B) in", w: "قبل الشهور نستخدم in." },
+  { q: "10. (U2) The test is ___ Sunday.", o: "A) in  B) on  C) at  D) by", a: "B) on", w: "قبل أيام الأسبوع نستخدم on." },
+  { q: "11. (U2) School starts ___ September 1.", o: "A) in  B) on  C) at  D) of", a: "B) on", w: "التاريخ الكامل (شهر + يوم) يأخذ on." },
+  { q: "12. (U2) ___ is your favorite month?", o: "A) What  B) Who  C) How old  D) Where", a: "A) What", w: "What للسؤال عن الشيء." },
+  { q: "13. (U3) ___ is a calculator. (singular, near)", o: "A) This  B) That  C) These  D) Those", a: "A) This", w: "مفرد قريب -> This." },
+  { q: "14. (U3) ___ are my keys. (plural, near)", o: "A) This  B) That  C) These  D) Those", a: "C) These", w: "جمع قريب -> These." },
+  { q: "15. (U3) ___ is a museum over there. (singular, far)", o: "A) This  B) That  C) These  D) Those", a: "B) That", w: "مفرد بعيد -> That." },
+  { q: "16. (U3) ___ are fossils in the hall. (plural, far)", o: "A) This  B) That  C) These  D) Those", a: "D) Those", w: "جمع بعيد -> Those." },
+  { q: "17. (U3) This is ___ eraser.", o: "A) a  B) an  C) some  D) two", a: "B) an", w: "eraser تبدأ بصوت متحرك -> an." },
+  { q: "18. (U3) That is ___ dictionary.", o: "A) a  B) an  C) these  D) those", a: "A) a", w: "dictionary تبدأ بصوت ساكن -> a." },
+  { q: "19. (U3) ___ your books to page ten!", o: "A) Opens  B) Opening  C) Open  D) To open", a: "C) Open", w: "صيغة الأمر تبدأ بالفعل مجردًا." },
+  { q: "20. (U3) ___ touch the paintings!", o: "A) Not  B) Don't  C) Doesn't  D) No", a: "B) Don't", w: "الأمر المنفي يبدأ بـ Don't + فعل مجرد." },
+  { q: "21. Fix: She are my classmate.", o: "صحح الخطأ", a: "She is my classmate.", w: "She تأخذ is." },
+  { q: "22. Fix: This are my headphones.", o: "صحح الخطأ", a: "These are my headphones.", w: "headphones جمع فتأخذ These." },
+  { q: "23. Fix: My birthday is on May.", o: "صحح الخطأ", a: "My birthday is in May.", w: "الشهر بمفرده يأخذ in." },
+  { q: "24. Fix: It is a apple.", o: "صحح الخطأ", a: "It is an apple.", w: "apple تبدأ بصوت متحرك -> an." }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function stripHtml(s) { return String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function renderExamples(id, list) {
+  document.getElementById(id).innerHTML = list.map(e => `
+    <div class="ex-row">
+      <div class="ex-text"><div class="ex-en">${e.en}</div><div class="ex-ar">${e.ar}</div></div>
+      <button class="btn-play" onclick='speak(${JSON.stringify(e.en)}, 0.95)'>🔊 استماع</button>
+    </div>
+  `).join("");
+}
+renderExamples("exGroup1", ex1);
+renderExamples("exGroup2", ex2);
+renderExamples("exGroup3", ex3);
+
+document.getElementById("practiceList").innerHTML = questions.map((item, i) => `
+  <div class="q-card">
+    <div class="q-en">${item.q}</div>
+    <div class="q-opts">${item.o}</div>
+    <div class="q-actions">
+      <button class="btn-reveal" onclick="document.getElementById('ans${i}').classList.toggle('show')">إظهار الإجابة</button>
+      <button class="btn-play" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*(\(U\d+\)\s*|Fix:\s*)/i,"").replace(/___/g,"blank"))}, 0.95)'>🔊 نطق</button>
+    </div>
+    <div class="ans-box" id="ans${i}">الإجابة: <span class="ans-en">${item.a}</span> — ${item.w}</div>
+  </div>
+`).join("");
+
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

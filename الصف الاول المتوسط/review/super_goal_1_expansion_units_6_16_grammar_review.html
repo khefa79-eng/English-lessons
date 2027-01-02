@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — EXPANSION Units (6–16) | Grammar Review</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-right: 6px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .rule-card.teal { border-right-color: var(--teal); }
+  .rule-card.gold { border-right-color: var(--gold); }
+  .rule-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rule-title h2 { font-size: 1.2rem; color: var(--navy-dark); }
+  .badge { background: var(--teal-light); color: var(--teal); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .rule-card.gold .badge { background: var(--gold-light); color: #b45309; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.91rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: right; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  td.en { direction: ltr; text-align: left; font-weight: 600; color: var(--navy-dark); }
+
+  .examples { display: grid; gap: 8px; margin-top: 10px; }
+  .ex-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; }
+  .ex-text { direction: ltr; text-align: left; flex: 1; min-width: 220px; }
+  .ex-en { font-weight: 700; color: var(--navy-dark); }
+  .ex-ar { direction: rtl; text-align: right; font-size: 0.88rem; color: var(--muted); }
+  .btn-play { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .btn-play:hover { background: var(--navy); }
+
+  .practice-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-top: 22px; }
+  .practice-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .practice-head h2 { color: var(--navy-dark); font-size: 1.25rem; }
+  .btn-all { background: var(--gold); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.92rem; color: #334155; margin-bottom: 8px; }
+  .q-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn-reveal { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • EXPANSION Units</span>
+      <h1>EXPANSION Grammar Summary (Units 6–16)</h1>
+      <p>ملخص شامل ومرتب لجميع القواعد الأساسية في الوحدات 6–11 و12–16 مع أمثلة صوتية و24 سؤال مراجعة بإجابات مخفية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <section class="rule-card">
+    <div class="rule-title">
+      <h2>1. ملخص قواعد EXPANSION Units 6–11</h2>
+      <span class="badge">الأماكن • الأزمنة • الصفات • التكرار</span>
+    </div>
+    <table>
+      <thead><tr><th>الوحدة</th><th>القاعدة الأساسية</th><th>مثال سريع</th></tr></thead>
+      <tbody>
+        <tr><td>Unit 6</td><td class="en">There is / There are • and / but / or</td><td class="en">There is a view, but there isn't a yard.</td></tr>
+        <tr><td>Unit 7</td><td class="en">across from, between, next to, near</td><td class="en">The bank is next to the mall.</td></tr>
+        <tr><td>Unit 8</td><td class="en">Present Progressive (am/is/are + -ing)</td><td class="en">They are studying right now.</td></tr>
+        <tr><td>Unit 9</td><td class="en">Simple Present • so / because</td><td class="en">She helps people because she is a nurse.</td></tr>
+        <tr><td>Unit 10</td><td class="en">Intensifiers (very/really) • -ed vs -ing</td><td class="en">The movie is exciting. I am excited.</td></tr>
+        <tr><td>Unit 11</td><td class="en">always/usually/sometimes/never • at/in/on</td><td class="en">I always get up at 6 in the morning.</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup1"></div>
+  </section>
+
+  <section class="rule-card teal">
+    <div class="rule-title">
+      <h2>2. ملخص قواعد EXPANSION Units 12–16</h2>
+      <span class="badge">القدرة • المستقبل • الإلزام • الماضي</span>
+    </div>
+    <table>
+      <thead><tr><th>الوحدة</th><th>القاعدة الأساسية</th><th>مثال سريع</th></tr></thead>
+      <tbody>
+        <tr><td>Unit 12</td><td class="en">can / can't • like + to • enjoy + -ing</td><td class="en">I can swim, and I enjoy camping.</td></tr>
+        <tr><td>Unit 13</td><td class="en">Future: be + going to • tomorrow / next</td><td class="en">We are going to fly to Abha tomorrow.</td></tr>
+        <tr><td>Unit 14</td><td class="en">Object pronouns • Let's • must / should</td><td class="en">Let's invite them! You must be polite.</td></tr>
+        <tr><td>Unit 15</td><td class="en">was / were • born in/on • There was/were</td><td class="en">There were no skyscrapers then.</td></tr>
+        <tr><td>Unit 16</td><td class="en">Simple Past (regular -ed / irregular / didn't)</td><td class="en">We went to the beach. He didn't swim.</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup2"></div>
+  </section>
+
+  <section class="practice-section">
+    <div class="practice-head">
+      <h2>تدريبات مراجعة شاملة (24 سؤالًا مع إظهار الإجابة)</h2>
+      <button class="btn-all" onclick="toggleAll()">إظهار / إخفاء جميع الإجابات</button>
+    </div>
+    <div id="practiceList"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — EXPANSION Units 6–11 &amp; 12–16 (Grammar)
+  </footer>
+</div>
+
+<script>
+const ex1 = [
+  { en: "The cafe is between the library and the bank.", ar: "المقهى بين المكتبة والبنك. (U7)" },
+  { en: "He is tired because he works hard every day.", ar: "هو متعب لأنه يعمل بجد كل يوم. (U9)" },
+  { en: "I am interested in science because it is interesting.", ar: "أنا مهتم بالعلوم لأنها ممتعة. (U10)" },
+  { en: "She usually arrives at seven o'clock in the morning.", ar: "هي عادةً تصل الساعة السابعة صباحًا. (U11)" }
+];
+const ex2 = [
+  { en: "They can't ski, but they enjoy hiking in the mountains.", ar: "لا يستطيعون التزلج، لكنهم يستمتعون بالمشي في الجبال. (U12)" },
+  { en: "I am going to wear my green jacket tonight.", ar: "سأرتدي جاكيتي الأخضر الليلة. (U13)" },
+  { en: "Let's decorate the house and invite them!", ar: "هيا نزيّن المنزل وندعوهم! (U14)" },
+  { en: "Yesterday we went to the museum and saw old photos.", ar: "أمس ذهبنا للمتحف ورأينا صورًا قديمة. (U15–16)" }
+];
+
+const questions = [
+  { q: "1. (U6) There ___ two bedrooms and a living room in the flat.", o: "A) is  B) are  C) am  D) be", a: "B) are", w: "two bedrooms جمع فتأخذ are." },
+  { q: "2. (U6) The house is big, ___ it doesn't have a garden.", o: "A) and  B) but  C) or  D) so", a: "B) but", w: "تعارض بين الجملتين -> but." },
+  { q: "3. (U7) The park is ___ the bank and the post office.", o: "A) between  B) next  C) corner  D) on", a: "A) between", w: "between تُستخدم بين مكانين." },
+  { q: "4. (U8) Look! Ali ___ to the station right now.", o: "A) walk  B) walks  C) is walking  D) walked", a: "C) is walking", w: "Look! وright now -> مضارع مستمر." },
+  { q: "5. (U9) He loves animals, ___ he wants to be a vet.", o: "A) because  B) but  C) so  D) or", a: "C) so", w: "النتيجة تُربط بـ so." },
+  { q: "6. (U9) Where ___ your uncle work?", o: "A) do  B) does  C) is  D) are", a: "B) does", w: "مفرد في المضارع البسيط -> does." },
+  { q: "7. (U10) This book is really ___!", o: "A) excited  B) bored  C) interesting  D) interested", a: "C) interesting", w: "صفة للشيء (الكتاب) تنتهي بـ -ing." },
+  { q: "8. (U10) The students are ___ about the school trip.", o: "A) exciting  B) excited  C) boring  D) interesting", a: "B) excited", w: "صفة تصف شعور الأشخاص تنتهي بـ -ed." },
+  { q: "9. (U11) He is ___ late for class. (0%)", o: "A) always  B) usually  C) never  D) sometimes", a: "C) never", w: "0% تعني أبدًا (never)." },
+  { q: "10. (U11) School starts ___ 7:00 ___ the morning.", o: "A) on / in  B) at / in  C) in / at  D) at / on", a: "B) at / in", w: "at للساعة، وin لفترات اليوم." },
+  { q: "11. (U12) Can you ___ a bike? — Yes, I can.", o: "A) rides  B) riding  C) ride  D) to ride", a: "C) ride", w: "بعد Can يأتي الفعل مجردًا." },
+  { q: "12. (U12) We enjoy ___ under the stars.", o: "A) camp  B) camping  C) to camp  D) camps", a: "B) camping", w: "enjoy يتبعها دائمًا verb + -ing." },
+  { q: "13. (U13) She ___ going to pack her suitcase tonight.", o: "A) am  B) is  C) are  D) be", a: "B) is", w: "She تأخذ is." },
+  { q: "14. (U13) We are going to travel ___ week.", o: "A) last  B) yesterday  C) next  D) ago", a: "C) next", w: "next week تعبير للمستقبل." },
+  { q: "15. (U14) My cousins are coming. Let's invite ___.", o: "A) they  B) them  C) their  D) we", a: "B) them", w: "ضمير المفعول للجمع هو them." },
+  { q: "16. (U14) Let's ___ the room before the guests arrive!", o: "A) decorate  B) decorating  C) to decorate  D) decorates", a: "A) decorate", w: "Let's + الفعل مجردًا." },
+  { q: "17. (U14) You ___ play with fire. It's dangerous!", o: "A) should  B) must  C) mustn't  D) can", a: "C) mustn't", w: "تحذير ومنع قوي -> mustn't." },
+  { q: "18. (U15) Where ___ you born?", o: "A) was  B) were  C) did  D) are", a: "B) were", w: "you تأخذ were." },
+  { q: "19. (U15) There ___ no skyscrapers eighty years ago.", o: "A) was  B) were  C) is  D) are", a: "B) were", w: "جمع في الماضي -> There were." },
+  { q: "20. (U15) He was born ___ 2013.", o: "A) on  B) in  C) at  D) by", a: "B) in", w: "in قبل السنوات." },
+  { q: "21. (U16) We ___ our grandparents last weekend.", o: "A) visit  B) visited  C) visits  D) visiting", a: "B) visited", w: "last weekend -> ماضي بسيط." },
+  { q: "22. (U16) She didn't ___ to the mall yesterday.", o: "A) went  B) go  C) goes  D) going", a: "B) go", w: "بعد didn't يعود الفعل للمصدر." },
+  { q: "23. (U16) ___ you see the sharks at the aquarium?", o: "A) Do  B) Does  C) Did  D) Were", a: "C) Did", w: "سؤال في الماضي مع الفعل see." },
+  { q: "24. (U16) Dad ___ fresh seafood two days ago.", o: "A) buy  B) bought  C) buys  D) buying", a: "B) bought", w: "الماضي غير المنتظم من buy هو bought." }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function stripHtml(s) { return String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function renderExamples(id, list) {
+  document.getElementById(id).innerHTML = list.map(e => `
+    <div class="ex-row">
+      <div class="ex-text"><div class="ex-en">${e.en}</div><div class="ex-ar">${e.ar}</div></div>
+      <button class="btn-play" onclick='speak(${JSON.stringify(e.en)}, 0.95)'>🔊 استماع</button>
+    </div>
+  `).join("");
+}
+renderExamples("exGroup1", ex1);
+renderExamples("exGroup2", ex2);
+
+document.getElementById("practiceList").innerHTML = questions.map((item, i) => `
+  <div class="q-card">
+    <div class="q-en">${item.q}</div>
+    <div class="q-opts">${item.o}</div>
+    <div class="q-actions">
+      <button class="btn-reveal" onclick="document.getElementById('ans${i}').classList.toggle('show')">إظهار الإجابة</button>
+      <button class="btn-play" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*\(U\d+\)\s*/i,"").replace(/___/g,"blank"))}, 0.95)'>🔊 نطق</button>
+    </div>
+    <div class="ans-box" id="ans${i}">الإجابة: <span class="ans-en">${item.a}</span> — ${item.w}</div>
+  </div>
+`).join("");
+
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

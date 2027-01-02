@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — EXPANSION Units 1–5 | Reading &amp; Chant</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn { flex: 1; min-width: 220px; background: var(--card); border: 2px solid var(--border); color: var(--navy); border-radius: 12px; padding: 11px 16px; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: 0.15s; }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .word-banner { background: var(--gold-light); border: 1.5px solid #f59e0b; border-radius: 12px; padding: 10px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.96rem; min-height: 48px; }
+  .wb-en { direction: ltr; font-weight: 800; color: var(--navy-dark); font-size: 1.05rem; }
+  .wb-ar { font-weight: 700; color: #b45309; }
+
+  .player-bar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .p-btn { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+  .p-btn.navy { background: var(--navy); }
+  .p-btn.gold { background: var(--gold); }
+  .p-btn.stop { background: #dc2626; }
+  .p-hint { font-size: 0.84rem; color: var(--muted); margin-right: auto; }
+
+  .passage-card { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--teal); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; direction: ltr; text-align: left; }
+  .passage-card h2 { color: var(--navy-dark); font-size: 1.28rem; margin-bottom: 12px; }
+  .sent { margin-bottom: 11px; padding: 7px 10px; border-radius: 8px; font-size: 1.04rem; line-height: 1.85; transition: background 0.2s; }
+  .sent.active-sent { background: #fef08a; box-shadow: inset 3px 0 0 var(--gold); }
+  .word { cursor: pointer; padding: 1px 2px; border-radius: 4px; transition: 0.12s; }
+  .word:hover { background: var(--teal-light); color: var(--teal); }
+  .word.selected { background: #fde68a; font-weight: 700; }
+
+  .section-title { background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 12px; margin: 20px 0 12px; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .q-text { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 8px; }
+  .btn-ans { background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; display: inline-block; font-weight: 800; color: var(--teal); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • EXPANSION Units 1–5</span>
+      <h1>Reading &amp; Chant Along</h1>
+      <p>قراءة تفاعلية لنص <em>Win a Free Trip to the Caribbean!</em> وأنشودة <em>Orders, Orders, Everywhere</em> مع نطق وترجمة فورية لكل كلمة.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab1', this)">🌴 Reading: Win a Free Trip to the Caribbean!</button>
+    <button class="tab-btn" onclick="switchTab('tab2', this)">🎵 Chant Along: Orders, Orders, Everywhere</button>
+  </div>
+
+  <div class="word-banner" id="wordBanner">
+    <span class="wb-ar">اضغط على أي كلمة في النص لسماع نطقها الأمريكي وإظهار معناها بالعربية.</span>
+    <span class="wb-en" id="wbEn">Tap any word</span>
+  </div>
+
+  <div class="player-bar">
+    <button class="p-btn" onclick="playAll()">▶ تشغيل القراءة</button>
+    <button class="p-btn gold" onclick="pauseAll()">⏸ إيقاف مؤقت</button>
+    <button class="p-btn navy" onclick="resumeAll()">⏯ استكمال</button>
+    <button class="p-btn stop" onclick="stopAll()">⏹ إيقاف</button>
+    <span class="p-hint">القراءة الصوتية تبرز الجملة الحالية باللون الأصفر.</span>
+  </div>
+
+  <div id="tab1" class="tab-panel active">
+    <div class="passage-card">
+      <h2>Win a Free Trip to the Caribbean!</h2>
+      <div id="sents1"></div>
+    </div>
+  </div>
+
+  <div id="tab2" class="tab-panel">
+    <div class="passage-card">
+      <h2>Orders, Orders, Everywhere!</h2>
+      <div id="sents2"></div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>📝 أسئلة الفهم والاستيعاب (10 أسئلة بإجابات مخفية)</span>
+    <button class="p-btn gold" onclick="toggleAll()">إظهار / إخفاء الكل</button>
+  </div>
+  <div id="qList"></div>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — EXPANSION Units 1–5 (Reading &amp; Chant)
+  </footer>
+</div>
+
+<script>
+const reading1 = [
+  "Are you ready for an exciting vacation?",
+  "Enter our contest today and win a free trip to the sunny Caribbean islands!",
+  "The prize includes a round-trip ticket, a nice hotel room, and five days near the beach.",
+  "To enter the contest, complete the form with your first name, last name, age, and country.",
+  "Also write your email address, telephone number, and nationality clearly.",
+  "The contest is open until the end of January, and the winner receives a call on February fifth.",
+  "Bring your passport and camera, because the islands have warm weather and clear blue water."
+];
+const reading2 = [
+  "Good morning, class! Please open your books and sit down.",
+  "Close the door, turn off your phones, and be quiet now.",
+  "Write your name on the paper, and use a black pen.",
+  "Listen to the teacher, raise your hand, and wait your turn.",
+  "Don't run in the hallway, and don't forget your homework!",
+  "Clean your desk before you leave, and have a nice day!"
+];
+
+const dict = {
+  "are":"هل / تكونون","you":"أنت / أنتم","ready":"مستعد","for":"لـ","an":"أداة نكرة","exciting":"مثير / ممتع","vacation":"إجازة / عطلة",
+  "enter":"اشترك / ادخل","our":"الخاص بنا","contest":"مسابقة","today":"اليوم","and":"و","win":"اربح / فُز","a":"أداة نكرة","free":"مجاني",
+  "trip":"رحلة","to":"إلى","the":"الـ","sunny":"مشمس","caribbean":"الكاريبي","islands":"جزر","prize":"جائزة","includes":"يشمل / يتضمن",
+  "round-trip":"ذهاب وعودة","ticket":"تذكرة","nice":"جميل / لطيف","hotel":"فندق","room":"غرفة","five":"خمسة","days":"أيام","near":"قريب من",
+  "beach":"شاطئ","complete":"أكمل","form":"استمارة","with":"بـ / مع","your":"الخاص بك","first":"الأول","name":"اسم","last":"الأخير",
+  "age":"العمر","country":"الدولة / البلد","also":"أيضاً","write":"اكتب","email":"بريد إلكتروني","address":"عنوان","telephone":"هاتف",
+  "number":"رقم","nationality":"الجنسية","clearly":"بوضوح","is":"يكون","open":"مفتوح","until":"حتى","end":"نهاية","of":"من",
+  "january":"يناير","winner":"الفائز","receives":"يتلقى / يستلم","call":"مكالمة","on":"في","february":"فبراير","fifth":"الخامس",
+  "bring":"أحضر","passport":"جواز سفر","camera":"كاميرا","because":"لأن","have":"تمتلك / لديها","warm":"دافئ","weather":"طقس",
+  "clear":"صافٍ","blue":"أزرق","water":"ماء","good":"طيب / جيد","morning":"صباح","class":"صف / فصل","please":"من فضلك",
+  "books":"كتب","sit":"اجلس","down":"لأسفل","close":"أغلق","door":"باب","turn":"أطفئ","off":"إيقاف","phones":"هواتف","be":"كن",
+  "quiet":"هادئ","now":"الآن","paper":"ورقة","use":"استخدم","black":"أسود","pen":"قلم حبر","listen":"استمع","teacher":"معلم",
+  "raise":"ارفع","hand":"يد","wait":"انتظر","homework":"واجب منزلي","don't":"لا (للنهي)","run":"تجري","hallway":"ممر",
+  "forget":"تنسَ","clean":"نظف","desk":"مكتب / طاولة","before":"قبل","leave":"تغادر","day":"يوم"
+};
+
+const qs = [
+  { q: "1. What is the prize of the contest?", en: "A free trip to the sunny Caribbean islands.", ar: "الجائزة رحلة مجانية إلى جزر الكاريبي المشمسة." },
+  { q: "2. How many days is the trip?", en: "Five days near the beach.", ar: "مدة الرحلة خمسة أيام قرب الشاطئ." },
+  { q: "3. Name three things you must write on the form.", en: "First name, last name, age, country, email address, telephone number, or nationality.", ar: "أي ثلاث معلومات مطلوبة في الاستمارة." },
+  { q: "4. When does the contest close?", en: "At the end of January.", ar: "تنتهي المسابقة في نهاية شهر يناير." },
+  { q: "5. On what date does the winner get a call?", en: "On February fifth (February 5th).", ar: "يتلقى الفائز مكالمة يوم الخامس من فبراير." },
+  { q: "6. Why should the winner bring a passport?", en: "Because the trip is to the Caribbean islands (another country).", ar: "لأن الرحلة دولية إلى جزر الكاريبي." },
+  { q: "7. In the chant, what should students do with their phones?", en: "Turn off their phones.", ar: "يجب إغلاق الهواتف." },
+  { q: "8. What kind of pen should students use?", en: "A black pen.", ar: "قلم حبر أسود." },
+  { q: "9. Give one negative command (Don't...) from the chant.", en: "Don't run in the hallway! / Don't forget your homework!", ar: "أمر منفي من الأنشودة." },
+  { q: "10. What should students do before they leave?", en: "Clean their desks.", ar: "تنظيف المكتب قبل المغادرة." }
+];
+
+let activeTab = 'tab1';
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+loadVoices();
+if (window.speechSynthesis && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+function pickUSVoice() {
+  const prefs = ['Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Guy', 'Samantha', 'Ava', 'Andrew'];
+  for (const p of prefs) { const f = voices.find(v => v.lang.startsWith('en') && v.name.includes(p)); if (f) return f; }
+  return voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
+}
+function speak(text, rate = 0.92, onEnd = null) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g, '').trim());
+  u.lang = 'en-US'; u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = pickUSVoice(); if (v) u.voice = v;
+  if (onEnd) u.onend = onEnd;
+  speechSynthesis.speak(u);
+}
+
+function buildSentDOM(arr, containerId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = arr.map((s, idx) => {
+    const words = s.split(' ').map(w => {
+      const clean = w.toLowerCase().replace(/[^a-z'-]/g, '');
+      return `<span class="word" onclick="tapWord(this, '${clean}')">${w}</span>`;
+    }).join(' ');
+    return `<div class="sent" id="${containerId}-s-${idx}">${words}</div>`;
+  }).join('');
+}
+buildSentDOM(reading1, 'sents1');
+buildSentDOM(reading2, 'sents2');
+
+function tapWord(el, clean) {
+  document.querySelectorAll('.word.selected').forEach(w => w.classList.remove('selected'));
+  el.classList.add('selected');
+  const meaning = dict[clean] || 'اضغط لسماع النطق';
+  document.getElementById('wordBanner').innerHTML = `<span class="wb-ar">المعنى: <strong>${meaning}</strong></span><span class="wb-en">🔊 ${clean}</span>`;
+  speechSynthesis.cancel();
+  speak(clean, 0.92);
+}
+
+function switchTab(id, btn) {
+  stopAll();
+  activeTab = id;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+let playing = false, curIdx = 0;
+function currentArr() { return activeTab === 'tab1' ? reading1 : reading2; }
+function currentPrefix() { return activeTab === 'tab1' ? 'sents1' : 'sents2'; }
+function clearHighlights() { document.querySelectorAll('.sent.active-sent').forEach(s => s.classList.remove('active-sent')); }
+function playNext() {
+  const arr = currentArr();
+  if (!playing || curIdx >= arr.length) { playing = false; clearHighlights(); return; }
+  clearHighlights();
+  const sEl = document.getElementById(`${currentPrefix()}-s-${curIdx}`);
+  if (sEl) sEl.classList.add('active-sent');
+  speak(arr[curIdx], 0.95, () => { curIdx++; playNext(); });
+}
+function playAll() { stopAll(); playing = true; curIdx = 0; playNext(); }
+function pauseAll() { if (window.speechSynthesis) speechSynthesis.pause(); }
+function resumeAll() { if (window.speechSynthesis) speechSynthesis.resume(); }
+function stopAll() { playing = false; curIdx = 0; if (window.speechSynthesis) speechSynthesis.cancel(); clearHighlights(); }
+
+document.getElementById('qList').innerHTML = qs.map((item, i) => `
+  <div class="q-card">
+    <div class="q-text">${item.q}</div>
+    <button class="btn-ans" onclick="document.getElementById('qa-${i}').classList.toggle('show')">إظهار الإجابة</button>
+    <div class="ans-box" id="qa-${i}">✅ <span class="ans-en">${item.en}</span> — ${item.ar}</div>
+  </div>
+`).join('');
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll('.ans-box').forEach(b => b.classList.toggle('show', allShown));
+}
+</script>
+</body>
+</html>

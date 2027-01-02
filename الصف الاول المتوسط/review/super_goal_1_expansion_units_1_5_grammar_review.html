@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — EXPANSION Units 1–5 | Grammar Review</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-right: 5px solid var(--teal); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
+  .rule-card.gold { border-right-color: var(--gold); }
+  .rule-card.navy { border-right-color: var(--navy); }
+  .rule-card h2 { color: var(--navy-dark); font-size: 1.18rem; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .unit-pill { background: var(--teal-light); color: var(--teal); font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; }
+  .rule-formula { direction: ltr; text-align: left; background: #f1f5f9; border-left: 4px solid var(--navy); padding: 9px 12px; border-radius: 8px; font-weight: 700; color: var(--navy-dark); margin: 10px 0; font-size: 0.95rem; }
+  .hl { color: #b45309; font-weight: 800; }
+  .ht { color: var(--teal); font-weight: 800; }
+  .ex-list { display: grid; gap: 8px; margin-top: 10px; }
+  .ex-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 12px; direction: ltr; text-align: left; }
+  .ex-row span { font-size: 0.94rem; color: #1e293b; }
+  .btn-say { background: var(--teal); color: #fff; border: none; border-radius: 7px; padding: 5px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn-say:hover { opacity: 0.9; }
+
+  .mini-table { width: 100%; border-collapse: collapse; margin-top: 10px; direction: ltr; text-align: left; font-size: 0.9rem; }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 7px 10px; }
+  .mini-table th { background: var(--navy); color: #fff; }
+  .mini-table tr:nth-child(even) { background: #f8fafc; }
+
+  .section-title { background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 12px; margin: 24px 0 14px; font-size: 1.12rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .toolbar-btns { display: flex; gap: 8px; }
+  .btn-tool { background: var(--gold); color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .btn-tool.alt { background: var(--teal); }
+
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 11px; }
+  .q-text { direction: ltr; text-align: left; font-weight: 700; font-size: 0.97rem; color: var(--navy-dark); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .q-opts { direction: ltr; text-align: left; color: #334155; font-size: 0.9rem; margin-bottom: 9px; padding-left: 16px; }
+  .btn-ans { background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 9px; background: var(--teal-light); border-right: 4px solid var(--teal); border-radius: 8px; padding: 9px 12px; font-size: 0.92rem; color: #0f172a; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; display: inline-block; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • EXPANSION Units 1–5</span>
+      <h1>EXPANSION Units 1–5: Grammar Review</h1>
+      <p>ملخص منظم وملون لجميع قواعد الوحدات 1 إلى 5 مع أمثلة ناطقة و25 سؤال تدريب بإجابات مخفية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <section class="rule-card">
+    <h2>1. Verb <em>be</em> &amp; Prepositions (<span dir="ltr">from / in / on</span>) <span class="unit-pill">Units 1, 2 &amp; 4</span></h2>
+    <p>نستخدم الفعل <strong dir="ltr">be</strong> (<strong>am / is / are</strong>) للتعريف بالاسم والعمر والجنسية، مع حروف الجر: <strong dir="ltr">from</strong> للدولة/المدينة، <strong dir="ltr">in</strong> للشهر، و<strong dir="ltr">on</strong> لليوم والتاريخ الكامل.</p>
+    <div class="rule-formula">I <span class="hl">am</span> | He / She / It <span class="hl">is</span> | You / We / They <span class="hl">are</span></div>
+    <div class="ex-list">
+      <div class="ex-row"><span>My friend <span class="hl">is</span> <span class="ht">from</span> Jeddah. He <span class="hl">is</span> Saudi.</span><button class="btn-say" onclick="speak('My friend is from Jeddah. He is Saudi.', 0.95)">🔊 Listen</button></div>
+      <div class="ex-row"><span><span class="hl">Are</span> you from Riyadh? — Yes, I <span class="hl">am</span>. / No, I<span class="hl">'m not</span>.</span><button class="btn-say" onclick="speak('Are you from Riyadh? Yes, I am. No, I am not.', 0.95)">🔊 Listen</button></div>
+      <div class="ex-row"><span>My birthday is <span class="ht">in</span> April. The test is <span class="ht">on</span> Monday, May 3rd.</span><button class="btn-say" onclick="speak('My birthday is in April. The test is on Monday, May third.', 0.95)">🔊 Listen</button></div>
+    </div>
+  </section>
+
+  <section class="rule-card gold">
+    <h2>2. Possessive Adjectives &amp; Possessive <span dir="ltr">'s</span> <span class="unit-pill">Units 1, 2 &amp; 5</span></h2>
+    <p>تأتي صفات الملكية قبل الاسم لتوضيح صاحبه، ونضيف <strong dir="ltr">'s</strong> للمفرد أو <strong dir="ltr">'</strong> للجمع المنتهي بـ <strong dir="ltr">s</strong>.</p>
+    <table class="mini-table">
+      <thead><tr><th>Subject</th><th>I</th><th>you</th><th>he</th><th>she</th><th>we</th><th>they</th></tr></thead>
+      <tbody><tr><td><strong>Possessive</strong></td><td>my</td><td>your</td><td>his</td><td>her</td><td>our</td><td>their</td></tr></tbody>
+    </table>
+    <div class="ex-list">
+      <div class="ex-row"><span>This is <span class="hl">our</span> classroom, and that is <span class="hl">their</span> teacher.</span><button class="btn-say" onclick="speak('This is our classroom, and that is their teacher.', 0.95)">🔊 Listen</button></div>
+      <div class="ex-row"><span><span class="ht">Sara's</span> brother is tall. My <span class="ht">parents'</span> car is white.</span><button class="btn-say" onclick="speak('Saras brother is tall. My parents car is white.', 0.95)">🔊 Listen</button></div>
+    </div>
+  </section>
+
+  <section class="rule-card navy">
+    <h2>3. Question Words (<span dir="ltr">What / When / Where / Who / How old / How many</span>) <span class="unit-pill">Units 2, 4 &amp; 5</span></h2>
+    <p>اختيار أداة السؤال المناسبة يعتمد على نوع المعلومة المطلوبة: اسم شيء (<strong>What</strong>)، وقت (<strong>When</strong>)، مكان (<strong>Where</strong>)، شخص (<strong>Who</strong>)، عمر (<strong>How old</strong>)، عدد (<strong>How many</strong>).</p>
+    <div class="ex-list">
+      <div class="ex-row"><span><span class="hl">Where</span> are you from? — I'm from Oman.</span><button class="btn-say" onclick="speak('Where are you from? I am from Oman.', 0.95)">🔊 Listen</button></div>
+      <div class="ex-row"><span><span class="hl">How many</span> cousins do you have? — I have six.</span><button class="btn-say" onclick="speak('How many cousins do you have? I have six.', 0.95)">🔊 Listen</button></div>
+    </div>
+  </section>
+
+  <section class="rule-card">
+    <h2>4. Demonstratives (<span dir="ltr">this/that/these/those</span>), Articles (<span dir="ltr">a/an/the</span>) &amp; Imperatives <span class="unit-pill">Unit 3</span></h2>
+    <p>نستخدم <strong>this / these</strong> للقريب، و<strong>that / those</strong> للبعيد. ومع المفرد النكرة نستخدم <strong>an</strong> قبل صوت العلة و<strong>a</strong> قبل الساكن، ومع الأمر نبدأ بالفعل المجرد أو <strong>Don't</strong>.</p>
+    <div class="ex-list">
+      <div class="ex-row"><span><span class="hl">This</span> is <span class="ht">an</span> orange. <span class="hl">Those</span> are my keys.</span><button class="btn-say" onclick="speak('This is an orange. Those are my keys.', 0.95)">🔊 Listen</button></div>
+      <div class="ex-row"><span><span class="hl">Open</span> your books! <span class="hl">Don't touch</span> the fossil!</span><button class="btn-say" onclick="speak('Open your books! Do not touch the fossil!', 0.95)">🔊 Listen</button></div>
+    </div>
+  </section>
+
+  <section class="rule-card gold">
+    <h2>5. Verb <em>have</em>, Quantifiers (<span dir="ltr">any / a lot of / lots of</span>), Plurals &amp; <span dir="ltr">can / will</span> <span class="unit-pill">Units 4 &amp; 5</span></h2>
+    <p>مع <strong>I / you / we / they</strong> نستخدم <strong>have</strong>، ومع <strong>he / she / it</strong> نستخدم <strong>has</strong>. وتُستخدم <strong>any</strong> في النفي والسؤال، و<strong>a lot of / lots of</strong> للكثرة، و<strong>can / will</strong> للطلبات والعروض المهذبة.</p>
+    <div class="rule-formula">Irregular Plurals: child → <span class="hl">children</span> | man → <span class="hl">men</span> | woman → <span class="hl">women</span> | person → <span class="hl">people</span></div>
+    <div class="ex-list">
+      <div class="ex-row"><span>He <span class="hl">has</span> <span class="ht">a lot of</span> friends, but he doesn't have <span class="ht">any</span> sisters.</span><button class="btn-say" onclick="speak('He has a lot of friends, but he does not have any sisters.', 0.95)">🔊 Listen</button></div>
+      <div class="ex-row"><span>There are five <span class="hl">children</span> in the park.</span><button class="btn-say" onclick="speak('There are five children in the park.', 0.95)">🔊 Listen</button></div>
+      <div class="ex-row"><span><span class="hl">Can</span> you help me? — Sure, I <span class="hl">will</span> help you!</span><button class="btn-say" onclick="speak('Can you help me? Sure, I will help you!', 0.95)">🔊 Listen</button></div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <span>📝 تدريبات القواعد التفاعلية (25 سؤالاً)</span>
+    <div class="toolbar-btns">
+      <button class="btn-tool alt" onclick="toggleAll(true)">إظهار جميع الإجابات</button>
+      <button class="btn-tool" onclick="toggleAll(false)">إخفاء الكل</button>
+    </div>
+  </div>
+  <div id="practiceList"></div>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — EXPANSION Units 1–5 (Grammar Review)
+  </footer>
+</div>
+
+<script>
+const questions = [
+  { q: "1. Where ____ Ali and Fahad from?", opts: "a) is   b) are   c) am   d) be", ans: "b) are", ar: "الفاعل جمع (Ali and Fahad) فنستخدم are." },
+  { q: "2. My birthday is ____ August.", opts: "a) on   b) at   c) in   d) from", ans: "c) in", ar: "نستخدم in مع الشهور بدون يوم محدد." },
+  { q: "3. Our English quiz is ____ Tuesday.", opts: "a) in   b) on   c) from   d) of", ans: "b) on", ar: "نستخدم on مع أيام الأسبوع." },
+  { q: "4. I have a brother. ____ name is Khalid.", opts: "a) Her   b) Our   c) His   d) Their", ans: "c) His", ar: "صفة الملكية للمفرد المذكر هي His." },
+  { q: "5. We are in Grade 7. ____ teacher is Mr. Sami.", opts: "a) Our   b) My   c) His   d) Its", ans: "a) Our", ar: "صفة الملكية للضمير we هي Our." },
+  { q: "6. ____ are those? — They are my new headphones.", opts: "a) Who   b) When   c) What   d) Where", ans: "c) What", ar: "نسأل عن الأشياء غير العاقلة باستخدام What." },
+  { q: "7. ____ is your best friend? — My friend Yasser.", opts: "a) Who   b) What   c) Where   d) When", ans: "a) Who", ar: "نسأل عن الشخص العاقل بـ Who." },
+  { q: "8. ____ old is your little sister? — She is six.", opts: "a) What   b) Who   c) How   d) When", ans: "c) How", ar: "للسؤال عن العمر نستخدم How old." },
+  { q: "9. ____ apples are in the bag? — Five apples.", opts: "a) How old   b) How many   c) Where   d) Who", ans: "b) How many", ar: "للسؤال عن العدد نستخدم How many." },
+  { q: "10. ____ is my pencil right here in my hand.", opts: "a) This   b) That   c) These   d) Those", ans: "a) This", ar: "مفرد قريب (right here in my hand) ← This." },
+  { q: "11. Look at ____ stars far away in the sky!", opts: "a) this   b) that   c) these   d) those", ans: "d) those", ar: "جمع بعيد (far away) ← those." },
+  { q: "12. There is ____ egg on the kitchen table.", opts: "a) a   b) an   c) the   d) two", ans: "b) an", ar: "كلمة egg تبدأ بصوت علة فنستخدم an." },
+  { q: "13. ____ run in the museum hallway!", opts: "a) Not   b) Doesn't   c) Don't   d) No", ans: "c) Don't", ar: "الأمر المنفي يبدأ بـ Don't + الفعل المجرد." },
+  { q: "14. Please ____ your books and listen.", opts: "a) open   b) opens   c) opening   d) opened", ans: "a) open", ar: "جملة الأمر تبدأ بالفعل المجرد بدون إضافات." },
+  { q: "15. Nora ____ two sisters and one brother.", opts: "a) have   b) has   c) is   d) are", ans: "b) has", ar: "مع المفرد الغائب (Nora = she) نستخدم has." },
+  { q: "16. Do you have ____ cousins in Dammam?", opts: "a) a   b) an   c) any   d) lot", ans: "c) any", ar: "في السؤال نستخدم any مع الجمع." },
+  { q: "17. He has ____ books in his room.", opts: "a) any   b) a lot of   c) an   d) lot", ans: "b) a lot of", ar: "في الجملة المثبتة للكثرة نستخدم a lot of." },
+  { q: "18. That is ____ backpack. (belongs to Omar)", opts: "a) Omar   b) Omars   c) Omar's   d) Omars'", ans: "c) Omar's", ar: "للملكية مع الاسم المفرد نضيف 's." },
+  { q: "19. What is the plural of 'child'?", opts: "a) childs   b) childrens   c) children   d) childes", ans: "c) children", ar: "جمع غير منتظم يُحفظ كما هو: children." },
+  { q: "20. There are three ____ in the office.", opts: "a) woman   b) womans   c) women   d) womens", ans: "c) women", ar: "جمع woman غير منتظم هو women." },
+  { q: "21. ____ you open the window, please?", opts: "a) Are   b) Can   c) Have   d) Does", ans: "b) Can", ar: "نستخدم Can للطلب المهذب." },
+  { q: "22. The bag is heavy. I ____ carry it for you.", opts: "a) will   b) am   c) do   d) is", ans: "a) will", ar: "نستخدم will لتقديم عرض مساعدة فوري." },
+  { q: "23. Correct the mistake: She are from Japan.", opts: "Fix the underlined verb.", ans: "She is from Japan.", ar: "مع She نستخدم is وليس are." },
+  { q: "24. Correct the mistake: They doesn't have a car.", opts: "Fix the auxiliary verb.", ans: "They don't have a car.", ar: "الضمير They يأخذ don't وليس doesn't." },
+  { q: "25. Correct the mistake: These is my new watch.", opts: "Fix the demonstrative.", ans: "This is my new watch.", ar: "كلمة watch مفردة فتأخذ This وليس These." }
+];
+
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+loadVoices();
+if (window.speechSynthesis && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+function pickUSVoice() {
+  const prefs = ['Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Guy', 'Samantha', 'Ava', 'Andrew'];
+  for (const p of prefs) { const f = voices.find(v => v.lang.startsWith('en') && v.name.includes(p)); if (f) return f; }
+  return voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en')) || null;
+}
+function speak(text, rate = 0.95) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g, '').trim());
+  u.lang = 'en-US'; u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = pickUSVoice(); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+const list = document.getElementById('practiceList');
+list.innerHTML = questions.map((item, i) => `
+  <div class="q-card">
+    <div class="q-text">
+      <span>${item.q}</span>
+      <button class="btn-say" onclick='speak(${JSON.stringify(item.q.replace(/____/g, "blank"))}, 0.95)'>🔊</button>
+    </div>
+    <div class="q-opts">${item.opts}</div>
+    <button class="btn-ans" onclick="toggleAns(${i})">إظهار الإجابة</button>
+    <div class="ans-box" id="ans-${i}">✅ <span class="ans-en">${item.ans}</span> — ${item.ar}</div>
+  </div>
+`).join('');
+
+function toggleAns(i) { document.getElementById('ans-' + i).classList.toggle('show'); }
+function toggleAll(show) { document.querySelectorAll('.ans-box').forEach(b => b.classList.toggle('show', show)); }
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — EXPANSION Units (6–16) | Vocabulary Review</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 1020px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .search-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+  .search-bar input { flex: 1; min-width: 210px; padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; outline: none; }
+  .search-bar input:focus { border-color: var(--teal); }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .count-note { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+  .vocab-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--teal); border-radius: 14px; padding: 14px 16px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+  .vocab-card.cat-u9 { border-top-color: var(--gold); }
+  .vocab-card.cat-u12 { border-top-color: var(--navy); }
+  .vocab-card.cat-u15 { border-top-color: #7c3aed; }
+  .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; direction: ltr; text-align: left; }
+  .v-word { font-size: 1.12rem; font-weight: 800; color: var(--navy-dark); }
+  .v-pos { font-size: 0.72rem; font-weight: 700; background: var(--teal-light); color: var(--teal); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .cat-u9 .v-pos { background: var(--gold-light); color: #b45309; }
+  .cat-u12 .v-pos { background: #e0e7ff; color: var(--navy); }
+  .cat-u15 .v-pos { background: #f3e8ff; color: #6d28d9; }
+  .v-ar { font-size: 1.02rem; font-weight: 700; color: var(--teal); margin: 8px 0 6px; }
+  .v-ex { direction: ltr; text-align: left; font-size: 0.89rem; color: #334155; background: #f8fafc; border-left: 3px solid var(--gold); padding: 7px 10px; border-radius: 6px; margin-bottom: 10px; }
+  .v-actions { display: flex; gap: 8px; direction: ltr; }
+  .btn-audio { flex: 1; background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+  .btn-audio.sent { background: var(--teal); }
+  .btn-audio:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • EXPANSION Units</span>
+      <h1>EXPANSION Units (6–11 &amp; 12–16): Vocabulary</h1>
+      <p>أهم المفردات والتعبيرات المجمعة من وحدات المراجعة والتوسّع (6–16) مع بحث وتصفية ونطق أمريكي طبيعي.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث بالكلمة الإنجليزية أو المعنى العربي..." oninput="renderCards()">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="setFilter('all', this)">الكل (36)</button>
+      <button class="filter-btn" onclick="setFilter('u6', this)">Units 6–8 (المنزل والحي)</button>
+      <button class="filter-btn" onclick="setFilter('u9', this)">Units 9–11 (المهن والروتين)</button>
+      <button class="filter-btn" onclick="setFilter('u12', this)">Units 12–14 (السفر والاحتفال)</button>
+      <button class="filter-btn" onclick="setFilter('u15', this)">Units 15–16 (الماضي والأفعال)</button>
+    </div>
+  </div>
+  <div class="count-note" id="countNote">اضغط على زر Word لسماع الكلمة، أو Example لسماع الجملة كاملة.</div>
+  <div class="vocab-grid" id="vocabGrid"></div>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — EXPANSION Units 6–11 &amp; 12–16 (Vocabulary)
+  </footer>
+</div>
+
+<script>
+const vocab = [
+  { w: "view", pos: "noun (U6)", cat: "u6", ar: "إطلالة / منظر", ex: "There is a great view from the balcony." },
+  { w: "apartment", pos: "noun (U6)", cat: "u6", ar: "شقة سكنية", ex: "We live in a modern apartment." },
+  { w: "across from", pos: "prep. (U7)", cat: "u6", ar: "مقابل / على الجانب الآخر", ex: "The park is across from the school." },
+  { w: "between", pos: "prep. (U7)", cat: "u6", ar: "بين", ex: "The bank is between the cafe and the post office." },
+  { w: "next to", pos: "prep. (U7)", cat: "u6", ar: "بجانب", ex: "The pharmacy is next to the supermarket." },
+  { w: "on the corner of", pos: "phrase (U7)", cat: "u6", ar: "على زاوية", ex: "The mosque is on the corner of Main Street." },
+  { w: "neighborhood", pos: "noun (U7)", cat: "u6", ar: "حي سكني", ex: "Our neighborhood is safe and clean." },
+  { w: "hangout", pos: "noun (U8)", cat: "u6", ar: "مكان التجمع المفضل", ex: "The mall is a popular hangout for teens." },
+  { w: "schedule", pos: "noun (U8)", cat: "u6", ar: "جدول مواعيد", ex: "Let's check the train schedule." },
+
+  { w: "chef", pos: "job (U9)", cat: "u9", ar: "طاهٍ / شيف", ex: "A chef cooks meals in a restaurant." },
+  { w: "salesperson", pos: "job (U9)", cat: "u9", ar: "بائع", ex: "A salesperson helps customers in a store." },
+  { w: "friendly", pos: "adj. (U10)", cat: "u9", ar: "ودود", ex: "Our English teacher is very friendly." },
+  { w: "interesting", pos: "adj. (U10)", cat: "u9", ar: "ممتع / شيق", ex: "Science class is really interesting." },
+  { w: "interested", pos: "adj. (U10)", cat: "u9", ar: "مهتم بـ", ex: "I am interested in history and art." },
+  { w: "always", pos: "adverb (U11)", cat: "u9", ar: "دائمًا (100%)", ex: "He always arrives early to school." },
+  { w: "usually", pos: "adverb (U11)", cat: "u9", ar: "عادةً (80%)", ex: "I usually wake up at six o'clock." },
+  { w: "sometimes", pos: "adverb (U11)", cat: "u9", ar: "أحيانًا (50%)", ex: "We sometimes play tennis on Friday." },
+  { w: "never", pos: "adverb (U11)", cat: "u9", ar: "أبدًا (0%)", ex: "She is never late for class." },
+
+  { w: "go camping", pos: "activity (U12)", cat: "u12", ar: "يذهب للتخييم", ex: "We love to go camping in the desert." },
+  { w: "historical site", pos: "noun (U12)", cat: "u12", ar: "موقع تاريخي", ex: "Tourists visit famous historical sites in AlUla." },
+  { w: "rollerblade", pos: "verb (U12)", cat: "u12", ar: "يتزلج بعجلات", ex: "I can ride a bike, but I can't rollerblade." },
+  { w: "suitcase", pos: "noun (U13)", cat: "u12", ar: "حقيبة سفر", ex: "Pack your clothes in the suitcase." },
+  { w: "sneakers", pos: "noun (U13)", cat: "u12", ar: "حذاء رياضي", ex: "Wear comfortable sneakers for walking." },
+  { w: "forecast", pos: "noun (U13)", cat: "u12", ar: "توقعات الطقس", ex: "Check the weather forecast before leaving." },
+  { w: "celebrate", pos: "verb (U14)", cat: "u12", ar: "يحتفل", ex: "Families celebrate Eid together." },
+  { w: "fireworks", pos: "noun (U14)", cat: "u12", ar: "ألعاب نارية", ex: "We watched the fireworks at night." },
+  { w: "invitation", pos: "noun (U14)", cat: "u12", ar: "بطاقة دعوة", ex: "I sent an invitation to my friend." },
+
+  { w: "skyscraper", pos: "noun (U15)", cat: "u15", ar: "ناطحة سحاب", ex: "There are tall skyscrapers in Riyadh now." },
+  { w: "old-fashioned", pos: "adj. (U15)", cat: "u15", ar: "قديم الطراز", ex: "That photo shows an old-fashioned car." },
+  { w: "was born", pos: "phrase (U15)", cat: "u15", ar: "وُلِدَ", ex: "He was born in Jeddah in 2013." },
+  { w: "go → went", pos: "verb (U16)", cat: "u15", ar: "يذهب → ذهب", ex: "They went to the beach yesterday." },
+  { w: "see → saw", pos: "verb (U16)", cat: "u15", ar: "يرى → رأى", ex: "We saw big sharks at the aquarium." },
+  { w: "buy → bought", pos: "verb (U16)", cat: "u15", ar: "يشتري → اشترى", ex: "Dad bought fresh seafood last night." },
+  { w: "eat → ate", pos: "verb (U16)", cat: "u15", ar: "يأكل → أكل", ex: "She ate traditional kabsa for lunch." },
+  { w: "make → made", pos: "verb (U16)", cat: "u15", ar: "يصنع → صنع", ex: "Mom made a chocolate cake." },
+  { w: "yesterday", pos: "time (U16)", cat: "u15", ar: "أمس", ex: "I stayed home and studied yesterday." }
+];
+
+let activeFilter = "all";
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function stripHtml(s) { return String(s).replace(/<[^>]*>/g, " ").replace(/→/g, " to ").replace(/\s+/g, " ").trim(); }
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCards();
+}
+function renderCards() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = vocab.filter(item => (activeFilter === "all" || item.cat === activeFilter) && (!q || item.w.toLowerCase().includes(q) || item.ar.includes(q)));
+  document.getElementById("countNote").textContent = `عرض ${filtered.length} من أصل ${vocab.length} كلمة ومصطلح — اضغط Word لسماع الكلمة أو Example لسماع الجملة.`;
+  document.getElementById("vocabGrid").innerHTML = filtered.map(item => `
+    <div class="vocab-card cat-${item.cat}">
+      <div class="v-top"><div class="v-word">${item.w}</div><span class="v-pos">${item.pos}</span></div>
+      <div class="v-ar">${item.ar}</div>
+      <div class="v-ex">${item.ex}</div>
+      <div class="v-actions">
+        <button class="btn-audio" onclick='speak(${JSON.stringify(item.w)}, 0.92)'>🔊 Word</button>
+        <button class="btn-audio sent" onclick='speak(${JSON.stringify(item.ex)}, 0.95)'>🔊 Example</button>
+      </div>
+    </div>
+  `).join("");
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+renderCards();
+</script>
+</body>
+</html>

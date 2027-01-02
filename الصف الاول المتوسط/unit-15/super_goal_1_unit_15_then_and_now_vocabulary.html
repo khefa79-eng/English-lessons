@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 15: Then and Now | Vocabulary</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 1020px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .search-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+  .search-bar input { flex: 1; min-width: 210px; padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; outline: none; }
+  .search-bar input:focus { border-color: var(--teal); }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .count-note { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+  .vocab-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--teal); border-radius: 14px; padding: 14px 16px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+  .vocab-card.cat-places { border-top-color: var(--gold); }
+  .vocab-card.cat-adj { border-top-color: var(--navy); }
+  .vocab-card.cat-bio { border-top-color: #7c3aed; }
+  .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; direction: ltr; text-align: left; }
+  .v-word { font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); }
+  .v-pos { font-size: 0.72rem; font-weight: 700; background: var(--teal-light); color: var(--teal); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .cat-places .v-pos { background: var(--gold-light); color: #b45309; }
+  .cat-adj .v-pos { background: #e0e7ff; color: var(--navy); }
+  .cat-bio .v-pos { background: #f3e8ff; color: #6d28d9; }
+  .v-ar { font-size: 1.02rem; font-weight: 700; color: var(--teal); margin: 8px 0 6px; }
+  .v-ex { direction: ltr; text-align: left; font-size: 0.89rem; color: #334155; background: #f8fafc; border-left: 3px solid var(--gold); padding: 7px 10px; border-radius: 6px; margin-bottom: 10px; }
+  .v-actions { display: flex; gap: 8px; direction: ltr; }
+  .btn-audio { flex: 1; background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+  .btn-audio.sent { background: var(--teal); }
+  .btn-audio:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 15: Then and Now</h1>
+      <p>المفردات الأساسية: الماضي والحاضر، وصف الأماكن والمدن، الصفات، وتعبيرات الميلاد والسيرة الذاتية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث بالكلمة الإنجليزية أو المعنى العربي..." oninput="renderCards()">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="setFilter('all', this)">الكل (32)</button>
+      <button class="filter-btn" onclick="setFilter('time', this)">الزمن والماضي</button>
+      <button class="filter-btn" onclick="setFilter('places', this)">المدينة والأماكن</button>
+      <button class="filter-btn" onclick="setFilter('adj', this)">الصفات</button>
+      <button class="filter-btn" onclick="setFilter('bio', this)">السيرة والأشخاص</button>
+    </div>
+  </div>
+  <div class="count-note" id="countNote">اضغط على زر Word لسماع الكلمة، أو Example لسماع الجملة كاملة.</div>
+  <div class="vocab-grid" id="vocabGrid"></div>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 15: Then and Now (Vocabulary)
+  </footer>
+</div>
+
+<script>
+const vocab = [
+  { w: "then", pos: "adverb", cat: "time", ar: "حينئذٍ / في الماضي", ex: "Life was very quiet back then." },
+  { w: "now", pos: "adverb", cat: "time", ar: "الآن / في الحاضر", ex: "Now the city has tall towers and malls." },
+  { w: "in the past", pos: "time phrase", cat: "time", ar: "في الماضي", ex: "In the past, there were no airports here." },
+  { w: "ago", pos: "adverb", cat: "time", ar: "منذ", ex: "He moved to Riyadh five years ago." },
+  { w: "last year", pos: "time phrase", cat: "time", ar: "العام الماضي", ex: "She was in Grade 6 last year." },
+  { w: "yesterday", pos: "adverb", cat: "time", ar: "أمس", ex: "We were at the museum yesterday." },
+  { w: "century", pos: "noun", cat: "time", ar: "قرن (100 عام)", ex: "The castle is over a century old." },
+  { w: "change", pos: "verb / noun", cat: "time", ar: "يتغير / تغيير", ex: "Many towns change quickly over time." },
+
+  { w: "village", pos: "noun", cat: "places", ar: "قرية", ex: "My grandfather grew up in a small village." },
+  { w: "town", pos: "noun", cat: "places", ar: "بلدة", ex: "It was a small town fifty years ago." },
+  { w: "city", pos: "noun", cat: "places", ar: "مدينة كبيرة", ex: "Today Riyadh is a modern city." },
+  { w: "skyscraper", pos: "noun", cat: "places", ar: "ناطحة سحاب", ex: "There are many glass skyscrapers downtown." },
+  { w: "highway", pos: "noun", cat: "places", ar: "طريق سريع", ex: "A new highway connects the two cities." },
+  { w: "dirt road", pos: "noun phrase", cat: "places", ar: "طريق ترابي", ex: "In the past, there were only dirt roads." },
+  { w: "electricity", pos: "noun", cat: "places", ar: "كهرباء", ex: "Many homes didn't have electricity long ago." },
+  { w: "traffic", pos: "noun", cat: "places", ar: "حركة المرور / زحام", ex: "There is heavy traffic in big cities now." },
+
+  { w: "modern", pos: "adjective", cat: "adj", ar: "حديث / عصري", ex: "We live in a modern apartment." },
+  { w: "old-fashioned", pos: "adjective", cat: "adj", ar: "قديم الطراز", ex: "That photo shows an old-fashioned car." },
+  { w: "quiet", pos: "adjective", cat: "adj", ar: "هادئ", ex: "The neighborhood was quiet in the past." },
+  { w: "crowded", pos: "adjective", cat: "adj", ar: "مزدحم", ex: "The streets are crowded during the day." },
+  { w: "tiny", pos: "adjective", cat: "adj", ar: "صغير جدًا", ex: "There was a tiny shop on the corner." },
+  { w: "huge / giant", pos: "adjective", cat: "adj", ar: "ضخم / عملاق", ex: "They built a huge new stadium." },
+  { w: "famous", pos: "adjective", cat: "adj", ar: "مشهور", ex: "He was a famous athlete in his country." },
+  { w: "busy", pos: "adjective", cat: "adj", ar: "مزدحم / مشغول", ex: "The airport is very busy tonight." },
+
+  { w: "was born", pos: "verb phrase", cat: "bio", ar: "وُلِدَ", ex: "I was born in Dammam in 2013." },
+  { w: "grow up", pos: "phrasal verb", cat: "bio", ar: "ينشأ / يكبر", ex: "She grew up near the mountains." },
+  { w: "tall", pos: "adjective", cat: "bio", ar: "طويل القامة", ex: "He was very tall for his age." },
+  { w: "heavy", pos: "adjective", cat: "bio", ar: "ثقيل الوزن", ex: "That old suitcase was really heavy." },
+  { w: "young", pos: "adjective", cat: "bio", ar: "صغير السن / شاب", ex: "My dad was young in this picture." },
+  { w: "memory", pos: "noun", cat: "bio", ar: "ذكرى", ex: "That trip is a happy memory." },
+  { w: "photo album", pos: "noun phrase", cat: "bio", ar: "ألبوم صور", ex: "We looked at Grandma's old photo album." },
+  { w: "story", pos: "noun", cat: "bio", ar: "قصة", ex: "Tell me a story about your childhood." }
+];
+
+let activeFilter = "all";
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function stripHtml(s) { return String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCards();
+}
+function renderCards() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = vocab.filter(item => (activeFilter === "all" || item.cat === activeFilter) && (!q || item.w.toLowerCase().includes(q) || item.ar.includes(q)));
+  document.getElementById("countNote").textContent = `عرض ${filtered.length} من أصل ${vocab.length} كلمة ومصطلح — اضغط Word لسماع الكلمة أو Example لسماع الجملة.`;
+  document.getElementById("vocabGrid").innerHTML = filtered.map(item => `
+    <div class="vocab-card cat-${item.cat}">
+      <div class="v-top"><div class="v-word">${item.w}</div><span class="v-pos">${item.pos}</span></div>
+      <div class="v-ar">${item.ar}</div>
+      <div class="v-ex">${item.ex}</div>
+      <div class="v-actions">
+        <button class="btn-audio" onclick='speak(${JSON.stringify(item.w)}, 0.92)'>🔊 Word</button>
+        <button class="btn-audio sent" onclick='speak(${JSON.stringify(item.ex)}, 0.95)'>🔊 Example</button>
+      </div>
+    </div>
+  `).join("");
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+renderCards();
+</script>
+</body>
+</html>

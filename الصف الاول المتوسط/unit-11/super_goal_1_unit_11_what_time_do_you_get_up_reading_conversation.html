@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 11: What Time Do You Get Up? | Reading & Conversation</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn { flex: 1; min-width: 200px; background: var(--card); color: var(--navy); border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: 0.15s; }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .dict-banner { background: var(--gold-light); border: 1.5px solid #fcd34d; border-radius: 12px; padding: 11px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; }
+  .dict-word { direction: ltr; font-weight: 800; color: var(--navy-dark); font-size: 1.05rem; }
+  .dict-ar { font-weight: 700; color: #92400e; font-size: 1rem; }
+
+  .reader-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; align-items: center; }
+  .ctrl-btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.86rem; font-weight: 700; color: #fff; cursor: pointer; }
+  .btn-play { background: var(--teal); }
+  .btn-pause { background: var(--gold); }
+  .btn-resume { background: var(--navy); }
+  .btn-stop { background: #dc2626; }
+  .status-txt { font-size: 0.85rem; color: var(--muted); margin-right: auto; font-weight: 600; }
+
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); margin-bottom: 20px; }
+  .panel.active { display: block; }
+  .panel h2 { direction: ltr; text-align: left; color: var(--navy-dark); font-size: 1.3rem; margin-bottom: 6px; border-bottom: 2px solid var(--teal-light); padding-bottom: 8px; }
+  .sent-block { direction: ltr; text-align: left; padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; border-left: 4px solid transparent; transition: 0.2s; font-size: 1.05rem; }
+  .sent-block.active-sent { background: #fef9c3; border-left-color: var(--gold); }
+  .speaker { font-weight: 800; color: var(--teal); margin-right: 6px; }
+  .w-tok { display: inline-block; padding: 1px 3px; border-radius: 5px; cursor: pointer; transition: 0.12s; }
+  .w-tok:hover { background: #dbeafe; color: var(--navy-dark); }
+  .w-tok.active-word { background: #fde047; color: #111827; font-weight: 700; }
+
+  .qa-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .qa-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .qa-head h3 { color: var(--navy-dark); font-size: 1.2rem; }
+  .btn-all { background: var(--gold); color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+  .q-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .btn-reveal { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 11: Reading &amp; Conversation</h1>
+      <p>اضغط على أي كلمة لسماع نطقها الأمريكي ومعناها بالعربية، أو استخدم أزرار القارئ للاستماع للنص كاملًا مع التظليل.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('reading', this)">📖 Reading: Schooldays Around the World</button>
+    <button class="tab-btn" onclick="switchTab('conv', this)">💬 Conversation: Daily Routine</button>
+  </div>
+
+  <div class="dict-banner">
+    <div><span class="dict-word" id="dictWord">Tap any English word</span></div>
+    <div class="dict-ar" id="dictAr">اضغط على أي كلمة إنجليزية لإظهار معناها وسماع نطقها</div>
+  </div>
+
+  <div class="reader-controls">
+    <button class="ctrl-btn btn-play" onclick="startReading()">▶ تشغيل النص</button>
+    <button class="ctrl-btn btn-pause" onclick="pauseReading()">⏸ إيقاف مؤقت</button>
+    <button class="ctrl-btn btn-resume" onclick="resumeReading()">⏯ استئناف</button>
+    <button class="ctrl-btn btn-stop" onclick="stopReading()">⏹ إيقاف</button>
+    <span class="status-txt" id="readStatus">جاهز للقراءة</span>
+  </div>
+
+  <div class="panel active" id="panel-reading">
+    <h2>Schooldays: School Around the World</h2>
+    <div id="readingBody"></div>
+  </div>
+
+  <div class="panel" id="panel-conv">
+    <h2>Conversation: What Time Do You Get Up?</h2>
+    <div id="convBody"></div>
+  </div>
+
+  <section class="qa-section">
+    <div class="qa-head">
+      <h3>أسئلة الفهم والاستيعاب (10 أسئلة بإجابات مخفية)</h3>
+      <button class="btn-all" onclick="toggleAll()">إظهار / إخفاء الكل</button>
+    </div>
+    <div id="qaList"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 11: What Time Do You Get Up? (Reading &amp; Conversation)
+  </footer>
+</div>
+
+<script>
+const dict = {
+  "students":"طلاب", "around":"حول", "the":"الـ", "world":"العالم", "have":"لديهم / يتناولون",
+  "different":"مختلف", "daily":"يومي", "routines":"روتين يومي", "in":"في", "saudi":"سعودي",
+  "arabia":"العربية", "school":"مدرسة", "usually":"عادةً", "starts":"يبدأ", "at":"في",
+  "seven":"سبعة", "o'clock":"تمامًا", "morning":"صباح", "many":"كثير", "wake":"يصحو",
+  "up":"أعلى (wake up: يستيقظ)", "early":"مبكرًا", "pray":"يصلي", "and":"و", "eat":"يأكل",
+  "breakfast":"فطور", "with":"مع", "their":"الخاص بهم", "families":"عائلات", "then":"ثم",
+  "they":"هم", "catch":"يلحق بـ", "bus":"حافلة", "or":"أو", "go":"يذهب", "by":"بواسطة",
+  "car":"سيارة", "finish":"ينتهي", "classes":"حصص", "afternoon":"بعد الظهر", "before":"قبل",
+  "lunch":"غداء", "japan":"اليابان", "walk":"يمشي", "to":"إلى", "together":"معًا",
+  "groups":"مجموعات", "wear":"يرتدي", "uniforms":"زي مدرسي", "also":"أيضًا", "help":"يساعد",
+  "clean":"ينظف", "classrooms":"فصول دراسية", "after":"بعد", "last":"آخر", "class":"حصة",
+  "some":"بعض", "stay":"يبقى", "for":"من أجل", "clubs":"أندية", "like":"مثل", "art":"فن",
+  "sports":"رياضة", "canada":"كندا", "begins":"يبدأ", "half":"نصف", "past":"و", "eight":"ثمانية",
+  "students'":"الطلاب", "often":"غالبًا", "bring":"يحضر", "sandwiches":"شطائر", "home":"منزل",
+  "everyone":"الجميع", "works":"يعمل", "hard":"بجد", "always":"دائمًا", "enjoys":"يستمتع",
+  "learning":"التعلم", "new":"جديد", "things":"أشياء", "what":"ما / ماذا", "time":"وقت",
+  "do":"فعل مساعد", "you":"أنت", "get":"يحصل (get up: يستيقظ)", "on":"في", "weekdays":"أيام الدراسة",
+  "usually":"عادةً", "six":"ستة", "take":"يأخذ", "a":"أداة نكرة", "shower":"دش / حمام",
+  "brush":"يفرش", "my":"خاصتي", "teeth":"أسنان", "never":"أبدًا", "late":"متأخر", "that's":"هذا",
+  "great":"رائع", "when":"متى", "your":"خاصتك", "homework":"واجب منزلي", "rest":"يستريح",
+  "little":"قليل", "sometimes":"أحيانًا", "watch":"يشاهد", "tv":"تلفاز", "evening":"مساء",
+  "bed":"سرير", "ten":"عشرة", "night":"ليل", "me":"أنا", "too":"أيضًا", "today":"اليوم",
+  "is":"يكون", "weekend":"عطلة نهاية الأسبوع", "am":"أكون", "reading":"أقرأ", "story":"قصة",
+  "now":"الآن", "sounds":"يبدو", "fun":"ممتع"
+};
+
+const readingSents = [
+  "Students around the world have different daily routines.",
+  "In Saudi Arabia, school usually starts at seven o'clock in the morning.",
+  "Many students wake up early, pray, and eat breakfast with their families.",
+  "Then they catch the bus or go by car, and they finish classes in the afternoon before lunch.",
+  "In Japan, students walk to school together in groups and wear uniforms.",
+  "They also help clean their classrooms after the last class.",
+  "Some students stay after school for clubs like art and sports.",
+  "In Canada, school usually begins at half past eight in the morning.",
+  "Students often bring sandwiches from home for lunch.",
+  "Around the world, everyone works hard and always enjoys learning new things."
+];
+
+const convSents = [
+  { sp: "Faisal:", txt: "What time do you get up on weekdays?" },
+  { sp: "Tariq:", txt: "I usually get up at six o'clock in the morning." },
+  { sp: "Faisal:", txt: "Do you take a shower and brush your teeth before breakfast?" },
+  { sp: "Tariq:", txt: "Yes, always! I am never late for the bus." },
+  { sp: "Faisal:", txt: "That's great. When do you do your homework?" },
+  { sp: "Tariq:", txt: "After lunch, I rest a little, and then I do my homework." },
+  { sp: "Faisal:", txt: "What do you do in the evening?" },
+  { sp: "Tariq:", txt: "I sometimes watch TV with my family, and I go to bed at ten o'clock at night." },
+  { sp: "Faisal:", txt: "Me too! Today is the weekend, so what are you doing right now?" },
+  { sp: "Tariq:", txt: "I am reading a fun story now!" }
+];
+
+const qa = [
+  { q: "1. What time does school usually start in Saudi Arabia?", a: "At seven o'clock in the morning.", w: "مذكور في الجملة الثانية من النص." },
+  { q: "2. What do many students in Saudi Arabia do before going to school?", a: "They wake up early, pray, and eat breakfast with their families.", w: "روتين الصباح قبل المدرسة." },
+  { q: "3. How do students in Japan usually go to school?", a: "They walk to school together in groups.", w: "في اليابان يمشون معًا في مجموعات." },
+  { q: "4. What do Japanese students do after the last class?", a: "They help clean their classrooms.", w: "يساعدون في تنظيف الفصول الدراسية." },
+  { q: "5. Name two school clubs mentioned in the reading.", a: "Art and sports.", w: "أندية الفن والرياضة." },
+  { q: "6. What time does school usually begin in Canada?", a: "At half past eight in the morning.", w: "الثامنة والنصف صباحًا." },
+  { q: "7. In the conversation, what time does Tariq usually get up?", a: "At six o'clock in the morning.", w: "يستيقظ طارق الساعة السادسة." },
+  { q: "8. Is Tariq ever late for the bus?", a: "No, he is never late for the bus.", w: "قال: I am never late for the bus." },
+  { q: "9. When does Tariq do his homework?", a: "After lunch, after he rests a little.", w: "يستريح قليلًا بعد الغداء ثم يؤدي واجبه." },
+  { q: "10. What is Tariq doing right now on the weekend?", a: "He is reading a fun story.", w: "جملة المضارع المستمر في نهاية المحادثة." }
+];
+
+let currentTab = "reading";
+let speakingQueue = [];
+let qIndex = 0;
+let isReading = false;
+let isPaused = false;
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function cleanKey(w) { return w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ""); }
+function speakWord(w, el) {
+  stopReading();
+  document.querySelectorAll(".w-tok").forEach(t => t.classList.remove("active-word"));
+  el.classList.add("active-word");
+  const key = cleanKey(w);
+  document.getElementById("dictWord").textContent = key || w;
+  document.getElementById("dictAr").textContent = dict[key] || "اضغط تشغيل النص للاستماع للجملة كاملة";
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(key || w);
+  u.lang = "en-US";
+  u.rate = 0.92;
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function tokenize(text) {
+  return text.split(" ").map(tok => `<span class="w-tok" onclick='speakWord(${JSON.stringify(tok)}, this)'>${tok}</span>`).join(" ");
+}
+function renderTexts() {
+  document.getElementById("readingBody").innerHTML = readingSents.map((s, i) => `<div class="sent-block" id="reading-sent-${i}">${tokenize(s)}</div>`).join("");
+  document.getElementById("convBody").innerHTML = convSents.map((s, i) => `<div class="sent-block" id="conv-sent-${i}"><span class="speaker">${s.sp}</span>${tokenize(s.txt)}</div>`).join("");
+}
+function switchTab(tab, btn) {
+  stopReading();
+  currentTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("panel-" + tab).classList.add("active");
+}
+function clearHighlights() {
+  document.querySelectorAll(".sent-block").forEach(s => s.classList.remove("active-sent"));
+  document.querySelectorAll(".w-tok").forEach(w => w.classList.remove("active-word"));
+}
+function startReading() {
+  stopReading();
+  if (!("speechSynthesis" in window)) return;
+  speakingQueue = currentTab === "reading" ? readingSents.map((t, i) => ({ id: `reading-sent-${i}`, txt: t })) : convSents.map((c, i) => ({ id: `conv-sent-${i}`, txt: c.txt }));
+  qIndex = 0; isReading = true; isPaused = false;
+  document.getElementById("readStatus").textContent = "جاري القراءة...";
+  playNext();
+}
+function playNext() {
+  if (!isReading || qIndex >= speakingQueue.length) {
+    stopReading();
+    document.getElementById("readStatus").textContent = "انتهت القراءة";
+    return;
+  }
+  clearHighlights();
+  const item = speakingQueue[qIndex];
+  const el = document.getElementById(item.id);
+  if (el) el.classList.add("active-sent");
+  const u = new SpeechSynthesisUtterance(item.txt);
+  u.lang = "en-US";
+  u.rate = 0.95;
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  u.onend = () => { if (isReading && !isPaused) { qIndex++; playNext(); } };
+  window.speechSynthesis.speak(u);
+}
+function pauseReading() {
+  if (window.speechSynthesis && isReading) { window.speechSynthesis.pause(); isPaused = true; document.getElementById("readStatus").textContent = "متوقف مؤقتًا"; }
+}
+function resumeReading() {
+  if (window.speechSynthesis && isPaused) { window.speechSynthesis.resume(); isPaused = false; document.getElementById("readStatus").textContent = "جاري القراءة..."; }
+}
+function stopReading() {
+  isReading = false; isPaused = false;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearHighlights();
+  document.getElementById("readStatus").textContent = "جاهز للقراءة";
+}
+renderTexts();
+document.getElementById("qaList").innerHTML = qa.map((item, i) => `
+  <div class="q-item">
+    <div class="q-en">${item.q}</div>
+    <button class="btn-reveal" onclick="document.getElementById('qans${i}').classList.toggle('show')">إظهار الإجابة</button>
+    <div class="ans-box" id="qans${i}">الإجابة: <span class="ans-en">${item.a}</span> — ${item.w}</div>
+  </div>
+`).join("");
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

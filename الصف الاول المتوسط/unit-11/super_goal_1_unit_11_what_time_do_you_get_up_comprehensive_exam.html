@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 11: What Time Do You Get Up? | Comprehensive Exam</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; }
+  .tb-btn { border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.86rem; cursor: pointer; color: #fff; }
+  .btn-show { background: var(--teal); }
+  .btn-hide { background: var(--gold); }
+  .btn-print { background: var(--navy); }
+
+  .sec-card { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
+  .sec-card.teal { border-top-color: var(--teal); }
+  .sec-card.gold { border-top-color: var(--gold); }
+  .sec-card h2 { font-size: 1.18rem; color: var(--navy-dark); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0; }
+
+  .passage { direction: ltr; text-align: left; background: #f8fafc; border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; font-size: 0.98rem; color: #1e293b; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 14px; margin-bottom: 9px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 5px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.91rem; color: #334155; margin-bottom: 7px; }
+  .q-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ans { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .btn-aud { background: var(--teal); color: #fff; border: none; border-radius: 7px; padding: 5px 11px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 7px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 7px 11px; border-radius: 7px; font-size: 0.89rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+  @media print { .toolbar, .btn-aud, .btn-ans { display: none !important; } .ans-box { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 11: Comprehensive Exam (36 Questions)</h1>
+      <p>اختبار شامل على الوحدة الحادية عشرة: المفردات، القواعد، قطعة فهم، ومراجعة سريعة بإجابات مخفية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="font-weight:700;color:var(--navy);">إجمالي الأسئلة: 36 سؤالًا</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="tb-btn btn-show" onclick="setAll(true)">إظهار جميع الإجابات</button>
+      <button class="tb-btn btn-hide" onclick="setAll(false)">إخفاء جميع الإجابات</button>
+      <button class="tb-btn btn-print" onclick="window.print()">🖨 طباعة الاختبار</button>
+    </div>
+  </div>
+
+  <section class="sec-card">
+    <h2>Section A: Vocabulary &amp; Daily Routines (10 Questions)</h2>
+    <div id="secA"></div>
+  </section>
+
+  <section class="sec-card teal">
+    <h2>Section B: Grammar — Adverbs, Prepositions &amp; Tenses (12 Questions)</h2>
+    <div id="secB"></div>
+  </section>
+
+  <section class="sec-card gold">
+    <h2>Section C: Reading Comprehension — Khalid's Daily Routine (8 Questions)</h2>
+    <div class="passage">
+      My name is Khalid. On weekdays, I usually wake up at six o'clock in the morning. I take a shower, brush my teeth, and get dressed. Then I eat breakfast with my family. I always catch the school bus at quarter to seven. School finishes at one o'clock in the afternoon. After lunch, I do my homework and sometimes play football with my friends. Today is Friday, so I am not going to school. Right now, I am helping my dad in the garden!
+    </div>
+    <button class="btn-aud" style="margin-bottom:12px;" onclick="speakPassage()">🔊 الاستماع للقطعة كاملة</button>
+    <div id="secC"></div>
+  </section>
+
+  <section class="sec-card">
+    <h2>Section D: Quick Check — Time &amp; Sentence Order (6 Questions)</h2>
+    <div id="secD"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 11: What Time Do You Get Up? (Comprehensive Exam)
+  </footer>
+</div>
+
+<script>
+const secA = [
+  { q: "1. I ___ at 6:00 a.m. every school day.", o: "A) go to bed  B) get up  C) watch TV  D) have dinner", a: "B) get up" },
+  { q: "2. Always ___ your teeth after eating.", o: "A) catch  B) brush  C) wear  D) drive", a: "B) brush" },
+  { q: "3. Students ___ the bus at 7:00 a.m.", o: "A) catch  B) brush  C) wake  D) sleep", a: "A) catch" },
+  { q: "4. I ___ in my school uniform before breakfast.", o: "A) get dressed  B) go to bed  C) rest  D) pray", a: "A) get dressed" },
+  { q: "5. 7:30 is read as ___.", o: "A) quarter past seven  B) half past seven  C) seven to half  D) quarter to seven", a: "B) half past seven" },
+  { q: "6. 6:45 is read as ___.", o: "A) quarter to seven  B) quarter past six  C) half past six  D) six o'clock", a: "A) quarter to seven" },
+  { q: "7. 8:15 is read as ___.", o: "A) quarter to eight  B) half past eight  C) quarter past eight  D) eight o'clock", a: "C) quarter past eight" },
+  { q: "8. My brother ___ in the park to stay healthy.", o: "A) exercises  B) sleeps  C) forgets  D) finishes", a: "A) exercises" },
+  { q: "9. We ___ at 10:00 at night.", o: "A) eat breakfast  B) go to bed  C) wake up  D) start school", a: "B) go to bed" },
+  { q: "10. 100% frequency means ___.", o: "A) never  B) sometimes  C) usually  D) always", a: "D) always" }
+];
+
+const secB = [
+  { q: "11. School starts ___ seven o'clock.", o: "A) in  B) on  C) at  D) for", a: "C) at" },
+  { q: "12. I study ___ the afternoon.", o: "A) on  B) at  C) in  D) to", a: "C) in" },
+  { q: "13. We visit our uncle ___ Friday.", o: "A) in  B) on  C) at  D) before", a: "B) on" },
+  { q: "14. It is quiet here ___ night.", o: "A) at  B) on  C) in  D) after", a: "A) at" },
+  { q: "15. I ___ drink coffee before bed. (0%)", o: "A) always  B) usually  C) sometimes  D) never", a: "D) never" },
+  { q: "16. She ___ late for class.", o: "A) never is  B) is never  C) are never  D) never are", a: "B) is never" },
+  { q: "17. They ___ lunch at 2:00 p.m. every day.", o: "A) eat  B) eats  C) are eating  D) eating", a: "A) eat" },
+  { q: "18. Look! Omar ___ his bike right now.", o: "A) ride  B) rides  C) is riding  D) are riding", a: "C) is riding" },
+  { q: "19. What time ___ your brother get up?", o: "A) do  B) does  C) is  D) are", a: "B) does" },
+  { q: "20. Right now, we ___ for the English exam.", o: "A) study  B) studies  C) are studying  D) is studying", a: "C) are studying" },
+  { q: "21. I take a shower ___ I go to bed.", o: "A) before  B) every  C) at  D) on", a: "A) before" },
+  { q: "22. He finishes dinner, and ___ he reads a book.", o: "A) before  B) then  C) in  D) at", a: "B) then" }
+];
+
+const secC = [
+  { q: "23. What time does Khalid usually wake up on weekdays?", o: "A) At 5:00  B) At 6:00  C) At 6:45  D) At 7:00", a: "B) At 6:00" },
+  { q: "24. Who does Khalid eat breakfast with?", o: "A) His friends  B) His teacher  C) His family  D) Alone", a: "C) His family" },
+  { q: "25. What time does Khalid catch the school bus?", o: "A) At 6:30  B) At 6:45  C) At 7:15  D) At 7:00", a: "B) At 6:45" },
+  { q: "26. When does school finish?", o: "A) At 12:00  B) At 1:00 p.m.  C) At 2:00 p.m.  D) At 3:00 p.m.", a: "B) At 1:00 p.m." },
+  { q: "27. What does Khalid do after lunch?", o: "A) He sleeps  B) He watches TV  C) He does his homework  D) He takes a shower", a: "C) He does his homework" },
+  { q: "28. True or False: Khalid always plays football every afternoon.", o: "A) True  B) False", a: "B) False — He sometimes plays football." },
+  { q: "29. Why is Khalid not going to school today?", o: "A) He is sick  B) Today is Friday  C) It is raining  D) He is late", a: "B) Today is Friday" },
+  { q: "30. What is Khalid doing right now?", o: "A) Doing homework  B) Catching the bus  C) Helping his dad in the garden  D) Eating breakfast", a: "C) Helping his dad in the garden" }
+];
+
+const secD = [
+  { q: "31. Reorder: always / I / early / get up / .", o: "رتب الكلمات لتكوين جملة صحيحة", a: "I always get up early." },
+  { q: "32. Reorder: is / never / She / late / .", o: "رتب الكلمات لتكوين جملة صحيحة", a: "She is never late." },
+  { q: "33. Fix: He usually go to school at seven.", o: "صحح الخطأ", a: "He usually goes to school at seven." },
+  { q: "34. Fix: We don't have school in Friday.", o: "صحح الخطأ", a: "We don't have school on Friday." },
+  { q: "35. Fix: Look! He plays video games right now.", o: "صحح الخطأ", a: "Look! He is playing video games right now." },
+  { q: "36. Write the time in words: 9:30", o: "اكتب الساعة بالكلمات", a: "half past nine (or nine thirty)" }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g, " ").replace(/___/g, "blank").trim());
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function speakPassage() {
+  speak(document.querySelector(".passage").innerText, 0.95);
+}
+function renderSec(id, items) {
+  document.getElementById(id).innerHTML = items.map((item, i) => `
+    <div class="q-card">
+      <div class="q-en">${item.q}</div>
+      <div class="q-opts">${item.o}</div>
+      <div class="q-actions">
+        <button class="btn-ans" onclick="document.getElementById('${id}-a-${i}').classList.toggle('show')">إظهار الإجابة</button>
+        <button class="btn-aud" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*/,""))}, 0.95)'>🔊 نطق</button>
+      </div>
+      <div class="ans-box" id="${id}-a-${i}">الإجابة النموذجية: <span class="ans-en">${item.a}</span></div>
+    </div>
+  `).join("");
+}
+renderSec("secA", secA);
+renderSec("secB", secB);
+renderSec("secC", secC);
+renderSec("secD", secD);
+function setAll(show) {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

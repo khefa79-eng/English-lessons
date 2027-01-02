@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 14: Let's Celebrate | Grammar</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-right: 6px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .rule-card.teal { border-right-color: var(--teal); }
+  .rule-card.gold { border-right-color: var(--gold); }
+  .rule-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rule-title h2 { font-size: 1.2rem; color: var(--navy-dark); }
+  .badge { background: var(--teal-light); color: var(--teal); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .rule-card.gold .badge { background: var(--gold-light); color: #b45309; }
+  .formula { direction: ltr; text-align: left; background: #f8fafc; border: 1.5px dashed var(--teal); border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; font-weight: 700; color: var(--navy-dark); font-size: 0.95rem; }
+  .hl-verb { color: var(--teal); background: #ccfbf1; padding: 1px 6px; border-radius: 5px; }
+  .hl-gold { color: #92400e; background: #fef3c7; padding: 1px 6px; border-radius: 5px; }
+  .hl-navy { color: var(--navy-dark); background: #dbeafe; padding: 1px 6px; border-radius: 5px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: right; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  td.en { direction: ltr; text-align: left; font-weight: 600; color: var(--navy-dark); }
+
+  .examples { display: grid; gap: 8px; margin-top: 10px; }
+  .ex-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; }
+  .ex-text { direction: ltr; text-align: left; flex: 1; min-width: 220px; }
+  .ex-en { font-weight: 700; color: var(--navy-dark); }
+  .ex-ar { direction: rtl; text-align: right; font-size: 0.88rem; color: var(--muted); }
+  .btn-play { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .btn-play:hover { background: var(--navy); }
+
+  .practice-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-top: 22px; }
+  .practice-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .practice-head h2 { color: var(--navy-dark); font-size: 1.25rem; }
+  .btn-all { background: var(--gold); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.92rem; color: #334155; margin-bottom: 8px; }
+  .q-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn-reveal { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 14: Grammar Guide &amp; Practice</h1>
+      <p>شرح القواعد بالألوان: ضمائر المفعول، <span dir="ltr">need / want / like + to</span>، الاقتراح بـ <span dir="ltr">Let's</span>، و<span dir="ltr">must / should</span>.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <section class="rule-card">
+    <div class="rule-title">
+      <h2>1. ضمائر المفعول (Object Pronouns)</h2>
+      <span class="badge">تأتي بعد الفعل أو حرف الجر</span>
+    </div>
+    <table>
+      <thead><tr><th>ضمير الفاعل</th><td class="en">I</td><td class="en">you</td><td class="en">he</td><td class="en">she</td><td class="en">it</td><td class="en">we</td><td class="en">they</td></tr></thead>
+      <tbody>
+        <tr><th>ضمير المفعول</th><td class="en">me</td><td class="en">you</td><td class="en">him</td><td class="en">her</td><td class="en">it</td><td class="en">us</td><td class="en">them</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup1"></div>
+  </section>
+
+  <section class="rule-card teal">
+    <div class="rule-title">
+      <h2>2. الرغبة والحاجة والاقتراح (need / want / like + to &amp; Let's)</h2>
+      <span class="badge">to + base verb • Let's + verb</span>
+    </div>
+    <div class="formula">
+      Subject + <span class="hl-verb">need / want / like</span> + <span class="hl-gold">to + base verb</span> &nbsp;|&nbsp; <span class="hl-navy">Let's</span> + <span class="hl-verb">base verb</span>
+    </div>
+    <div class="examples" id="exGroup2"></div>
+  </section>
+
+  <section class="rule-card gold">
+    <div class="rule-title">
+      <h2>3. الإلزام والنصيحة (must / mustn't / should / shouldn't)</h2>
+      <span class="badge">يأتي بعدها الفعل مجردًا</span>
+    </div>
+    <table>
+      <thead><tr><th>الأداة</th><th>المعنى</th><th>الاستخدام</th></tr></thead>
+      <tbody>
+        <tr><td class="en">must</td><td>يجب (إلزام قوي)</td><td>قانون أو واجب ضروري</td></tr>
+        <tr><td class="en">mustn't</td><td>ممنوع / لا يجب</td><td>منع قوي</td></tr>
+        <tr><td class="en">should</td><td>ينبغي (نصيحة)</td><td>فكرة جيدة أو نصيحة</td></tr>
+        <tr><td class="en">shouldn't</td><td>لا ينبغي</td><td>نصيحة بتجنب فعل شيء</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup3"></div>
+  </section>
+
+  <section class="practice-section">
+    <div class="practice-head">
+      <h2>تدريبات تفاعلية (20 سؤالًا مع إظهار الإجابة)</h2>
+      <button class="btn-all" onclick="toggleAll()">إظهار / إخفاء جميع الإجابات</button>
+    </div>
+    <div id="practiceList"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 14: Let's Celebrate (Grammar)
+  </footer>
+</div>
+
+<script>
+const ex1 = [
+  { en: "Please invite <span class='hl-gold'>him</span> to the party.", ar: "من فضلك ادعُه إلى الحفلة." },
+  { en: "My parents are coming. I see <span class='hl-gold'>them</span> often.", ar: "والداي قادمان. أنا أراهما كثيرًا." },
+  { en: "Can you help <span class='hl-gold'>me</span> decorate the room?", ar: "هل يمكنك مساعدتي في تزيين الغرفة؟" },
+  { en: "This is a gift for <span class='hl-gold'>her</span>.", ar: "هذه هدية لها." }
+];
+const ex2 = [
+  { en: "We <span class='hl-verb'>need to buy</span> balloons and cups.", ar: "نحتاج إلى شراء بالونات وأكواب." },
+  { en: "He <span class='hl-verb'>wants to invite</span> his cousins.", ar: "هو يريد أن يدعو أبناء عمه." },
+  { en: "<span class='hl-navy'>Let's watch</span> the fireworks tonight!", ar: "هيا نشاهد الألعاب النارية الليلة!" },
+  { en: "<span class='hl-navy'>Let's decorate</span> the house together.", ar: "هيا نزيّن المنزل معًا." }
+];
+const ex3 = [
+  { en: "You <span class='hl-verb'>must</span> respect your parents and elders.", ar: "يجب عليك احترام والديك وكبار السن." },
+  { en: "You <span class='hl-gold'>mustn't</span> drop litter in the park.", ar: "ممنوع إلقاء القمامة في الحديقة." },
+  { en: "You <span class='hl-navy'>should</span> send invitations early.", ar: "ينبغي عليك إرسال الدعوات مبكرًا." },
+  { en: "You <span class='hl-gold'>shouldn't</span> eat too many sweets.", ar: "لا ينبغي أن تأكل الكثير من الحلويات." }
+];
+
+const questions = [
+  { q: "1. Choose: Ali is my friend. I always invite ___ to my house.", o: "A) he  B) him  C) his  D) she", a: "B) him", w: "ضمير المفعول من he هو him." },
+  { q: "2. Choose: My cousins live in Riyadh. I visit ___ every Eid.", o: "A) they  B) their  C) them  D) us", a: "C) them", w: "ضمير المفعول للجمع هو them." },
+  { q: "3. Choose: Sara is kind. Everyone likes ___.", o: "A) she  B) her  C) hers  D) him", a: "B) her", w: "ضمير المفعول من she هو her." },
+  { q: "4. Choose: Please call ___ when you arrive.", o: "A) I  B) my  C) me  D) mine", a: "C) me", w: "ضمير المفعول من I هو me." },
+  { q: "5. Choose: Our teacher helps ___ learn English.", o: "A) we  B) our  C) us  D) they", a: "C) us", w: "ضمير المفعول من we هو us." },
+  { q: "6. Choose: This is my new watch. I love ___.", o: "A) it  B) him  C) her  D) them", a: "A) it", w: "لغير العاقل المفرد نستخدم it." },
+  { q: "7. Choose: We need ___ a cake for the party.", o: "A) buy  B) buys  C) to buy  D) buying", a: "C) to buy", w: "need يتبعها to + الفعل المجرد." },
+  { q: "8. Choose: Do you want ___ the parade with us?", o: "A) watch  B) to watch  C) watching  D) watched", a: "B) to watch", w: "want يتبعها to + الفعل المجرد." },
+  { q: "9. Choose: Let's ___ the living room before the guests arrive.", o: "A) decorate  B) decorating  C) to decorate  D) decorates", a: "A) decorate", w: "بعد Let's يأتي الفعل مجردًا بدون to." },
+  { q: "10. Choose: Let's ___ some Arabic coffee and dates.", o: "A) serving  B) serves  C) to serve  D) serve", a: "D) serve", w: "Let's + الفعل في المصدر المجرد." },
+  { q: "11. Choose: You ___ wear a seatbelt in the car.", o: "A) must  B) mustn't  C) shouldn't  D) let's", a: "A) must", w: "ربط حزام الأمان إلزام وقانون." },
+  { q: "12. Choose: You ___ play with fire or fireworks alone.", o: "A) should  B) must  C) mustn't  D) need", a: "C) mustn't", w: "اللعب بالنار أمر خطير وممنوع." },
+  { q: "13. Choose: You ___ thank your host after a nice meal.", o: "A) mustn't  B) shouldn't  C) should  D) not", a: "C) should", w: "نصيحة جيدة ومهذبة." },
+  { q: "14. Choose: You ___ stay up too late before a school day.", o: "A) should  B) must  C) shouldn't  D) want", a: "C) shouldn't", w: "نصيحة بتجنب السهر." },
+  { q: "15. Choose: I like ___ gifts for my family.", o: "A) choosing  B) chooses  C) chose  D) choose", a: "A) choosing", w: "like يتبعها to + verb أو verb + -ing." },
+  { q: "16. Choose: After must and should, the verb is always ___.", o: "A) base form  B) -ing  C) past  D) with s", a: "A) base form", w: "الفعل يأتي مجردًا دائمًا." },
+  { q: "17. Fix: Please give the book to she.", o: "صحح الخطأ", a: "Please give the book to her.", w: "بعد حرف الجر to نستخدم ضمير المفعول her." },
+  { q: "18. Fix: Let's to go to the park!", o: "صحح الخطأ", a: "Let's go to the park!", w: "نحذف to لأن Let's يتبعها الفعل مجردًا." },
+  { q: "19. Fix: You mustn't to run in the hall.", o: "صحح الخطأ", a: "You mustn't run in the hall.", w: "نحذف to بعد mustn't." },
+  { q: "20. Reorder: celebrate / Let's / together / Eid / !", o: "رتب الكلمات", a: "Let's celebrate Eid together!", w: "Let's + فعل مجرد + مفعول." }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function stripHtml(s) { return String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function renderExamples(id, list) {
+  document.getElementById(id).innerHTML = list.map(e => `
+    <div class="ex-row">
+      <div class="ex-text"><div class="ex-en">${e.en}</div><div class="ex-ar">${e.ar}</div></div>
+      <button class="btn-play" onclick='speak(${JSON.stringify(e.en)}, 0.95)'>🔊 استماع</button>
+    </div>
+  `).join("");
+}
+renderExamples("exGroup1", ex1);
+renderExamples("exGroup2", ex2);
+renderExamples("exGroup3", ex3);
+
+document.getElementById("practiceList").innerHTML = questions.map((item, i) => `
+  <div class="q-card">
+    <div class="q-en">${item.q}</div>
+    <div class="q-opts">${item.o}</div>
+    <div class="q-actions">
+      <button class="btn-reveal" onclick="document.getElementById('ans${i}').classList.toggle('show')">إظهار الإجابة</button>
+      <button class="btn-play" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*(Choose|Fix|Reorder):\s*/i,"").replace(/___/g,"blank"))}, 0.95)'>🔊 نطق</button>
+    </div>
+    <div class="ans-box" id="ans${i}">الإجابة: <span class="ans-en">${item.a}</span> — ${item.w}</div>
+  </div>
+`).join("");
+
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 14: Let's Celebrate | Comprehensive Exam</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; }
+  .tb-btn { border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.86rem; cursor: pointer; color: #fff; }
+  .btn-show { background: var(--teal); }
+  .btn-hide { background: var(--gold); }
+  .btn-print { background: var(--navy); }
+
+  .sec-card { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
+  .sec-card.teal { border-top-color: var(--teal); }
+  .sec-card.gold { border-top-color: var(--gold); }
+  .sec-card h2 { font-size: 1.18rem; color: var(--navy-dark); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0; }
+
+  .passage { direction: ltr; text-align: left; background: #f8fafc; border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; font-size: 0.98rem; color: #1e293b; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 14px; margin-bottom: 9px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 5px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.91rem; color: #334155; margin-bottom: 7px; }
+  .q-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ans { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .btn-aud { background: var(--teal); color: #fff; border: none; border-radius: 7px; padding: 5px 11px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 7px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 7px 11px; border-radius: 7px; font-size: 0.89rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+  @media print { .toolbar, .btn-aud, .btn-ans { display: none !important; } .ans-box { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 14: Comprehensive Exam (36 Questions)</h1>
+      <p>اختبار شامل على الوحدة الرابعة عشرة: المفردات، ضمائر المفعول، <span dir="ltr">must / should / Let's</span>، وقطعة فهم بإجابات مخفية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="font-weight:700;color:var(--navy);">إجمالي الأسئلة: 36 سؤالًا</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="tb-btn btn-show" onclick="setAll(true)">إظهار جميع الإجابات</button>
+      <button class="tb-btn btn-hide" onclick="setAll(false)">إخفاء جميع الإجابات</button>
+      <button class="tb-btn btn-print" onclick="window.print()">🖨 طباعة الاختبار</button>
+    </div>
+  </div>
+
+  <section class="sec-card">
+    <h2>Section A: Vocabulary — Holidays &amp; Celebrations (10 Questions)</h2>
+    <div id="secA"></div>
+  </section>
+
+  <section class="sec-card teal">
+    <h2>Section B: Grammar — Object Pronouns, Let's &amp; Modals (12 Questions)</h2>
+    <div id="secB"></div>
+  </section>
+
+  <section class="sec-card gold">
+    <h2>Section C: Reading Comprehension — Eid Celebration (8 Questions)</h2>
+    <div class="passage">
+      Every year, Nora's family celebrates Eid together. Early in the morning, everyone wears new clothes and greets their relatives with warm smiles. Nora's mom prepares a delicious traditional feast and serves Arabic coffee and dates to all the guests. Nora and her brothers like to give small gifts to the younger children. In the evening, they gather in the park to watch colorful balloons and fireworks. Eid is Nora's favorite holiday!
+    </div>
+    <button class="btn-aud" style="margin-bottom:12px;" onclick="speakPassage()">🔊 الاستماع للقطعة كاملة</button>
+    <div id="secC"></div>
+  </section>
+
+  <section class="sec-card">
+    <h2>Section D: Quick Check — Fix &amp; Reorder (6 Questions)</h2>
+    <div id="secD"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 14: Let's Celebrate (Comprehensive Exam)
+  </footer>
+</div>
+
+<script>
+const secA = [
+  { q: "1. Families ___ Eid together every year.", o: "A) celebrate  B) forget  C) sleep  D) drive", a: "A) celebrate" },
+  { q: "2. The ___ lit up the sky at night.", o: "A) flags  B) fireworks  C) cups  D) socks", a: "B) fireworks" },
+  { q: "3. I sent an ___ to my friend for the party.", o: "A) invitation  B) parade  C) coat  D) desert", a: "A) invitation" },
+  { q: "4. We serve Arabic coffee and ___ to our guests.", o: "A) dates  B) shoes  C) hats  D) snow", a: "A) dates" },
+  { q: "5. Let's ___ the room with green and white balloons.", o: "A) decorate  B) climb  C) ski  D) fish", a: "A) decorate" },
+  { q: "6. My grandmother cooked a big family ___.", o: "A) feast  B) balloon  C) flag  D) gift", a: "A) feast" },
+  { q: "7. She bought a nice ___ for her brother's graduation.", o: "A) gift  B) street  C) park  D) weather", a: "A) gift" },
+  { q: "8. We are very ___ of our country.", o: "A) tired  B) proud  C) bored  D) noisy", a: "B) proud" },
+  { q: "9. People wave green ___ on National Day.", o: "A) flags  B) tables  C) bags  D) meals", a: "A) flags" },
+  { q: "10. We watched a colorful ___ in the street.", o: "A) parade  B) sofa  C) cup  D) clock", a: "A) parade" }
+];
+
+const secB = [
+  { q: "11. My uncle is here. Go greet ___.", o: "A) he  B) him  C) his  D) she", a: "B) him" },
+  { q: "12. Our cousins are coming. We will meet ___ at six.", o: "A) they  B) their  C) them  D) us", a: "C) them" },
+  { q: "13. Can you help ___ carry these bags?", o: "A) I  B) me  C) my  D) mine", a: "B) me" },
+  { q: "14. Let's ___ some juice and snacks.", o: "A) buy  B) buying  C) to buy  D) buys", a: "A) buy" },
+  { q: "15. We need ___ invitations today.", o: "A) send  B) sends  C) to send  D) sending", a: "C) to send" },
+  { q: "16. She wants ___ her friend to dinner.", o: "A) invite  B) to invite  C) inviting  D) invited", a: "B) to invite" },
+  { q: "17. You ___ obey traffic laws.", o: "A) must  B) mustn't  C) shouldn't  D) let's", a: "A) must" },
+  { q: "18. You ___ throw trash on the street.", o: "A) should  B) must  C) mustn't  D) need", a: "C) mustn't" },
+  { q: "19. You ___ be polite to your guests.", o: "A) mustn't  B) shouldn't  C) should  D) not", a: "C) should" },
+  { q: "20. You ___ eat too much candy before dinner.", o: "A) should  B) must  C) shouldn't  D) want", a: "C) shouldn't" },
+  { q: "21. I bought this scarf for Mona. I hope she likes ___.", o: "A) it  B) him  C) us  D) me", a: "A) it" },
+  { q: "22. Mom is cooking. Let's help ___.", o: "A) she  B) her  C) hers  D) him", a: "B) her" }
+];
+
+const secC = [
+  { q: "23. What holiday does Nora's family celebrate in the passage?", o: "A) Graduation  B) Eid  C) National Day  D) Summer break", a: "B) Eid" },
+  { q: "24. What does everyone wear early in the morning?", o: "A) Old clothes  B) New clothes  C) School uniforms  D) Coats", a: "B) New clothes" },
+  { q: "25. What does Nora's mom serve to the guests?", o: "A) Pizza  B) Arabic coffee and dates  C) Sandwiches  D) Soup", a: "B) Arabic coffee and dates" },
+  { q: "26. What do Nora and her brothers give to the younger children?", o: "A) Books  B) Small gifts  C) Flags  D) Balloons", a: "B) Small gifts" },
+  { q: "27. Where do they gather in the evening?", o: "A) At school  B) In the mall  C) In the park  D) On the beach", a: "C) In the park" },
+  { q: "28. What do they watch in the park?", o: "A) Movies  B) Balloons and fireworks  C) Cars  D) Sports", a: "B) Balloons and fireworks" },
+  { q: "29. True or False: Eid is Nora's favorite holiday.", o: "A) True  B) False", a: "A) True" },
+  { q: "30. How do they greet their relatives?", o: "A) With warm smiles  B) By phone only  C) With letters  D) Quietly", a: "A) With warm smiles" }
+];
+
+const secD = [
+  { q: "31. Fix: Please invite they to the party.", o: "صحح الخطأ", a: "Please invite them to the party." },
+  { q: "32. Fix: Let's to decorate the room.", o: "صحح الخطأ", a: "Let's decorate the room." },
+  { q: "33. Fix: You mustn't to eat in class.", o: "صحح الخطأ", a: "You mustn't eat in class." },
+  { q: "34. Reorder: should / early / You / arrive / .", o: "رتب الكلمات", a: "You should arrive early." },
+  { q: "35. Reorder: need to / We / a cake / buy / .", o: "رتب الكلمات", a: "We need to buy a cake." },
+  { q: "36. Object pronoun for 'we': ___", o: "اكتب ضمير المفعول", a: "us" }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g, " ").replace(/___/g, "blank").trim());
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function speakPassage() {
+  speak(document.querySelector(".passage").innerText, 0.95);
+}
+function renderSec(id, items) {
+  document.getElementById(id).innerHTML = items.map((item, i) => `
+    <div class="q-card">
+      <div class="q-en">${item.q}</div>
+      <div class="q-opts">${item.o}</div>
+      <div class="q-actions">
+        <button class="btn-ans" onclick="document.getElementById('${id}-a-${i}').classList.toggle('show')">إظهار الإجابة</button>
+        <button class="btn-aud" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*/,""))}, 0.95)'>🔊 نطق</button>
+      </div>
+      <div class="ans-box" id="${id}-a-${i}">الإجابة النموذجية: <span class="ans-en">${item.a}</span></div>
+    </div>
+  `).join("");
+}
+renderSec("secA", secA);
+renderSec("secB", secB);
+renderSec("secC", secC);
+renderSec("secD", secD);
+function setAll(show) {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

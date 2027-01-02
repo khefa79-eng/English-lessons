@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 16: What Did You Do Last Week? | Grammar</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-right: 6px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .rule-card.teal { border-right-color: var(--teal); }
+  .rule-card.gold { border-right-color: var(--gold); }
+  .rule-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rule-title h2 { font-size: 1.2rem; color: var(--navy-dark); }
+  .badge { background: var(--teal-light); color: var(--teal); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .rule-card.gold .badge { background: var(--gold-light); color: #b45309; }
+  .formula { direction: ltr; text-align: left; background: #f8fafc; border: 1.5px dashed var(--teal); border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; font-weight: 700; color: var(--navy-dark); font-size: 0.95rem; }
+  .hl-verb { color: var(--teal); background: #ccfbf1; padding: 1px 6px; border-radius: 5px; }
+  .hl-gold { color: #92400e; background: #fef3c7; padding: 1px 6px; border-radius: 5px; }
+  .hl-navy { color: var(--navy-dark); background: #dbeafe; padding: 1px 6px; border-radius: 5px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: right; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  td.en { direction: ltr; text-align: left; font-weight: 600; color: var(--navy-dark); }
+
+  .examples { display: grid; gap: 8px; margin-top: 10px; }
+  .ex-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; }
+  .ex-text { direction: ltr; text-align: left; flex: 1; min-width: 220px; }
+  .ex-en { font-weight: 700; color: var(--navy-dark); }
+  .ex-ar { direction: rtl; text-align: right; font-size: 0.88rem; color: var(--muted); }
+  .btn-play { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .btn-play:hover { background: var(--navy); }
+
+  .practice-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-top: 22px; }
+  .practice-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .practice-head h2 { color: var(--navy-dark); font-size: 1.25rem; }
+  .btn-all { background: var(--gold); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.92rem; color: #334155; margin-bottom: 8px; }
+  .q-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn-reveal { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 16: Grammar Guide &amp; Practice</h1>
+      <p>شرح القواعد بالألوان: الماضي البسيط (الأفعال المنتظمة وغير المنتظمة، النفي، السؤال)، والمقارنة بين المضارع البسيط والماضي البسيط.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <section class="rule-card">
+    <div class="rule-title">
+      <h2>1. الماضي البسيط (Simple Past Tense)</h2>
+      <span class="badge">الإثبات • النفي • السؤال</span>
+    </div>
+    <table>
+      <thead><tr><th>الحالة</th><th>الصيغة</th><th>مثال</th></tr></thead>
+      <tbody>
+        <tr><td>الإثبات (Affirmative)</td><td class="en">Subject + past verb</td><td class="en">He visited Jeddah last week.</td></tr>
+        <tr><td>النفي (Negative)</td><td class="en">Subject + didn't + base verb</td><td class="en">She didn't go to the mall.</td></tr>
+        <tr><td>السؤال (Yes/No)</td><td class="en">Did + subject + base verb?</td><td class="en">Did you watch the match?</td></tr>
+        <tr><td>الإجابة القصيرة</td><td class="en">Yes, I did. / No, I didn't.</td><td class="en">What did you do yesterday?</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup1"></div>
+  </section>
+
+  <section class="rule-card teal">
+    <div class="rule-title">
+      <h2>2. الأفعال المنتظمة وغير المنتظمة (Regular vs. Irregular Verbs)</h2>
+      <span class="badge">يُضاف -ed / -d / -ied للمنتظم</span>
+    </div>
+    <table>
+      <thead><tr><th>أفعال منتظمة (Regular)</th><th>أفعال غير منتظمة (Irregular)</th></tr></thead>
+      <tbody>
+        <tr><td class="en">play → played &nbsp;|&nbsp; work → worked</td><td class="en">go → went &nbsp;|&nbsp; see → saw</td></tr>
+        <tr><td class="en">clean → cleaned &nbsp;|&nbsp; watch → watched</td><td class="en">eat → ate &nbsp;|&nbsp; drink → drank</td></tr>
+        <tr><td class="en">study → studied &nbsp;|&nbsp; stay → stayed</td><td class="en">buy → bought &nbsp;|&nbsp; have → had</td></tr>
+        <tr><td class="en">visit → visited &nbsp;|&nbsp; cook → cooked</td><td class="en">make → made &nbsp;|&nbsp; take → took</td></tr>
+      </tbody>
+    </table>
+    <div class="examples" id="exGroup2"></div>
+  </section>
+
+  <section class="rule-card gold">
+    <div class="rule-title">
+      <h2>3. المضارع البسيط مقابل الماضي البسيط (Simple Present vs. Simple Past)</h2>
+      <span class="badge">روتين اليوم مقابل أحداث الأمس</span>
+    </div>
+    <div class="formula">
+      Present: <span class="hl-verb">every day / usually / always</span> &nbsp;|&nbsp; Past: <span class="hl-gold">yesterday / last night / last week / ago</span>
+    </div>
+    <div class="examples" id="exGroup3"></div>
+  </section>
+
+  <section class="practice-section">
+    <div class="practice-head">
+      <h2>تدريبات تفاعلية (20 سؤالًا مع إظهار الإجابة)</h2>
+      <button class="btn-all" onclick="toggleAll()">إظهار / إخفاء جميع الإجابات</button>
+    </div>
+    <div id="practiceList"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 16: What Did You Do Last Week? (Grammar)
+  </footer>
+</div>
+
+<script>
+const ex1 = [
+  { en: "I <span class='hl-verb'>watched</span> a great match <span class='hl-gold'>last night</span>.", ar: "شاهدت مباراة رائعة الليلة الماضية." },
+  { en: "He <span class='hl-gold'>didn't play</span> video games <span class='hl-gold'>yesterday</span>.", ar: "هو لم يلعب ألعاب الفيديو أمس." },
+  { en: "<span class='hl-navy'>Did</span> you <span class='hl-verb'>clean</span> your room? — Yes, I <span class='hl-navy'>did</span>.", ar: "هل نظفت غرفتك؟ نعم، فعلت." },
+  { en: "What <span class='hl-navy'>did</span> they <span class='hl-verb'>do</span> last weekend?", ar: "ماذا فعلوا في عطلة نهاية الأسبوع الماضية؟" }
+];
+const ex2 = [
+  { en: "She <span class='hl-verb'>studied</span> hard and <span class='hl-verb'>finished</span> early.", ar: "ذاكرت بجد وأنهت مبكرًا." },
+  { en: "We <span class='hl-gold'>went</span> to the aquarium and <span class='hl-gold'>saw</span> sharks.", ar: "ذهبنا إلى معرض الأحياء المائية ورأينا أسماك القرش." },
+  { en: "Dad <span class='hl-gold'>bought</span> fresh seafood and Mom <span class='hl-verb'>cooked</span> it.", ar: "اشترى أبي مأكولات بحرية طازجة وطبختها أمي." },
+  { en: "I <span class='hl-gold'>took</span> many photos with my new phone.", ar: "التقطت صورًا كثيرة بهاتفي الجديد." }
+];
+const ex3 = [
+  { en: "Ali usually <span class='hl-verb'>plays</span> tennis <span class='hl-verb'>every Friday</span>.", ar: "علي عادةً يلعب التنس كل جمعة. (مضارع بسيط)" },
+  { en: "Yesterday he <span class='hl-gold'>played</span> basketball.", ar: "أمس لعب كرة السلة. (ماضي بسيط)" },
+  { en: "I <span class='hl-verb'>eat</span> toast <span class='hl-verb'>every morning</span>.", ar: "أتناول الخبز المحمص كل صباح." },
+  { en: "Last night I <span class='hl-gold'>ate</span> traditional kabsa.", ar: "الليلة الماضية أكلت كبسة تقليدية." }
+];
+
+const questions = [
+  { q: "1. Choose: We ___ our uncle yesterday.", o: "A) visit  B) visits  C) visited  D) visiting", a: "C) visited", w: "yesterday تدل على الماضي البسيط." },
+  { q: "2. Choose: She ___ to the mall last night.", o: "A) go  B) went  C) goes  D) going", a: "B) went", w: "الماضي غير المنتظم من go هو went." },
+  { q: "3. Choose: I didn't ___ TV yesterday.", o: "A) watch  B) watched  C) watches  D) watching", a: "A) watch", w: "بعد didn't يأتي الفعل مجردًا." },
+  { q: "4. Choose: ___ you study for the test last week?", o: "A) Do  B) Does  C) Did  D) Were", a: "C) Did", w: "السؤال في الماضي مع الفعل الأساسي يبدأ بـ Did." },
+  { q: "5. Choose: What did Omar ___ for dinner?", o: "A) eat  B) ate  C) eats  D) eating", a: "A) eat", w: "بعد did يأتي الفعل في المصدر المجرد." },
+  { q: "6. Choose: They ___ a delicious cake last weekend.", o: "A) make  B) makes  C) made  D) making", a: "C) made", w: "الماضي من make هو made." },
+  { q: "7. Choose: He ___ new sneakers two days ago.", o: "A) buy  B) bought  C) buys  D) buying", a: "B) bought", w: "الماضي من buy هو bought." },
+  { q: "8. Choose: Did Mona clean her room? — No, she ___.", o: "A) didn't  B) doesn't  C) wasn't  D) isn't", a: "A) didn't", w: "إجابة قصيرة منفية عن سؤال بـ Did." },
+  { q: "9. Choose: We ___ amazing fish at the aquarium.", o: "A) see  B) saw  C) sees  D) seeing", a: "B) saw", w: "الماضي من see هو saw." },
+  { q: "10. Choose: She ___ for the exam every evening. (present routine)", o: "A) study  B) studies  C) studied  D) studying", a: "B) studies", w: "every evening تدل على المضارع البسيط." },
+  { q: "11. Choose: Last night I ___ fresh juice.", o: "A) drink  B) drinks  C) drank  D) drinking", a: "C) drank", w: "الماضي من drink هو drank." },
+  { q: "12. Choose: They ___ a wonderful time at the beach.", o: "A) had  B) have  C) has  D) having", a: "A) had", w: "الماضي من have هو had." },
+  { q: "13. Choose: My brother ___ his friend at the park.", o: "A) meet  B) met  C) meets  D) meeting", a: "B) met", w: "الماضي من meet هو met." },
+  { q: "14. Choose: He ___ math last night.", o: "A) studyed  B) studied  C) studies  D) study", a: "B) studied", w: "نحوّل y إلى i ثم نضيف ed." },
+  { q: "15. Choose: We traveled to Riyadh last ___.", o: "A) tomorrow  B) next week  C) month  D) tonight", a: "C) month", w: "last month تعني الشهر الماضي." },
+  { q: "16. Choose: I ___ photos of the sunset yesterday.", o: "A) take  B) took  C) takes  D) taking", a: "B) took", w: "الماضي من take هو took." },
+  { q: "17. Fix: She didn't went to school yesterday.", o: "صحح الخطأ", a: "She didn't go to school yesterday.", w: "بعد didn't يعود الفعل للمصدر المجرد." },
+  { q: "18. Fix: Did you played football last Friday?", o: "صحح الخطأ", a: "Did you play football last Friday?", w: "بعد Did يعود الفعل للمصدر المجرد." },
+  { q: "19. Fix: He buyed a book two days ago.", o: "صحح الخطأ", a: "He bought a book two days ago.", w: "buy فعل غير منتظم، ماضيه bought." },
+  { q: "20. Reorder: did / What / last week / do / you / ?", o: "رتب الكلمات", a: "What did you do last week?", w: "أداة استفهام + did + فاعل + فعل مجرد + زمن." }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function stripHtml(s) { return String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function renderExamples(id, list) {
+  document.getElementById(id).innerHTML = list.map(e => `
+    <div class="ex-row">
+      <div class="ex-text"><div class="ex-en">${e.en}</div><div class="ex-ar">${e.ar}</div></div>
+      <button class="btn-play" onclick='speak(${JSON.stringify(e.en)}, 0.95)'>🔊 استماع</button>
+    </div>
+  `).join("");
+}
+renderExamples("exGroup1", ex1);
+renderExamples("exGroup2", ex2);
+renderExamples("exGroup3", ex3);
+
+document.getElementById("practiceList").innerHTML = questions.map((item, i) => `
+  <div class="q-card">
+    <div class="q-en">${item.q}</div>
+    <div class="q-opts">${item.o}</div>
+    <div class="q-actions">
+      <button class="btn-reveal" onclick="document.getElementById('ans${i}').classList.toggle('show')">إظهار الإجابة</button>
+      <button class="btn-play" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*(Choose|Fix|Reorder):\s*/i,"").replace(/___/g,"blank"))}, 0.95)'>🔊 نطق</button>
+    </div>
+    <div class="ans-box" id="ans${i}">الإجابة: <span class="ans-en">${item.a}</span> — ${item.w}</div>
+  </div>
+`).join("");
+
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

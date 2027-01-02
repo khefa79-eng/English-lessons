@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Super Goal 1 — Unit 5: Families, Families (Final Exam Model - 40 Marks)</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #132238; --muted: #52627a;
+    --primary: #0f4c81; --primary-2: #1d70b8; --accent: #b91c1c;
+    --border: #d7e2f0; --soft: #eef4fb;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.65;
+  }
+  .watermark-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.075;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='260'%3E%3Ctext x='18' y='140' transform='rotate(-24 220 130)' fill='%230f4c81' font-family='Arial,sans-serif' font-size='18' font-weight='700'%3EMrs. Kheffa El-Etriby %E2%80%A2 Online English Teacher %E2%80%A2 01090570624%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 16px 14px 56px; position: relative; z-index: 1; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; border-radius: 16px; padding: 18px 22px;
+    box-shadow: 0 8px 24px rgba(15,76,129,0.18);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .brand-header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+  .brand-header p { margin: 4px 0 0; font-size: 14px; opacity: 0.94; }
+  .brand-badge {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5;
+  }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 100; margin-top: 12px;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(6px);
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  }
+  #word-banner {
+    font-size: 14px; font-weight: 700; color: var(--primary);
+    background: var(--soft); padding: 6px 12px; border-radius: 9px; min-height: 34px;
+    display: flex; align-items: center;
+  }
+  .btn {
+    border: 0; border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 700;
+    cursor: pointer; min-height: 42px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-secondary { background: var(--soft); color: var(--primary); border: 1px solid #bdd1ea; }
+  .btn-reveal { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; font-size: 13px; min-height: 38px; padding: 6px 12px; margin-top: 8px; }
+  .btn-audio { background: #ecfdf5; color: #166534; border: 1px solid #86efac; font-size: 12px; min-height: 34px; padding: 4px 10px; }
+  .section-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin-top: 16px; box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 2px solid var(--soft); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .section-title { margin: 0; color: var(--accent); font-size: 18px; font-weight: 800; }
+  .marks-pill {
+    background: var(--soft); color: var(--primary); font-weight: 800;
+    padding: 4px 12px; border-radius: 999px; font-size: 13px;
+  }
+  .word-bank {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px;
+    padding: 10px; background: #f8fbff; border: 1px dashed var(--primary-2); border-radius: 10px;
+  }
+  .word-chip {
+    background: #fff; border: 1px solid #93c5fd; color: var(--primary);
+    font-weight: 700; padding: 5px 12px; border-radius: 999px; font-size: 14px;
+  }
+  .passage-box {
+    background: #f8fafc; border-left: 4px solid var(--primary);
+    border-radius: 10px; padding: 14px; margin-bottom: 14px; font-size: 16px;
+  }
+  .w-tok { cursor: pointer; border-radius: 4px; padding: 1px 2px; }
+  .w-tok:hover { background: #fef08a; }
+  .q-item {
+    border: 1px solid #e6edf5; border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 12px; background: #fcfdff;
+  }
+  .q-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .q-text { font-weight: 700; color: var(--ink); font-size: 15px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
+  .opt-box {
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px;
+    background: #fff; color: #1d4ed8; font-weight: 600; font-size: 14px;
+  }
+  .answer-box {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+    background: #f0fdf4; border: 1px solid #86efac; color: #14532d; font-size: 14px;
+  }
+  .answer-box.open { display: block; }
+  .pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .pic-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    text-align: center; background: #fff;
+  }
+  .pic-emoji { font-size: 38px; line-height: 1.2; margin-bottom: 6px; }
+  table.class-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  table.class-tbl th, table.class-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+  table.class-tbl th { background: var(--soft); color: var(--primary); font-weight: 800; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+  .brand-footer {
+    margin-top: 26px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 18px; text-align: center;
+    font-size: 13px; color: var(--muted); font-weight: 700;
+  }
+  @media print {
+    .sticky-bar, .btn, .watermark-overlay { display: none !important; }
+    body { background: #fff; }
+    .section-card { break-inside: avoid; }
+    .answer-box { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="watermark-overlay" aria-hidden="true"></div>
+<div class="container">
+  <header class="brand-header">
+    <div>
+      <h1>Super Goal 1 — Unit 5: Families, Families</h1>
+      <p>1st Intermediate Grade • First Term Final Exam Model (40 Marks) • Revision Bank</p>
+    </div>
+    <div class="brand-badge">
+      <strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي)<br />
+      <strong>Title:</strong> Online English Teacher | <strong>Phone:</strong> 01090570624
+    </div>
+  </header>
+
+  <div class="sticky-bar">
+    <div id="word-banner" dir="rtl">اضغط على أي كلمة في قطعة القراءة لسماع نطقها (en-US) ومعرفة معناها بالعربية</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <span id="voice-status" style="font-size:12px;font-weight:700;color:var(--muted);">Voice: en-US</span>
+      <button type="button" class="btn btn-primary" id="show-all-btn">إظهار كل الإجابات</button>
+      <button type="button" class="btn btn-secondary" id="hide-all-btn">إخفاء كل الإجابات</button>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">I. Guided Composition</h2>
+      <span class="marks-pill">8 Marks</span>
+    </div>
+    <p style="margin:0 0 8px;font-weight:700;">Use the following word bank to write a paragraph about <span style="color:var(--primary);">My Family</span>:</p>
+    <div class="word-bank">
+      <span class="word-chip">family</span><span class="word-chip">father</span><span class="word-chip">mother</span>
+      <span class="word-chip">brothers</span><span class="word-chip">sister</span><span class="word-chip">live</span><span class="word-chip">love</span>
+    </div>
+    <button type="button" class="btn btn-reveal" data-toggle="ans-comp">إظهار الإجابة</button>
+    <div class="answer-box" id="ans-comp">
+      I have a big and happy family. I live with my father, my mother, two brothers, and one sister. My father is a doctor, and my mother is a teacher. On Fridays, we visit our grandparents and eat lunch together. I love my family very much.
+    </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">II. Reading Comprehension</h2>
+      <span class="marks-pill">9 Marks</span>
+    </div>
+    <div class="passage-box" id="reading-passage">My name is Tariq. I have a big family. I live with my father, my mother, two brothers, and one sister. We live in a comfortable house in Dammam. My father is a doctor, and my mother is a teacher. My older brother, Khalid, has a blue car, and he drives to university every morning. My sister, Lina, is ten years old, and she loves reading and drawing. On Fridays, my grandparents, uncles, aunts, and cousins visit us, and we have a big lunch together.</div>
+    <button type="button" class="btn btn-audio" style="margin-bottom:14px;" data-speak="My name is Tariq. I have a big family. I live with my father, my mother, two brothers, and one sister. We live in a comfortable house in Dammam. My father is a doctor, and my mother is a teacher. My older brother, Khalid, has a blue car, and he drives to university every morning. My sister, Lina, is ten years old, and she loves reading and drawing. On Fridays, my grandparents, uncles, aunts, and cousins visit us, and we have a big lunch together.">Listen to Passage</button>
+
+    <h3 style="margin:8px 0;color:var(--primary);font-size:15px;">A- Choose the correct answer:</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- This text is about:</span>
+            <button type="button" class="btn btn-audio" data-speak="1- This text is about:">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Tariq's school</div><div class="opt-box">b- Tariq's family</div><div class="opt-box">c- Tariq's city</div><div class="opt-box">d- Tariq's pet</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm0">إظهار الإجابة</button>
+          <div class="answer-box" id="rm0"><strong>b- Tariq's family</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- How many brothers does Tariq have?</span>
+            <button type="button" class="btn btn-audio" data-speak="2- How many brothers does Tariq have?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- One</div><div class="opt-box">b- Two</div><div class="opt-box">c- Three</div><div class="opt-box">d- Four</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm1">إظهار الإجابة</button>
+          <div class="answer-box" id="rm1"><strong>b- Two</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- What is Tariq's father's job?</span>
+            <button type="button" class="btn btn-audio" data-speak="3- What is Tariq's father's job?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Teacher</div><div class="opt-box">b- Engineer</div><div class="opt-box">c- Doctor</div><div class="opt-box">d- Pilot</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm2">إظهار الإجابة</button>
+          <div class="answer-box" id="rm2"><strong>c- Doctor</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- Khalid drives to ____ every morning.</span>
+            <button type="button" class="btn btn-audio" data-speak="4- Khalid drives to ____ every morning.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- school</div><div class="opt-box">b- work</div><div class="opt-box">c- university</div><div class="opt-box">d- hospital</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm3">إظهار الإجابة</button>
+          <div class="answer-box" id="rm3"><strong>c- university</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">5- When do Tariq's cousins visit them?</span>
+            <button type="button" class="btn btn-audio" data-speak="5- When do Tariq's cousins visit them?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- On Mondays</div><div class="opt-box">b- On Wednesdays</div><div class="opt-box">c- On Fridays</div><div class="opt-box">d- Every day</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm4">إظهار الإجابة</button>
+          <div class="answer-box" id="rm4"><strong>c- On Fridays</strong></div>
+        </div>
+
+    <h3 style="margin:14px 0 8px;color:var(--primary);font-size:15px;">B- Check (T) or (F):</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- Tariq has a small family.</span>
+            <button type="button" class="btn btn-audio" data-speak="1- Tariq has a small family.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt0">إظهار الإجابة</button>
+          <div class="answer-box" id="rt0"><strong>False (F) — He has a big family.</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- Tariq's mother is a teacher.</span>
+            <button type="button" class="btn btn-audio" data-speak="2- Tariq's mother is a teacher.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt1">إظهار الإجابة</button>
+          <div class="answer-box" id="rt1"><strong>True (T)</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- Khalid has a red car.</span>
+            <button type="button" class="btn btn-audio" data-speak="3- Khalid has a red car.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt2">إظهار الإجابة</button>
+          <div class="answer-box" id="rt2"><strong>False (F) — He has a blue car.</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- Lina loves reading and drawing.</span>
+            <button type="button" class="btn btn-audio" data-speak="4- Lina loves reading and drawing.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt3">إظهار الإجابة</button>
+          <div class="answer-box" id="rt3"><strong>True (T)</strong></div>
+        </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">III. Grammar</h2>
+      <span class="marks-pill">9 Marks</span>
+    </div>
+    <h3 style="margin:0 0 8px;color:var(--primary);font-size:15px;">A- Choose the correct answer (10 Items):</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- ____ you have any brothers or sisters?</span>
+            <button type="button" class="btn btn-audio" data-speak="1- ____ you have any brothers or sisters?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Do</div><div class="opt-box">b- Does</div><div class="opt-box">c- Is</div><div class="opt-box">d- Are</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm0">إظهار الإجابة</button>
+          <div class="answer-box" id="gm0"><strong>a- Do</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- She ____ a big family.</span>
+            <button type="button" class="btn btn-audio" data-speak="2- She ____ a big family.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- have</div><div class="opt-box">b- has</div><div class="opt-box">c- having</div><div class="opt-box">d- are</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm1">إظهار الإجابة</button>
+          <div class="answer-box" id="gm1"><strong>b- has</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- I don't ____ a car.</span>
+            <button type="button" class="btn btn-audio" data-speak="3- I don't ____ a car.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- has</div><div class="opt-box">b- have</div><div class="opt-box">c- had</div><div class="opt-box">d- having</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm2">إظهار الإجابة</button>
+          <div class="answer-box" id="gm2"><strong>b- have</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- ____ does your uncle live?</span>
+            <button type="button" class="btn btn-audio" data-speak="4- ____ does your uncle live?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Who</div><div class="opt-box">b- Where</div><div class="opt-box">c- What</div><div class="opt-box">d- How many</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm3">إظهار الإجابة</button>
+          <div class="answer-box" id="gm3"><strong>b- Where</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">5- How ____ cousins do you have?</span>
+            <button type="button" class="btn btn-audio" data-speak="5- How ____ cousins do you have?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- much</div><div class="opt-box">b- many</div><div class="opt-box">c- old</div><div class="opt-box">d- tall</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm4">إظهار الإجابة</button>
+          <div class="answer-box" id="gm4"><strong>b- many</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">6- He doesn't ____ any pets.</span>
+            <button type="button" class="btn btn-audio" data-speak="6- He doesn't ____ any pets.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- has</div><div class="opt-box">b- have</div><div class="opt-box">c- is</div><div class="opt-box">d- are</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm5">إظهار الإجابة</button>
+          <div class="answer-box" id="gm5"><strong>b- have</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">7- That is my ____ house.</span>
+            <button type="button" class="btn btn-audio" data-speak="7- That is my ____ house.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- grandparents</div><div class="opt-box">b- grandparents'</div><div class="opt-box">c- grandparent</div><div class="opt-box">d- grandparents's</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm6">إظهار الإجابة</button>
+          <div class="answer-box" id="gm6"><strong>b- grandparents'</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">8- This is ____ umbrella.</span>
+            <button type="button" class="btn btn-audio" data-speak="8- This is ____ umbrella.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- a</div><div class="opt-box">b- an</div><div class="opt-box">c- any</div><div class="opt-box">d- two</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm7">إظهار الإجابة</button>
+          <div class="answer-box" id="gm7"><strong>b- an</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">9- We have ____ apples in the kitchen.</span>
+            <button type="button" class="btn btn-audio" data-speak="9- We have ____ apples in the kitchen.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- a</div><div class="opt-box">b- an</div><div class="opt-box">c- some</div><div class="opt-box">d- any</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm8">إظهار الإجابة</button>
+          <div class="answer-box" id="gm8"><strong>c- some</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">10- Do you have ____ money?</span>
+            <button type="button" class="btn btn-audio" data-speak="10- Do you have ____ money?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- some</div><div class="opt-box">b- any</div><div class="opt-box">c- a</div><div class="opt-box">d- an</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm9">إظهار الإجابة</button>
+          <div class="answer-box" id="gm9"><strong>b- any</strong></div>
+        </div>
+
+    <h3 style="margin:14px 0 8px;color:var(--primary);font-size:15px;">B- Do as shown between brackets (4 Items):</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- I have two sisters. (Change into negative)</span>
+            <button type="button" class="btn btn-audio" data-speak="1- I have two sisters. (Change into negative)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd0">إظهار الإجابة</button>
+          <div class="answer-box" id="gd0"><strong>I do not (don't) have two sisters.</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- She has a cat. (Make a Yes/No question)</span>
+            <button type="button" class="btn btn-audio" data-speak="2- She has a cat. (Make a Yes/No question)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd1">إظهار الإجابة</button>
+          <div class="answer-box" id="gd1"><strong>Does she have a cat?</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- do / How many / have / you / brothers / ? (Order the words)</span>
+            <button type="button" class="btn btn-audio" data-speak="3- do / How many / have / you / brothers / ? (Order the words)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd2">إظهار الإجابة</button>
+          <div class="answer-box" id="gd2"><strong>How many brothers do you have?</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- This is my brother car. (Correct the mistake)</span>
+            <button type="button" class="btn btn-audio" data-speak="4- This is my brother car. (Correct the mistake)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd3">إظهار الإجابة</button>
+          <div class="answer-box" id="gd3"><strong>This is my brother's car.</strong></div>
+        </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">IV. Vocabulary</h2>
+      <span class="marks-pill">9 Marks</span>
+    </div>
+    <h3 style="margin:0 0 8px;color:var(--primary);font-size:15px;">A- Write the words under the pictures:</h3>
+    <div class="word-bank">
+      <span class="word-chip">family</span><span class="word-chip">doctor</span><span class="word-chip">teacher</span>
+      <span class="word-chip">house</span><span class="word-chip">car</span><span class="word-chip">reading</span>
+    </div>
+    <div class="pic-grid"><div class="pic-card">
+      <div class="pic-emoji">👨‍👩‍👧‍👦</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp0">إظهار الإجابة</button>
+      <div class="answer-box" id="vp0"><strong>family</strong> <button type="button" class="btn btn-audio" data-speak="family">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">👨‍⚕️</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp1">إظهار الإجابة</button>
+      <div class="answer-box" id="vp1"><strong>doctor</strong> <button type="button" class="btn btn-audio" data-speak="doctor">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">👩‍🏫</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp2">إظهار الإجابة</button>
+      <div class="answer-box" id="vp2"><strong>teacher</strong> <button type="button" class="btn btn-audio" data-speak="teacher">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">🏠</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp3">إظهار الإجابة</button>
+      <div class="answer-box" id="vp3"><strong>house</strong> <button type="button" class="btn btn-audio" data-speak="house">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">🚗</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp4">إظهار الإجابة</button>
+      <div class="answer-box" id="vp4"><strong>car</strong> <button type="button" class="btn btn-audio" data-speak="car">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">📖</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp5">إظهار الإجابة</button>
+      <div class="answer-box" id="vp5"><strong>reading</strong> <button type="button" class="btn btn-audio" data-speak="reading">Listen</button></div>
+    </div></div>
+
+    <h3 style="margin:16px 0 8px;color:var(--primary);font-size:15px;">B- Classify the words:</h3>
+    <div class="word-bank">
+      <span class="word-chip">father</span><span class="word-chip">doctor</span><span class="word-chip">house</span>
+      <span class="word-chip">uncle</span><span class="word-chip">teacher</span><span class="word-chip">university</span>
+    </div>
+    <table class="class-tbl">
+      <thead><tr><th>Family</th><th>Jobs</th><th>Places</th></tr></thead>
+      <tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody>
+    </table>
+    <button type="button" class="btn btn-reveal" data-toggle="ans-class">إظهار الإجابة</button>
+    <div class="answer-box" id="ans-class">
+      <strong>Family:</strong> father, uncle &nbsp;|&nbsp; <strong>Jobs:</strong> doctor, teacher &nbsp;|&nbsp; <strong>Places:</strong> house, university
+    </div>
+
+    <h3 style="margin:16px 0 8px;color:var(--primary);font-size:15px;">C- Choose the correct answer to fill in the blank:</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- Your father's brother is your ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="1- Your father's brother is your ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- cousin</div><div class="opt-box">b- uncle</div><div class="opt-box">c- grandfather</div><div class="opt-box">d- nephew</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm0">إظهار الإجابة</button>
+          <div class="answer-box" id="vm0"><strong>b- uncle</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- Your mother and father are your ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="2- Your mother and father are your ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- parents</div><div class="opt-box">b- brothers</div><div class="opt-box">c- sisters</div><div class="opt-box">d- friends</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm1">إظهار الإجابة</button>
+          <div class="answer-box" id="vm1"><strong>a- parents</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- Your aunt's son is your ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="3- Your aunt's son is your ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- uncle</div><div class="opt-box">b- grandfather</div><div class="opt-box">c- cousin</div><div class="opt-box">d- brother</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm2">إظهار الإجابة</button>
+          <div class="answer-box" id="vm2"><strong>c- cousin</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- Your mother's mother is your ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="4- Your mother's mother is your ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- aunt</div><div class="opt-box">b- sister</div><div class="opt-box">c- grandmother</div><div class="opt-box">d- cousin</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm3">إظهار الإجابة</button>
+          <div class="answer-box" id="vm3"><strong>c- grandmother</strong></div>
+        </div>
+
+    <h3 style="margin:16px 0 8px;color:var(--primary);font-size:15px;">D- Circle the odd word:</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- Family members: father - mother - uncle - hospital</span>
+            <button type="button" class="btn btn-audio" data-speak="1- Family members: father - mother - uncle - hospital">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="vo0">إظهار الإجابة</button>
+          <div class="answer-box" id="vo0"><strong>hospital (it is a place)</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- Jobs: doctor - teacher - pilot - Friday</span>
+            <button type="button" class="btn btn-audio" data-speak="2- Jobs: doctor - teacher - pilot - Friday">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="vo1">إظهار الإجابة</button>
+          <div class="answer-box" id="vo1"><strong>Friday (it is a day of the week)</strong></div>
+        </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">V. Orthography — Complete the missing letters</h2>
+      <span class="marks-pill">5 Marks</span>
+    </div>
+    <div class="grid-2">
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- fa_her (t)</span>
+            <button type="button" class="btn btn-audio" data-speak="father">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or0">إظهار الإجابة</button>
+          <div class="answer-box" id="or0"><strong>t — father</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- mo_her (t)</span>
+            <button type="button" class="btn btn-audio" data-speak="mother">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or1">إظهار الإجابة</button>
+          <div class="answer-box" id="or1"><strong>t — mother</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- bro_her (t)</span>
+            <button type="button" class="btn btn-audio" data-speak="brother">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or2">إظهار الإجابة</button>
+          <div class="answer-box" id="or2"><strong>t — brother</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- sis_er (t)</span>
+            <button type="button" class="btn btn-audio" data-speak="sister">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or3">إظهار الإجابة</button>
+          <div class="answer-box" id="or3"><strong>t — sister</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">5- un_le (c)</span>
+            <button type="button" class="btn btn-audio" data-speak="uncle">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or4">إظهار الإجابة</button>
+          <div class="answer-box" id="or4"><strong>c — uncle</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">6- au_t (n)</span>
+            <button type="button" class="btn btn-audio" data-speak="aunt">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or5">إظهار الإجابة</button>
+          <div class="answer-box" id="or5"><strong>n — aunt</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">7- cou_in (s)</span>
+            <button type="button" class="btn btn-audio" data-speak="cousin">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or6">إظهار الإجابة</button>
+          <div class="answer-box" id="or6"><strong>s — cousin</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">8- par_nts (e)</span>
+            <button type="button" class="btn btn-audio" data-speak="parents">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or7">إظهار الإجابة</button>
+          <div class="answer-box" id="or7"><strong>e — parents</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">9- doc_or (t)</span>
+            <button type="button" class="btn btn-audio" data-speak="doctor">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or8">إظهار الإجابة</button>
+          <div class="answer-box" id="or8"><strong>t — doctor</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">10- tea_her (c)</span>
+            <button type="button" class="btn btn-audio" data-speak="teacher">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or9">إظهار الإجابة</button>
+          <div class="answer-box" id="or9"><strong>c — teacher</strong></div>
+        </div></div>
+  </section>
+
+  <footer class="brand-footer">
+    Name: Mrs. Kheffa El-Etriby (أ. خفه الاتربي) &nbsp;|&nbsp; Title: Online English Teacher &nbsp;|&nbsp; Phone: 01090570624
+  </footer>
+</div>
+
+<script>
+const synth = window.speechSynthesis || null;
+let bestVoice = null;
+function pickBestVoice() {
+  if (!synth) return null;
+  const voices = synth.getVoices() || [];
+  const prefs = ["Natural", "Online", "Google US English", "Samantha", "Ava", "Aria", "Jenny", "Microsoft Zira", "Alex"];
+  for (const p of prefs) {
+    const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith("en-us") && x.name.includes(p));
+    if (v) return v;
+  }
+  return voices.find(x => x.lang && x.lang.toLowerCase().startsWith("en-us")) || voices.find(x => x.lang && x.lang.toLowerCase().startsWith("en")) || null;
+}
+function refreshVoice() {
+  bestVoice = pickBestVoice();
+  const el = document.getElementById("voice-status");
+  if (el) el.textContent = bestVoice ? ("Voice: " + bestVoice.name) : "Voice: en-US";
+}
+if (synth) { refreshVoice(); synth.onvoiceschanged = refreshVoice; }
+function speakPlain(text, rate = 0.92) {
+  if (!synth) return;
+  const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  if (!clean) return;
+  try { synth.cancel(); if (synth.resume) synth.resume(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "en-US";
+  if (bestVoice) u.voice = bestVoice;
+  u.rate = rate; u.pitch = 1.0; u.volume = 1.0;
+  synth.speak(u);
+}
+document.addEventListener("click", (e) => {
+  const aBtn = e.target.closest("[data-speak]");
+  if (aBtn) speakPlain(aBtn.getAttribute("data-speak"), 0.94);
+  const tBtn = e.target.closest("[data-toggle]");
+  if (tBtn) {
+    const box = document.getElementById(tBtn.getAttribute("data-toggle"));
+    if (box) box.classList.toggle("open");
+  }
+});
+document.getElementById("show-all-btn").addEventListener("click", () => {
+  document.querySelectorAll(".answer-box").forEach(b => b.classList.add("open"));
+});
+document.getElementById("hide-all-btn").addEventListener("click", () => {
+  document.querySelectorAll(".answer-box").forEach(b => b.classList.remove("open"));
+});
+
+const dict = {
+  my:"لي", name:"اسم", is:"يكون", tariq:"طارق", i:"أنا", have:"لدي / أملك", a:"أداة نكرة",
+  big:"كبير", family:"عائلة", live:"أعيش", with:"مع", father:"أب", mother:"أم",
+  two:"اثنان", brothers:"إخوة", and:"و", one:"واحد", sister:"أخت", we:"نحن",
+  in:"في", comfortable:"مريح", house:"منزل", dammam:"الدمام", doctor:"طبيب",
+  teacher:"معلمة", older:"أكبر سناً", brother:"أخ", khalid:"خالد", has:"يملك",
+  blue:"أزرق", car:"سيارة", he:"هو", drives:"يقود", to:"إلى", university:"جامعة",
+  every:"كل", morning:"صباح", lina:"لينا", ten:"عشرة", years:"سنوات", old:"عمر",
+  she:"هي", loves:"تحب", reading:"القراءة", drawing:"الرسم", on:"في",
+  fridays:"أيام الجمعة", grandparents:"الأجداد", uncles:"الأعمام/الأخوال",
+  aunts:"العمات/الخالات", cousins:"أبناء العم/الخال", visit:"يزورون", us:"نا (لنا)",
+  lunch:"الغداء", together:"معاً"
+};
+const pEl = document.getElementById("reading-passage");
+if (pEl) {
+  const raw = pEl.textContent.trim();
+  pEl.textContent = "";
+  raw.split(" ").forEach((tok) => {
+    const clean = tok.toLowerCase().replace(/[^a-z]/g, "");
+    const span = document.createElement("span");
+    span.className = "w-tok";
+    span.textContent = tok + " ";
+    span.addEventListener("click", () => {
+      speakPlain(tok.replace(/[^a-zA-Z']/g, ""), 0.9);
+      const ar = dict[clean] || "كلمة إنجليزية";
+      document.getElementById("word-banner").textContent = tok.replace(/[.,:]/g, "") + " — " + ar;
+    });
+    pEl.appendChild(span);
+  });
+}
+</script>
+</body>
+</html>

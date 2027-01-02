@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Super Goal 1 — Unit 3: What's That? (Final Exam Model - 40 Marks)</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #132238; --muted: #52627a;
+    --primary: #0f4c81; --primary-2: #1d70b8; --accent: #b91c1c;
+    --border: #d7e2f0; --soft: #eef4fb;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.65;
+  }
+  .watermark-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.075;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='260'%3E%3Ctext x='18' y='140' transform='rotate(-24 220 130)' fill='%230f4c81' font-family='Arial,sans-serif' font-size='18' font-weight='700'%3EMrs. Kheffa El-Etriby %E2%80%A2 Online English Teacher %E2%80%A2 01090570624%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 16px 14px 56px; position: relative; z-index: 1; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; border-radius: 16px; padding: 18px 22px;
+    box-shadow: 0 8px 24px rgba(15,76,129,0.18);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .brand-header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+  .brand-header p { margin: 4px 0 0; font-size: 14px; opacity: 0.94; }
+  .brand-badge {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5;
+  }
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 100; margin-top: 12px;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(6px);
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  }
+  #word-banner {
+    font-size: 14px; font-weight: 700; color: var(--primary);
+    background: var(--soft); padding: 6px 12px; border-radius: 9px; min-height: 34px;
+    display: flex; align-items: center;
+  }
+  .btn {
+    border: 0; border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 700;
+    cursor: pointer; min-height: 42px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-secondary { background: var(--soft); color: var(--primary); border: 1px solid #bdd1ea; }
+  .btn-reveal { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; font-size: 13px; min-height: 38px; padding: 6px 12px; margin-top: 8px; }
+  .btn-audio { background: #ecfdf5; color: #166534; border: 1px solid #86efac; font-size: 12px; min-height: 34px; padding: 4px 10px; }
+  .section-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin-top: 16px; box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 2px solid var(--soft); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .section-title { margin: 0; color: var(--accent); font-size: 18px; font-weight: 800; }
+  .marks-pill {
+    background: var(--soft); color: var(--primary); font-weight: 800;
+    padding: 4px 12px; border-radius: 999px; font-size: 13px;
+  }
+  .word-bank {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px;
+    padding: 10px; background: #f8fbff; border: 1px dashed var(--primary-2); border-radius: 10px;
+  }
+  .word-chip {
+    background: #fff; border: 1px solid #93c5fd; color: var(--primary);
+    font-weight: 700; padding: 5px 12px; border-radius: 999px; font-size: 14px;
+  }
+  .passage-box {
+    background: #f8fafc; border-left: 4px solid var(--primary);
+    border-radius: 10px; padding: 14px; margin-bottom: 14px; font-size: 16px;
+  }
+  .w-tok { cursor: pointer; border-radius: 4px; padding: 1px 2px; }
+  .w-tok:hover { background: #fef08a; }
+  .q-item {
+    border: 1px solid #e6edf5; border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 12px; background: #fcfdff;
+  }
+  .q-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .q-text { font-weight: 700; color: var(--ink); font-size: 15px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
+  .opt-box {
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px;
+    background: #fff; color: #1d4ed8; font-weight: 600; font-size: 14px;
+  }
+  .answer-box {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+    background: #f0fdf4; border: 1px solid #86efac; color: #14532d; font-size: 14px;
+  }
+  .answer-box.open { display: block; }
+  .pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .pic-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    text-align: center; background: #fff;
+  }
+  .pic-emoji { font-size: 38px; line-height: 1.2; margin-bottom: 6px; }
+  table.class-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  table.class-tbl th, table.class-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+  table.class-tbl th { background: var(--soft); color: var(--primary); font-weight: 800; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+  .brand-footer {
+    margin-top: 26px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 18px; text-align: center;
+    font-size: 13px; color: var(--muted); font-weight: 700;
+  }
+  @media print {
+    .sticky-bar, .btn, .watermark-overlay { display: none !important; }
+    body { background: #fff; }
+    .section-card { break-inside: avoid; }
+    .answer-box { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="watermark-overlay" aria-hidden="true"></div>
+<div class="container">
+  <header class="brand-header">
+    <div>
+      <h1>Super Goal 1 — Unit 3: What's That?</h1>
+      <p>1st Intermediate Grade • First Term Final Exam Model (40 Marks) • Revision Bank</p>
+    </div>
+    <div class="brand-badge">
+      <strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي)<br />
+      <strong>Title:</strong> Online English Teacher | <strong>Phone:</strong> 01090570624
+    </div>
+  </header>
+
+  <div class="sticky-bar">
+    <div id="word-banner" dir="rtl">اضغط على أي كلمة في قطعة القراءة لسماع نطقها (en-US) ومعرفة معناها بالعربية</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <span id="voice-status" style="font-size:12px;font-weight:700;color:var(--muted);">Voice: en-US</span>
+      <button type="button" class="btn btn-primary" id="show-all-btn">إظهار كل الإجابات</button>
+      <button type="button" class="btn btn-secondary" id="hide-all-btn">إخفاء كل الإجابات</button>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">I. Guided Composition</h2>
+      <span class="marks-pill">8 Marks</span>
+    </div>
+    <p style="margin:0 0 8px;font-weight:700;">Use the following word bank to write a paragraph about <span style="color:var(--primary);">My Favorite Things</span>:</p>
+    <div class="word-bank">
+      <span class="word-chip">laptop</span><span class="word-chip">backpack</span><span class="word-chip">camera</span>
+      <span class="word-chip">bike</span><span class="word-chip">blue</span><span class="word-chip">favorite</span><span class="word-chip">use</span>
+    </div>
+    <button type="button" class="btn btn-reveal" data-toggle="ans-comp">إظهار الإجابة</button>
+    <div class="answer-box" id="ans-comp">
+      I have many nice things. My favorite thing is my new laptop. I use it for school and reading. I also have a blue backpack for my books. I have a camera to take photos, and a cool bike for the weekend.
+    </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">II. Reading Comprehension</h2>
+      <span class="marks-pill">9 Marks</span>
+    </div>
+    <div class="passage-box" id="reading-passage">My name is Sara. I am thirteen years old. I am from Saudi Arabia, and I live in Jeddah. I have a small family: my father, my mother, my brother Fahad, and my sister Maha. My favorite thing is my new laptop. I use it for school and reading. My brother has a cool bike, and my sister has a cute cat. I also like my blue backpack because I carry my books and notebooks in it. On weekends, we visit our grandparents and eat lunch together.</div>
+    <button type="button" class="btn btn-audio" style="margin-bottom:14px;" data-speak="My name is Sara. I am thirteen years old. I am from Saudi Arabia, and I live in Jeddah. I have a small family: my father, my mother, my brother Fahad, and my sister Maha. My favorite thing is my new laptop. I use it for school and reading. My brother has a cool bike, and my sister has a cute cat. I also like my blue backpack because I carry my books and notebooks in it. On weekends, we visit our grandparents and eat lunch together.">Listen to Passage</button>
+
+    <h3 style="margin:8px 0;color:var(--primary);font-size:15px;">A- Choose the correct answer:</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- This text is about:</span>
+            <button type="button" class="btn btn-audio" data-speak="1- This text is about:">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Sara's school</div><div class="opt-box">b- Sara's family & things</div><div class="opt-box">c- Sara's city</div><div class="opt-box">d- Sara's pet</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm0">إظهار الإجابة</button>
+          <div class="answer-box" id="rm0"><strong>b- Sara's family & things</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- Sara is ____ years old.</span>
+            <button type="button" class="btn btn-audio" data-speak="2- Sara is ____ years old.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- 11</div><div class="opt-box">b- 12</div><div class="opt-box">c- 13</div><div class="opt-box">d- 14</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm1">إظهار الإجابة</button>
+          <div class="answer-box" id="rm1"><strong>c- 13</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- Sara's favorite thing is her ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="3- Sara's favorite thing is her ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- bike</div><div class="opt-box">b- cat</div><div class="opt-box">c- backpack</div><div class="opt-box">d- laptop</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm2">إظهار الإجابة</button>
+          <div class="answer-box" id="rm2"><strong>d- laptop</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- Sara's brother has a cool ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="4- Sara's brother has a cool ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- bike</div><div class="opt-box">b- car</div><div class="opt-box">c- watch</div><div class="opt-box">d- camera</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm3">إظهار الإجابة</button>
+          <div class="answer-box" id="rm3"><strong>a- bike</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">5- What color is Sara's backpack?</span>
+            <button type="button" class="btn btn-audio" data-speak="5- What color is Sara's backpack?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Red</div><div class="opt-box">b- Green</div><div class="opt-box">c- Blue</div><div class="opt-box">d- Black</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="rm4">إظهار الإجابة</button>
+          <div class="answer-box" id="rm4"><strong>c- Blue</strong></div>
+        </div>
+
+    <h3 style="margin:14px 0 8px;color:var(--primary);font-size:15px;">B- Check (T) or (F):</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- Sara lives in Jeddah.</span>
+            <button type="button" class="btn btn-audio" data-speak="1- Sara lives in Jeddah.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt0">إظهار الإجابة</button>
+          <div class="answer-box" id="rt0"><strong>True (T)</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- Sara has a very big family.</span>
+            <button type="button" class="btn btn-audio" data-speak="2- Sara has a very big family.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt1">إظهار الإجابة</button>
+          <div class="answer-box" id="rt1"><strong>False (F) — She has a small family.</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- Sara's sister has a cute cat.</span>
+            <button type="button" class="btn btn-audio" data-speak="3- Sara's sister has a cute cat.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt2">إظهار الإجابة</button>
+          <div class="answer-box" id="rt2"><strong>True (T)</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- On weekends, they visit their grandparents.</span>
+            <button type="button" class="btn btn-audio" data-speak="4- On weekends, they visit their grandparents.">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="rt3">إظهار الإجابة</button>
+          <div class="answer-box" id="rt3"><strong>True (T)</strong></div>
+        </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">III. Grammar</h2>
+      <span class="marks-pill">9 Marks</span>
+    </div>
+    <h3 style="margin:0 0 8px;color:var(--primary);font-size:15px;">A- Choose the correct answer (10 Items):</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- What's ____? It's a calculator.</span>
+            <button type="button" class="btn btn-audio" data-speak="1- What's ____? It's a calculator.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- this</div><div class="opt-box">b- these</div><div class="opt-box">c- those</div><div class="opt-box">d- they</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm0">إظهار الإجابة</button>
+          <div class="answer-box" id="gm0"><strong>a- this</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- What are ____? They are keys.</span>
+            <button type="button" class="btn btn-audio" data-speak="2- What are ____? They are keys.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- this</div><div class="opt-box">b- that</div><div class="opt-box">c- these</div><div class="opt-box">d- it</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm1">إظهار الإجابة</button>
+          <div class="answer-box" id="gm1"><strong>c- these</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- ____ you have a bike?</span>
+            <button type="button" class="btn btn-audio" data-speak="3- ____ you have a bike?">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Do</div><div class="opt-box">b- Does</div><div class="opt-box">c- Is</div><div class="opt-box">d- Are</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm2">إظهار الإجابة</button>
+          <div class="answer-box" id="gm2"><strong>a- Do</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- She ____ a new smartphone.</span>
+            <button type="button" class="btn btn-audio" data-speak="4- She ____ a new smartphone.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- have</div><div class="opt-box">b- has</div><div class="opt-box">c- is</div><div class="opt-box">d- are</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm3">إظهار الإجابة</button>
+          <div class="answer-box" id="gm3"><strong>b- has</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">5- That is ____ umbrella.</span>
+            <button type="button" class="btn btn-audio" data-speak="5- That is ____ umbrella.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- a</div><div class="opt-box">b- an</div><div class="opt-box">c- the</div><div class="opt-box">d- are</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm4">إظهار الإجابة</button>
+          <div class="answer-box" id="gm4"><strong>b- an</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">6- He is from France. He is ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="6- He is from France. He is ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- French</div><div class="opt-box">b- Spain</div><div class="opt-box">c- Brazil</div><div class="opt-box">d- Japan</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm5">إظهار الإجابة</button>
+          <div class="answer-box" id="gm5"><strong>a- French</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">7- This is my brother. ____ name is Ali.</span>
+            <button type="button" class="btn btn-audio" data-speak="7- This is my brother. ____ name is Ali.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Her</div><div class="opt-box">b- His</div><div class="opt-box">c- My</div><div class="opt-box">d- Our</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm6">إظهار الإجابة</button>
+          <div class="answer-box" id="gm6"><strong>b- His</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">8- Look at ____ books over there on the desk.</span>
+            <button type="button" class="btn btn-audio" data-speak="8- Look at ____ books over there on the desk.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- this</div><div class="opt-box">b- that</div><div class="opt-box">c- those</div><div class="opt-box">d- it</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm7">إظهار الإجابة</button>
+          <div class="answer-box" id="gm7"><strong>c- those</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">9- We ____ a nice car.</span>
+            <button type="button" class="btn btn-audio" data-speak="9- We ____ a nice car.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- has</div><div class="opt-box">b- have</div><div class="opt-box">c- is</div><div class="opt-box">d- am</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm8">إظهار الإجابة</button>
+          <div class="answer-box" id="gm8"><strong>b- have</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">10- I don't ____ a camera.</span>
+            <button type="button" class="btn btn-audio" data-speak="10- I don't ____ a camera.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- has</div><div class="opt-box">b- have</div><div class="opt-box">c- having</div><div class="opt-box">d- had</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="gm9">إظهار الإجابة</button>
+          <div class="answer-box" id="gm9"><strong>b- have</strong></div>
+        </div>
+
+    <h3 style="margin:14px 0 8px;color:var(--primary);font-size:15px;">B- Do as shown between brackets (4 Items):</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- This is a watch. (Change to the plural)</span>
+            <button type="button" class="btn btn-audio" data-speak="1- This is a watch. (Change to the plural)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd0">إظهار الإجابة</button>
+          <div class="answer-box" id="gd0"><strong>These are watches.</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- I have a cat. (Change into negative)</span>
+            <button type="button" class="btn btn-audio" data-speak="2- I have a cat. (Change into negative)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd1">إظهار الإجابة</button>
+          <div class="answer-box" id="gd1"><strong>I do not have a cat. / I don't have a cat.</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- That is an orange. (Change to the plural)</span>
+            <button type="button" class="btn btn-audio" data-speak="3- That is an orange. (Change to the plural)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd2">إظهار الإجابة</button>
+          <div class="answer-box" id="gd2"><strong>Those are oranges.</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- Do / have / a / you / laptop / ? (Order the words)</span>
+            <button type="button" class="btn btn-audio" data-speak="4- Do / have / a / you / laptop / ? (Order the words)">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="gd3">إظهار الإجابة</button>
+          <div class="answer-box" id="gd3"><strong>Do you have a laptop?</strong></div>
+        </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">IV. Vocabulary</h2>
+      <span class="marks-pill">9 Marks</span>
+    </div>
+    <h3 style="margin:0 0 8px;color:var(--primary);font-size:15px;">A- Write the words under the pictures:</h3>
+    <div class="word-bank">
+      <span class="word-chip">laptop</span><span class="word-chip">camera</span><span class="word-chip">bicycle</span>
+      <span class="word-chip">backpack</span><span class="word-chip">keys</span><span class="word-chip">watch</span>
+    </div>
+    <div class="pic-grid"><div class="pic-card">
+      <div class="pic-emoji">💻</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp0">إظهار الإجابة</button>
+      <div class="answer-box" id="vp0"><strong>laptop</strong> <button type="button" class="btn btn-audio" data-speak="laptop">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">📷</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp1">إظهار الإجابة</button>
+      <div class="answer-box" id="vp1"><strong>camera</strong> <button type="button" class="btn btn-audio" data-speak="camera">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">🚲</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp2">إظهار الإجابة</button>
+      <div class="answer-box" id="vp2"><strong>bicycle</strong> <button type="button" class="btn btn-audio" data-speak="bicycle">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">🎒</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp3">إظهار الإجابة</button>
+      <div class="answer-box" id="vp3"><strong>backpack</strong> <button type="button" class="btn btn-audio" data-speak="backpack">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">🔑</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp4">إظهار الإجابة</button>
+      <div class="answer-box" id="vp4"><strong>keys</strong> <button type="button" class="btn btn-audio" data-speak="keys">Listen</button></div>
+    </div>
+<div class="pic-card">
+      <div class="pic-emoji">⌚</div>
+      <button type="button" class="btn btn-reveal" data-toggle="vp5">إظهار الإجابة</button>
+      <div class="answer-box" id="vp5"><strong>watch</strong> <button type="button" class="btn btn-audio" data-speak="watch">Listen</button></div>
+    </div></div>
+
+    <h3 style="margin:16px 0 8px;color:var(--primary);font-size:15px;">B- Classify the words:</h3>
+    <div class="word-bank">
+      <span class="word-chip">Saudi</span><span class="word-chip">laptop</span><span class="word-chip">father</span>
+      <span class="word-chip">camera</span><span class="word-chip">sister</span><span class="word-chip">French</span>
+    </div>
+    <table class="class-tbl">
+      <thead><tr><th>Family</th><th>Electronics</th><th>Nationalities</th></tr></thead>
+      <tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody>
+    </table>
+    <button type="button" class="btn btn-reveal" data-toggle="ans-class">إظهار الإجابة</button>
+    <div class="answer-box" id="ans-class">
+      <strong>Family:</strong> father, sister &nbsp;|&nbsp; <strong>Electronics:</strong> laptop, camera &nbsp;|&nbsp; <strong>Nationalities:</strong> Saudi, French
+    </div>
+
+    <h3 style="margin:16px 0 8px;color:var(--primary);font-size:15px;">C- Choose the correct answer to fill in the blank:</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- I use a ____ to take photos.</span>
+            <button type="button" class="btn btn-audio" data-speak="1- I use a ____ to take photos.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- calculator</div><div class="opt-box">b- camera</div><div class="opt-box">c- lamp</div><div class="opt-box">d- brush</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm0">إظهار الإجابة</button>
+          <div class="answer-box" id="vm0"><strong>b- camera</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- A person from Saudi Arabia is ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="2- A person from Saudi Arabia is ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- Saudi</div><div class="opt-box">b- Egyptian</div><div class="opt-box">c- French</div><div class="opt-box">d- Spanish</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm1">إظهار الإجابة</button>
+          <div class="answer-box" id="vm1"><strong>a- Saudi</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- I carry my school books in my ____.</span>
+            <button type="button" class="btn btn-audio" data-speak="3- I carry my school books in my ____.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- glasses</div><div class="opt-box">b- backpack</div><div class="opt-box">c- ring</div><div class="opt-box">d- radio</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm2">إظهار الإجابة</button>
+          <div class="answer-box" id="vm2"><strong>b- backpack</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- You use a ____ to open the door.</span>
+            <button type="button" class="btn btn-audio" data-speak="4- You use a ____ to open the door.">Listen</button>
+          </div>
+          <div class="opts"><div class="opt-box">a- key</div><div class="opt-box">b- ticket</div><div class="opt-box">c- comic</div><div class="opt-box">d- cap</div></div>
+          <button type="button" class="btn btn-reveal" data-toggle="vm3">إظهار الإجابة</button>
+          <div class="answer-box" id="vm3"><strong>a- key</strong></div>
+        </div>
+
+    <h3 style="margin:16px 0 8px;color:var(--primary);font-size:15px;">D- Circle the odd word:</h3>
+    
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- Electronics: laptop - camera - smartphone - banana</span>
+            <button type="button" class="btn btn-audio" data-speak="1- Electronics: laptop - camera - smartphone - banana">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="vo0">إظهار الإجابة</button>
+          <div class="answer-box" id="vo0"><strong>banana (it is a fruit)</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- School / Personal items: backpack - watch - keys - Riyadh</span>
+            <button type="button" class="btn btn-audio" data-speak="2- School / Personal items: backpack - watch - keys - Riyadh">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="vo1">إظهار الإجابة</button>
+          <div class="answer-box" id="vo1"><strong>Riyadh (it is a city)</strong></div>
+        </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-head">
+      <h2 class="section-title">V. Orthography — Complete the missing letters</h2>
+      <span class="marks-pill">5 Marks</span>
+    </div>
+    <div class="grid-2">
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">1- la_top (p)</span>
+            <button type="button" class="btn btn-audio" data-speak="laptop">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or0">إظهار الإجابة</button>
+          <div class="answer-box" id="or0"><strong>p — laptop</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">2- ca_era (m)</span>
+            <button type="button" class="btn btn-audio" data-speak="camera">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or1">إظهار الإجابة</button>
+          <div class="answer-box" id="or1"><strong>m — camera</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">3- wa_ch (t)</span>
+            <button type="button" class="btn btn-audio" data-speak="watch">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or2">إظهار الإجابة</button>
+          <div class="answer-box" id="or2"><strong>t — watch</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">4- back_ack (p)</span>
+            <button type="button" class="btn btn-audio" data-speak="backpack">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or3">إظهار الإجابة</button>
+          <div class="answer-box" id="or3"><strong>p — backpack</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">5- ke_s (y)</span>
+            <button type="button" class="btn btn-audio" data-speak="keys">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or4">إظهار الإجابة</button>
+          <div class="answer-box" id="or4"><strong>y — keys</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">6- bi_e (k)</span>
+            <button type="button" class="btn btn-audio" data-speak="bike">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or5">إظهار الإجابة</button>
+          <div class="answer-box" id="or5"><strong>k — bike</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">7- calcu_ator (l)</span>
+            <button type="button" class="btn btn-audio" data-speak="calculator">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or6">إظهار الإجابة</button>
+          <div class="answer-box" id="or6"><strong>l — calculator</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">8- gl_sses (a)</span>
+            <button type="button" class="btn btn-audio" data-speak="glasses">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or7">إظهار الإجابة</button>
+          <div class="answer-box" id="or7"><strong>a — glasses</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">9- umb_ella (r)</span>
+            <button type="button" class="btn btn-audio" data-speak="umbrella">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or8">إظهار الإجابة</button>
+          <div class="answer-box" id="or8"><strong>r — umbrella</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-top">
+            <span class="q-text">10- gi_t (f)</span>
+            <button type="button" class="btn btn-audio" data-speak="gift">Listen</button>
+          </div>
+          <button type="button" class="btn btn-reveal" data-toggle="or9">إظهار الإجابة</button>
+          <div class="answer-box" id="or9"><strong>f — gift</strong></div>
+        </div></div>
+  </section>
+
+  <footer class="brand-footer">
+    Name: Mrs. Kheffa El-Etriby (أ. خفه الاتربي) &nbsp;|&nbsp; Title: Online English Teacher &nbsp;|&nbsp; Phone: 01090570624
+  </footer>
+</div>
+
+<script>
+const synth = window.speechSynthesis || null;
+let bestVoice = null;
+function pickBestVoice() {
+  if (!synth) return null;
+  const voices = synth.getVoices() || [];
+  const prefs = ["Natural", "Online", "Google US English", "Samantha", "Ava", "Aria", "Jenny", "Microsoft Zira", "Alex"];
+  for (const p of prefs) {
+    const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith("en-us") && x.name.includes(p));
+    if (v) return v;
+  }
+  return voices.find(x => x.lang && x.lang.toLowerCase().startsWith("en-us")) || voices.find(x => x.lang && x.lang.toLowerCase().startsWith("en")) || null;
+}
+function refreshVoice() {
+  bestVoice = pickBestVoice();
+  const el = document.getElementById("voice-status");
+  if (el) el.textContent = bestVoice ? ("Voice: " + bestVoice.name) : "Voice: en-US";
+}
+if (synth) { refreshVoice(); synth.onvoiceschanged = refreshVoice; }
+function speakPlain(text, rate = 0.92) {
+  if (!synth) return;
+  const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  if (!clean) return;
+  try { synth.cancel(); if (synth.resume) synth.resume(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "en-US";
+  if (bestVoice) u.voice = bestVoice;
+  u.rate = rate; u.pitch = 1.0; u.volume = 1.0;
+  synth.speak(u);
+}
+document.addEventListener("click", (e) => {
+  const aBtn = e.target.closest("[data-speak]");
+  if (aBtn) speakPlain(aBtn.getAttribute("data-speak"), 0.94);
+  const tBtn = e.target.closest("[data-toggle]");
+  if (tBtn) {
+    const box = document.getElementById(tBtn.getAttribute("data-toggle"));
+    if (box) box.classList.toggle("open");
+  }
+});
+document.getElementById("show-all-btn").addEventListener("click", () => {
+  document.querySelectorAll(".answer-box").forEach(b => b.classList.add("open"));
+});
+document.getElementById("hide-all-btn").addEventListener("click", () => {
+  document.querySelectorAll(".answer-box").forEach(b => b.classList.remove("open"));
+});
+
+const dict = {
+  my:"لي", name:"اسم", is:"يكون", sara:"سارة", i:"أنا", am:"أكون", thirteen:"ثلاثة عشر",
+  years:"سنوات", old:"عمر", from:"من", saudi:"السعودية", arabia:"العربية", and:"و",
+  live:"أعيش", in:"في", jeddah:"جدة", have:"لدي / أملك", a:"أداة نكرة", small:"صغير",
+  family:"عائلة", father:"أب", mother:"أم", brother:"أخ", fahad:"فهد", sister:"أخت",
+  maha:"مها", favorite:"مفضل", thing:"شيء", new:"جديد", laptop:"لابتوب", use:"أستخدم",
+  it:"هو/هي لغير العاقل", for:"لـ", school:"مدرسة", reading:"القراءة", has:"يملك/تملك",
+  cool:"رائع", bike:"دراجة", cute:"لطيف", cat:"قطة", also:"أيضاً", like:"أحب",
+  blue:"أزرق", backpack:"حقيبة ظهر", because:"لأن", carry:"أحمل", books:"كتب",
+  notebooks:"دفاتر", on:"في", weekends:"عطلة نهاية الأسبوع", we:"نحن", visit:"نزور",
+  our:"لنا", grandparents:"الأجداد", eat:"نأكل", lunch:"الغداء", together:"معاً"
+};
+const pEl = document.getElementById("reading-passage");
+if (pEl) {
+  const raw = pEl.textContent.trim();
+  pEl.textContent = "";
+  raw.split(" ").forEach((tok) => {
+    const clean = tok.toLowerCase().replace(/[^a-z]/g, "");
+    const span = document.createElement("span");
+    span.className = "w-tok";
+    span.textContent = tok + " ";
+    span.addEventListener("click", () => {
+      speakPlain(tok.replace(/[^a-zA-Z']/g, ""), 0.9);
+      const ar = dict[clean] || "كلمة إنجليزية";
+      document.getElementById("word-banner").textContent = tok.replace(/[.,:]/g, "") + " — " + ar;
+    });
+    pEl.appendChild(span);
+  });
+}
+</script>
+</body>
+</html>

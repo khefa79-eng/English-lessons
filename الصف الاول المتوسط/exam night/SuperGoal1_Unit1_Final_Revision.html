@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 - Unit 1 Final Exam Revision | Mrs. Kheffa El-Etriby</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a6b;
+    --primary-light: #2b5cb8;
+    --accent: #d97706;
+    --accent-bg: #fef3c7;
+    --success: #0f766e;
+    --success-bg: #ccfbf1;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    position: relative;
+  }
+
+  /* Subtle repeating watermark */
+  body::before {
+    content: "Mrs. Kheffa El-Etriby  •  01090570624  •  englishwithkheffa.com";
+    position: fixed;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: rgba(26, 58, 107, 0.045);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 16px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header Brand Banner */
+  .brand-header {
+    background: linear-gradient(135deg, #1a3a6b 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 25px rgba(26, 58, 107, 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    border-bottom: 5px solid #f59e0b;
+  }
+  .brand-info h1 {
+    margin: 0 0 4px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .brand-info .subtitle {
+    margin: 0;
+    font-size: 0.98rem;
+    opacity: 0.95;
+  }
+  .brand-contact {
+    text-align: right;
+    font-size: 0.92rem;
+    background: rgba(255,255,255,0.14);
+    padding: 10px 16px;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+  }
+  .brand-contact a {
+    color: #fde68a;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* Exam Meta Table */
+  .exam-meta {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .exam-meta-title {
+    text-align: center;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 8px;
+  }
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .score-table th, .score-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .score-table th {
+    background: #eff6ff;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .score-table tr.total-row td {
+    background: #fef3c7;
+    font-weight: 800;
+    color: #92400e;
+  }
+
+  /* Hint banner for audio */
+  .audio-hint {
+    background: #eff6ff;
+    border-left: 5px solid var(--primary-light);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    direction: rtl;
+  }
+
+  .btn-row-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: 0.2s;
+  }
+  .ctrl-btn:hover { background: var(--primary-light); }
+  .ctrl-btn.secondary { background: #475569; }
+
+  /* Section Cards */
+  .section-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    border: 1.5px solid #dbe4f0;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 3px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    margin: 0;
+    color: #b91c1c;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .marks-badge {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .sub-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin: 16px 0 10px;
+    font-size: 1.04rem;
+  }
+
+  /* Word Bank */
+  .word-bank {
+    background: #f0f9ff;
+    border: 2px dashed #38bdf8;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 10px 0 14px;
+    text-align: center;
+    font-weight: 700;
+    color: #0c4a6e;
+    letter-spacing: 0.4px;
+    font-size: 1.05rem;
+  }
+
+  /* Clickable words with subtle hover */
+  .w-click {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .w-click:hover {
+    background: #fde68a;
+    color: #78350f;
+  }
+
+  /* Passage Box */
+  .passage-box {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-left: 6px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 1.08rem;
+    line-height: 1.9;
+    margin-bottom: 14px;
+  }
+
+  /* Question Block */
+  .q-item {
+    background: #fbfdff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .q-text {
+    font-size: 1.03rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .options-row {
+    color: #1d4ed8;
+    font-weight: 500;
+    margin: 4px 0 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .opt-pill {
+    background: #eff6ff;
+    padding: 3px 10px;
+    border-radius: 8px;
+    border: 1px solid #bfdbfe;
+  }
+
+  /* Writing lines */
+  .writing-lines {
+    border-bottom: 2px dotted #94a3b8;
+    height: 30px;
+    margin-bottom: 6px;
+  }
+
+  /* Reveal button & answer box */
+  .reveal-btn {
+    background: #0f766e;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .reveal-btn:hover { background: #0d9488; }
+  .reveal-btn:active { transform: scale(0.97); }
+  .answer-box {
+    display: none;
+    margin-top: 8px;
+    background: var(--success-bg);
+    border: 1.5px solid #5eead4;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #134e4a;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+  .answer-box.show { display: block; }
+
+  /* Classify Table */
+  .classify-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+  }
+  .classify-table th, .classify-table td {
+    border: 1.5px solid #94a3b8;
+    padding: 10px;
+    text-align: center;
+    width: 50%;
+  }
+  .classify-table th {
+    background: #e0f2fe;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Toast for instant Arabic translation (no cluttered word header!) */
+  #trans-toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0f172a;
+    color: #fef08a;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    z-index: 999;
+    opacity: 0;
+    transition: all 0.25s ease;
+    pointer-events: none;
+    direction: rtl;
+  }
+  #trans-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 28px;
+    padding: 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .brand-contact { text-align: left; width: 100%; }
+    .brand-info h1 { font-size: 1.3rem; }
+  }
+  @media print {
+    .audio-hint, .reveal-btn, #trans-toast { display: none !important; }
+    .answer-box { display: block !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header Branding -->
+  <header class="brand-header">
+    <div class="brand-info">
+      <h1>Mrs. Kheffa El-Etriby</h1>
+      <p class="subtitle">Online English Teacher &nbsp;|&nbsp; Super Goal 1 — Unit 1: Good Morning!</p>
+    </div>
+    <div class="brand-contact">
+      <div>Phone / WhatsApp: <strong>01090570624</strong></div>
+      <div>Website: <a href="https://englishwithkheffa.com/" target="_blank">englishwithkheffa.com</a></div>
+    </div>
+  </header>
+
+  <!-- Official Score Table -->
+  <div class="exam-meta">
+    <div class="exam-meta-title">1st Intermediate — First Term Final Exam Revision (Unit 1) | Time: 1.5 Hours</div>
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Guided Composition</th>
+          <th>Reading</th>
+          <th>Grammar</th>
+          <th>Vocabulary</th>
+          <th>Orthography</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="total-row">
+          <td>Marks</td>
+          <td>8</td>
+          <td>9</td>
+          <td>9</td>
+          <td>9</td>
+          <td>5</td>
+          <td>40</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Audio & Controls Hint -->
+  <div class="audio-hint">
+    <div>اضغط على أي كلمة إنجليزية لسماع نطقها الأمريكي الواضح ورؤية معناها بالعربي.</div>
+    <div class="btn-row-controls">
+      <button class="ctrl-btn" onclick="speakText('Hello! My name is Rami. Today is my first day at the new school. My English teacher is Mr. Al-Harbi. He is very friendly. My new classmate is Tariq. His friends call him Tari. We are in the same class, and we have our books, pens, and notebooks on our desks. I am happy to meet him.')">Read Passage</button>
+      <button class="ctrl-btn secondary" onclick="toggleAllAnswers(true)">إظهار كل الإجابات</button>
+      <button class="ctrl-btn secondary" onclick="toggleAllAnswers(false)">إخفاء كل الإجابات</button>
+    </div>
+  </div>
+
+  <!-- I. Guided Composition -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>I. Guided Composition</h2>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+    <p class="q-text">Write a short paragraph about introducing yourself and your friend at school. Use the word bank:</p>
+    <div class="word-bank">
+      <span class="w-click" onclick="wordAction('morning','صباح')">morning</span> -
+      <span class="w-click" onclick="wordAction('name','اسم')">name</span> -
+      <span class="w-click" onclick="wordAction('friend','صديق')">friend</span> -
+      <span class="w-click" onclick="wordAction('classmate','زميل فصل')">classmate</span> -
+      <span class="w-click" onclick="wordAction('student','طالب / طالبة')">student</span> -
+      <span class="w-click" onclick="wordAction('nice','لطيف / سعيد')">nice</span> -
+      <span class="w-click" onclick="wordAction('meet','يقابل')">meet</span> -
+      <span class="w-click" onclick="wordAction('school','مدرسة')">school</span>
+    </div>
+    <div class="writing-lines"></div>
+    <div class="writing-lines"></div>
+    <div class="writing-lines"></div>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+    <div class="answer-box">
+      Model Answer: Good morning. My name is Nadia. I am a student at school. This is my friend, Sara. She is my classmate. It is nice to meet you.
+    </div>
+  </section>
+
+  <!-- II. Reading Comprehension -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>II. Reading Comprehension</h2>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+    <p class="sub-title">Read the passage and answer the questions below:</p>
+    <div class="passage-box" id="reading-passage"></div>
+
+    <div class="sub-title">A- Choose the correct answer:</div>
+
+    <div class="q-item">
+      <div class="q-text">1. This text is about:</div>
+      <div class="options-row">
+        <span class="opt-pill">a) Rami's vacation</span>
+        <span class="opt-pill">b) Rami's first day at school</span>
+        <span class="opt-pill">c) Rami's house</span>
+        <span class="opt-pill">d) Rami's family</span>
+      </div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) Rami's first day at school</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">2. Rami's classmate is:</div>
+      <div class="options-row">
+        <span class="opt-pill">a) Mr. Al-Harbi</span>
+        <span class="opt-pill">b) Sami</span>
+        <span class="opt-pill">c) Tariq</span>
+        <span class="opt-pill">d) Omar</span>
+      </div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: c) Tariq</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">3. Tariq's friends call him:</div>
+      <div class="options-row">
+        <span class="opt-pill">a) Ram</span>
+        <span class="opt-pill">b) Tari</span>
+        <span class="opt-pill">c) Harbi</span>
+        <span class="opt-pill">d) Ali</span>
+      </div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) Tari</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">4. The word <strong>friendly</strong> means:</div>
+      <div class="options-row">
+        <span class="opt-pill">a) sad</span>
+        <span class="opt-pill">b) nice and kind</span>
+        <span class="opt-pill">c) angry</span>
+        <span class="opt-pill">d) old</span>
+      </div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) nice and kind</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">5. <strong>We</strong> in line 3 refers to:</div>
+      <div class="options-row">
+        <span class="opt-pill">a) Rami and Tariq</span>
+        <span class="opt-pill">b) teachers</span>
+        <span class="opt-pill">c) parents</span>
+        <span class="opt-pill">d) visitors</span>
+      </div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: a) Rami and Tariq</div>
+    </div>
+
+    <div class="sub-title">B- Check (T) or (F):</div>
+
+    <div class="q-item">
+      <div class="q-text">1. Rami is a new student. ( &nbsp;&nbsp; )</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: T (True)</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">2. Mr. Al-Harbi is the principal. ( &nbsp;&nbsp; )</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: F (False — He is the English teacher)</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">3. Rami and Tariq have notebooks on their desks. ( &nbsp;&nbsp; )</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: T (True)</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">4. Rami is sad to meet Tariq. ( &nbsp;&nbsp; )</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: F (False — He is happy to meet him)</div>
+    </div>
+  </section>
+
+  <!-- III. Grammar -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>III. Grammar</h2>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-title">A- Choose the correct answer:</div>
+
+    <div class="q-item">
+      <div class="q-text">1. Rana ______ a new student.</div>
+      <div class="options-row"><span class="opt-pill">a) am</span><span class="opt-pill">b) is</span><span class="opt-pill">c) are</span><span class="opt-pill">d) be</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) is</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">2. I ______ fine, thanks.</div>
+      <div class="options-row"><span class="opt-pill">a) is</span><span class="opt-pill">b) are</span><span class="opt-pill">c) am</span><span class="opt-pill">d) be</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: c) am</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">3. This is my brother. ______ name is Adel.</div>
+      <div class="options-row"><span class="opt-pill">a) Her</span><span class="opt-pill">b) His</span><span class="opt-pill">c) My</span><span class="opt-pill">d) Your</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) His</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">4. Hello, Mona. What's ______ name?</div>
+      <div class="options-row"><span class="opt-pill">a) his</span><span class="opt-pill">b) her</span><span class="opt-pill">c) your</span><span class="opt-pill">d) its</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: c) your</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">5. Asma and Hanan ______ classmates.</div>
+      <div class="options-row"><span class="opt-pill">a) am</span><span class="opt-pill">b) is</span><span class="opt-pill">c) are</span><span class="opt-pill">d) was</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: c) are</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">6. This is my sister. ______ name is Farah.</div>
+      <div class="options-row"><span class="opt-pill">a) His</span><span class="opt-pill">b) Her</span><span class="opt-pill">c) Their</span><span class="opt-pill">d) Our</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) Her</div>
+    </div>
+
+    <div class="sub-title">B- Do as shown between brackets:</div>
+
+    <div class="q-item">
+      <div class="q-text">1. He is a teacher. <em>(Make a contraction)</em></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: He's a teacher.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">2. She is my friend. <em>(Change into a Yes/No question)</em></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: Is she your friend?</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">3. This is my friend. His name is Sara. <em>(Correct the mistake)</em></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: This is my friend. Her name is Sara.</div>
+    </div>
+  </section>
+
+  <!-- IV. Vocabulary -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>IV. Vocabulary</h2>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-title">A- Match the phrases with the correct responses:</div>
+    <div class="q-item">
+      <div class="q-text">1. Good morning. &nbsp;|&nbsp; a) Bye. Take care.</div>
+      <div class="q-text">2. How are you? &nbsp;|&nbsp; b) Good morning.</div>
+      <div class="q-text">3. Nice to meet you. &nbsp;|&nbsp; c) I'm fine, thanks.</div>
+      <div class="q-text">4. Goodbye. &nbsp;|&nbsp; d) Nice to meet you, too.</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: 1 → b &nbsp;|&nbsp; 2 → c &nbsp;|&nbsp; 3 → d &nbsp;|&nbsp; 4 → a</div>
+    </div>
+
+    <div class="sub-title">B- Classify the words into the correct groups:</div>
+    <div class="word-bank">
+      <span class="w-click" onclick="wordAction('eraser','ممحاة / أستيكة')">eraser</span> -
+      <span class="w-click" onclick="wordAction('Mr.','السيد')">Mr.</span> -
+      <span class="w-click" onclick="wordAction('notebook','دفتر')">notebook</span> -
+      <span class="w-click" onclick="wordAction('Ms.','السيدة / الآنسة')">Ms.</span> -
+      <span class="w-click" onclick="wordAction('scissors','مقص')">scissors</span> -
+      <span class="w-click" onclick="wordAction('Mrs.','السيدة')">Mrs.</span> -
+      <span class="w-click" onclick="wordAction('pencil','قلم رصاص')">pencil</span> -
+      <span class="w-click" onclick="wordAction('Miss','الآنسة')">Miss</span>
+    </div>
+    <table class="classify-table">
+      <thead><tr><th>School Supplies</th><th>Titles</th></tr></thead>
+      <tbody><tr><td>...</td><td>...</td></tr></tbody>
+    </table>
+    <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+    <div class="answer-box">
+      School Supplies: eraser, notebook, scissors, pencil<br>
+      Titles: Mr., Ms., Mrs., Miss
+    </div>
+
+    <div class="sub-title">C- Choose the correct answer to fill in the blank:</div>
+
+    <div class="q-item">
+      <div class="q-text">1. We ______ with a pen or pencil.</div>
+      <div class="options-row"><span class="opt-pill">a) read</span><span class="opt-pill">b) write</span><span class="opt-pill">c) paint</span><span class="opt-pill">d) erase</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) write</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">2. We ______ books.</div>
+      <div class="options-row"><span class="opt-pill">a) read</span><span class="opt-pill">b) cut</span><span class="opt-pill">c) color</span><span class="opt-pill">d) draw</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: a) read</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">3. We ______ with crayons.</div>
+      <div class="options-row"><span class="opt-pill">a) erase</span><span class="opt-pill">b) color</span><span class="opt-pill">c) write</span><span class="opt-pill">d) listen</span></div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">Answer: b) color</div>
+    </div>
+  </section>
+
+  <!-- V. Orthography -->
+  <section class="section-card">
+    <div class="section-header">
+      <h2>V. Orthography (Missing Letters)</h2>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+
+    <div class="q-item">
+      <div class="q-text">1. Good eve__ing. &nbsp;&nbsp; 2. Cla__smate. &nbsp;&nbsp; 3. Te__cher. &nbsp;&nbsp; 4. P__ncil. &nbsp;&nbsp; 5. Fri__nd.</div>
+      <div class="q-text">6. Sc__ssors. &nbsp;&nbsp; 7. N__tebook. &nbsp;&nbsp; 8. Pr__ncipal. &nbsp;&nbsp; 9. M__rning. &nbsp;&nbsp; 10. St__dent.</div>
+      <button class="reveal-btn" onclick="toggleAnswer(this)">إظهار الإجابة</button>
+      <div class="answer-box">
+        1. eve<strong>n</strong>ing &nbsp;|&nbsp; 2. Cla<strong>s</strong>smate &nbsp;|&nbsp; 3. Te<strong>a</strong>cher &nbsp;|&nbsp; 4. P<strong>e</strong>ncil &nbsp;|&nbsp; 5. Fri<strong>e</strong>nd<br>
+        6. Sc<strong>i</strong>ssors &nbsp;|&nbsp; 7. N<strong>o</strong>tebook &nbsp;|&nbsp; 8. Pr<strong>i</strong>ncipal &nbsp;|&nbsp; 9. M<strong>o</strong>rning &nbsp;|&nbsp; 10. St<strong>u</strong>dent
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>Mrs. Kheffa El-Etriby</strong> — Online English Teacher | 01090570624 | https://englishwithkheffa.com/
+  </footer>
+</div>
+
+<div id="trans-toast"></div>
+
+<script>
+  const passageDict = {
+    "Hello!": "مرحباً!",
+    "My": "ملكي / خاصتي",
+    "name": "اسم",
+    "is": "يكون",
+    "Rami.": "رامي.",
+    "Today": "اليوم",
+    "first": "الأول",
+    "day": "يوم",
+    "at": "في",
+    "the": "الـ",
+    "new": "جديد",
+    "school.": "المدرسة.",
+    "English": "اللغة الإنجليزية",
+    "teacher": "معلم",
+    "Mr.": "السيد",
+    "Al-Harbi.": "الحربي.",
+    "He": "هو",
+    "very": "جداً",
+    "friendly.": "ودود ولطيف.",
+    "classmate": "زميل الفصل",
+    "Tariq.": "طارق.",
+    "His": "ملكه / خاصته",
+    "friends": "أصدقاء",
+    "call": "ينادون",
+    "him": "له / إياه",
+    "Tari.": "تاري.",
+    "We": "نحن",
+    "are": "نكون",
+    "in": "في",
+    "same": "نفس",
+    "class,": "الفصل،",
+    "and": "و",
+    "we": "نحن",
+    "have": "لدينا",
+    "our": "خاصتنا",
+    "books,": "كتبنا،",
+    "pens,": "أقلامنا،",
+    "notebooks": "دفاترنا",
+    "on": "على",
+    "desks.": "مكاتبنا.",
+    "I": "أنا",
+    "am": "أكون",
+    "happy": "سعيد",
+    "to": "أن",
+    "meet": "أقابل",
+    "him.": "إياه."
+  };
+
+  const passageText = "Hello! My name is Rami. Today is my first day at the new school. My English teacher is Mr. Al-Harbi. He is very friendly. My new classmate is Tariq. His friends call him Tari. We are in the same class, and we have our books, pens, and notebooks on our desks. I am happy to meet him.";
+  const pContainer = document.getElementById("reading-passage");
+  passageText.split(" ").forEach(word => {
+    const span = document.createElement("span");
+    span.className = "w-click";
+    span.textContent = word;
+    const clean = word.replace(/[^a-zA-Z0-9-]/g, "");
+    const ar = passageDict[word] || passageDict[clean] || "";
+    span.onclick = () => wordAction(clean || word, ar);
+    pContainer.appendChild(span);
+    pContainer.appendChild(document.createTextNode(" "));
+  });
+
+  // High-quality American English Web Speech API voice selection
+  let bestUsVoice = null;
+  function loadVoices() {
+    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    bestUsVoice = voices.find(v => v.lang === "en-US" && /Google|Samantha|Microsoft Aria|Microsoft Jenny|Natural/i.test(v.name))
+               || voices.find(v => v.lang === "en-US")
+               || voices.find(v => v.lang.startsWith("en"))
+               || null;
+  }
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.9;
+    utter.pitch = 1.0;
+    if (bestUsVoice) utter.voice = bestUsVoice;
+    window.speechSynthesis.speak(utter);
+  }
+
+  let toastTimer = null;
+  function wordAction(enWord, arMeaning) {
+    speakText(enWord);
+    if (arMeaning) {
+      const toast = document.getElementById("trans-toast");
+      toast.textContent = arMeaning;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 2200);
+    }
+  }
+
+  function toggleAnswer(btn) {
+    const box = btn.nextElementSibling;
+    const isShown = box.classList.toggle("show");
+    btn.textContent = isShown ? "إخفاء الإجابة" : "إظهار الإجابة";
+  }
+
+  function toggleAllAnswers(show) {
+    document.querySelectorAll(".answer-box").forEach(box => {
+      box.classList.toggle("show", show);
+      const btn = box.previousElementSibling;
+      if (btn && btn.classList.contains("reveal-btn")) {
+        btn.textContent = show ? "إخفاء الإجابة" : "إظهار الإجابة";
+      }
+    });
+  }
+</script>
+</body>
+</html>

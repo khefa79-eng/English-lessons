@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 6: Is There a View? | Grammar</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #152a45;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal));
+    color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: 0 10px 26px rgba(30,58,95,0.22);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .series-tag {
+    display: inline-block; background: var(--gold); color: #fff;
+    font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge {
+    background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55);
+    border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px;
+  }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-card {
+    background: var(--card); border: 1px solid var(--border); border-right: 5px solid var(--navy);
+    border-radius: 16px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+  }
+  .rule-card.teal { border-right-color: var(--teal); }
+  .rule-card.gold { border-right-color: var(--gold); }
+  .rule-card h2 { color: var(--navy); font-size: 1.2rem; margin-bottom: 8px; }
+  .rule-explain { color: #334155; font-size: 0.96rem; margin-bottom: 12px; }
+  .en-inline { direction: ltr; unicode-bidi: embed; font-weight: 700; color: var(--navy-dark); }
+  .hl-v { color: #0f766e; font-weight: 800; }
+  .hl-g { color: #b45309; font-weight: 800; }
+
+  .ex-list { display: grid; gap: 8px; margin-top: 10px; }
+  .ex-row {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 12px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .ex-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); flex: 1 1 260px; }
+  .ex-ar { font-size: 0.88rem; color: var(--muted); }
+  .audio-btn {
+    background: var(--teal-light); color: var(--teal); border: none; border-radius: 8px;
+    padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+
+  .q-card {
+    background: #fafcff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .q-text { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); flex: 1; }
+  .q-num {
+    display: inline-block; background: var(--navy); color: #fff; font-size: 0.78rem;
+    padding: 1px 8px; border-radius: 6px; margin-right: 6px;
+  }
+  .q-opts { direction: ltr; text-align: left; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-pill { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 3px 10px; font-size: 0.88rem; }
+  .ans-btn {
+    background: var(--teal); color: #fff; border: none; border-radius: 8px;
+    padding: 5px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .ans-box {
+    display: none; margin-top: 8px; background: #ecfdf5; border-right: 4px solid var(--teal);
+    border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; color: #065f46;
+  }
+  .ans-box.show { display: block; }
+  .btn-outline {
+    background: #fff; color: var(--navy); border: 1.5px solid var(--navy);
+    border-radius: 8px; padding: 6px 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .brand-footer {
+    text-align: center; margin-top: 26px; padding: 18px;
+    background: var(--navy-dark); color: #e2e8f0; border-radius: 14px; font-size: 0.92rem;
+  }
+  .brand-footer strong { color: #fde68a; }
+  .brand-footer .phone { direction: ltr; display: inline-block; font-weight: 700; color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Unit 6</span>
+      <h1>Is There a View? — شرح القواعد والتدريبات</h1>
+      <p>شرح ملون لقواعد الوحدة السادسة: There is / There are، حروف الجر للمكان، والروابط (and / but / or) مع أمثلة ناطقة و20 سؤالاً.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-role">Online English Teacher</div>
+      <div class="t-phone">01090570624</div>
+    </div>
+  </header>
+
+  <div id="rulesRoot"></div>
+
+  <section class="rule-card teal">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+      <h2>تدريبات القواعد (20 سؤالاً بإجابات مخفية)</h2>
+      <div>
+        <button class="btn-outline" onclick="toggleAll(true)">إظهار الكل</button>
+        <button class="btn-outline" onclick="toggleAll(false)">إخفاء الكل</button>
+      </div>
+    </div>
+    <div id="practiceRoot"></div>
+  </section>
+
+  <footer class="brand-footer">
+    إعداد: <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher | واتساب / تواصل: <span class="phone">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 6: Is There a View?
+  </footer>
+
+</div>
+
+<script>
+const rules = [
+  {
+    cls: "",
+    title: "1. There is / There are (يوجد للمفرد والجمع)",
+    explain: "نستخدم <span class='en-inline hl-v'>There is</span> (أو <span class='en-inline'>There's</span>) مع الاسم المفرد، و<span class='en-inline hl-v'>There are</span> مع الاسم الجمع. في النفي نستخدم <span class='en-inline hl-g'>isn't / aren't</span>، وفي السؤال نعكس الترتيب: <span class='en-inline hl-g'>Is there...? / Are there...?</span>",
+    examples: [
+      { en: "There is a sofa in the living room.", ar: "يوجد أريكة في غرفة الجلوس. (مفرد)" },
+      { en: "There are two chairs in the kitchen.", ar: "يوجد كرسيان في المطبخ. (جمع)" },
+      { en: "There isn't a TV in my bedroom.", ar: "لا يوجد تلفاز في غرفة نومي." },
+      { en: "Is there a view? — Yes, there is.", ar: "هل توجد إطلالة؟ — نعم." },
+      { en: "Are there any flowers on the balcony? — No, there aren't.", ar: "هل توجد أي زهور في الشرفة؟ — لا." }
+    ]
+  },
+  {
+    cls: "teal",
+    title: "2. Prepositions of Place (حروف الجر للمكان)",
+    explain: "تُستخدم لوصف مكان الأشياء داخل الغرفة أو حول المنزل: <span class='en-inline hl-v'>in</span> (في/داخل)، <span class='en-inline hl-v'>on</span> (على)، <span class='en-inline hl-v'>under</span> (تحت)، <span class='en-inline hl-v'>in front of</span> (أمام)، <span class='en-inline hl-v'>behind</span> (خلف).",
+    examples: [
+      { en: "The milk is in the refrigerator.", ar: "الحليب داخل الثلاجة." },
+      { en: "The lamp is on the desk.", ar: "المصباح على المكتب." },
+      { en: "The cat is under the table.", ar: "القطة تحت الطاولة." },
+      { en: "There is a garden in front of the house.", ar: "توجد حديقة أمام المنزل." },
+      { en: "There is a garage behind the house.", ar: "يوجد كراج خلف المنزل." }
+    ]
+  },
+  {
+    cls: "gold",
+    title: "3. Conjunctions: and / but / or (أدوات الربط)",
+    explain: "نستخدم <span class='en-inline hl-v'>and</span> للإضافة، و<span class='en-inline hl-g'>but</span> للتناقض، و<span class='en-inline hl-v'>or</span> للاختيار بين شيئين.",
+    examples: [
+      { en: "There is a sofa and an armchair in the living room.", ar: "توجد أريكة وكرسي بذراعين في الصالة. (إضافة)" },
+      { en: "The apartment is small, but it has a great view.", ar: "الشقة صغيرة، لكن لها إطلالة رائعة. (تناقض)" },
+      { en: "Do you want tea or coffee?", ar: "هل تريد شاياً أو قهوة؟ (اختيار)" },
+      { en: "There isn't a dishwasher or a dryer.", ar: "لا توجد غسالة صحون ولا نشافة. (مع النفي)" }
+    ]
+  }
+];
+
+const practice = [
+  { q: "______ a big bed in my bedroom.", opts: ["There is", "There are", "Are there", "There be"], ans: "There is", note: "الاسم مفرد (a big bed) فنستخدم There is." },
+  { q: "______ three bedrooms in our house.", opts: ["There is", "There are", "Is there", "There isn't"], ans: "There are", note: "الاسم جمع (three bedrooms) فنستخدم There are." },
+  { q: "______ a garden in front of your house?", opts: ["Are there", "Is there", "There are", "Do there"], ans: "Is there", note: "سؤال عن اسم مفرد (a garden)." },
+  { q: "Are there any chairs in the dining room? — Yes, ______.", opts: ["there is", "there are", "there aren't", "it is"], ans: "there are", note: "إجابة قصيرة مثبتة لسؤال بدأ بـ Are there." },
+  { q: "Is there a TV in the kitchen? — No, ______.", opts: ["there aren't", "there isn't", "there is", "it isn't"], ans: "there isn't", note: "إجابة قصيرة منفية لسؤال بدأ بـ Is there." },
+  { q: "There ______ any rugs on the floor.", opts: ["isn't", "aren't", "is", "not"], ans: "aren't", note: "rugs اسم جمع مع any في النفي فنستخدم aren't." },
+  { q: "The vase is ______ the table.", opts: ["on", "in", "under", "behind"], ans: "on", note: "المزهرية موضوعة فوق الطاولة (on)." },
+  { q: "The milk is ______ the refrigerator.", opts: ["under", "in", "in front of", "on"], ans: "in", note: "الحليب داخل الثلاجة (in)." },
+  { q: "My shoes are ______ the bed.", opts: ["under", "on", "in", "of"], ans: "under", note: "الأحذية تحت السرير (under)." },
+  { q: "There is a nice garden ______ the house.", opts: ["in front of", "in", "under", "on"], ans: "in front of", note: "حديقة أمام المنزل (in front of)." },
+  { q: "The garage is ______ the house.", opts: ["behind", "in", "on", "to"], ans: "behind", note: "الكراج خلف المنزل (behind)." },
+  { q: "There is a stove ______ a refrigerator in the kitchen.", opts: ["and", "but", "or"], ans: "and", note: "نستخدم and للربط بالإضافة." },
+  { q: "My room is small, ______ it is very comfortable.", opts: ["and", "but", "or"], ans: "but", note: "نستخدم but لوجود تناقض بين small و comfortable." },
+  { q: "Would you like to sit on the sofa ______ the armchair?", opts: ["and", "but", "or"], ans: "or", note: "نستخدم or للاختيار بين شيئين." },
+  { q: "There isn't a balcony ______ a garden.", opts: ["or", "but", "and"], ans: "or", note: "في الجمل المنفية نستخدم or للربط بين شيئين غير موجودين." },
+  { q: "There ______ a lamp and two books on the desk.", opts: ["is", "are", "aren't"], ans: "is", note: "الفعل يتبع أول اسم بعده (a lamp مفرد)." },
+  { q: "Where is the mirror? — It's ______ the bathroom.", opts: ["in", "under", "behind"], ans: "in", note: "نستخدم in مع الغرف." },
+  { q: "The curtains are ______ the window.", opts: ["in front of", "under", "in"], ans: "in front of", note: "الستائر أمام النافذة." },
+  { q: "Correct the mistake: There are a big sofa in the room.", opts: ["There is a big sofa in the room.", "There am a big sofa in the room.", "There are big sofa in the room."], ans: "There is a big sofa in the room.", note: "a big sofa مفرد ويأخذ There is." },
+  { q: "Correct the mistake: The house is old, and it is clean.", opts: ["The house is old, but it is clean.", "The house is old, or it is clean.", "The house old, but it is clean."], ans: "The house is old, but it is clean.", note: "نستخدم but للتعبير عن التناقض." }
+];
+
+function stripHtml(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const preferred = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+  for (const name of preferred) {
+    const f = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us") && v.name.includes(name));
+    if (f) return f;
+  }
+  return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+         voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+
+function speak(text, rate = 0.95) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+document.getElementById("rulesRoot").innerHTML = rules.map(r => `
+  <section class="rule-card ${r.cls}">
+    <h2>${r.title}</h2>
+    <p class="rule-explain">${r.explain}</p>
+    <div class="ex-list">
+      ${r.examples.map(ex => `
+        <div class="ex-row">
+          <div class="ex-en">${ex.en}</div>
+          <div class="ex-ar">${ex.ar}</div>
+          <button class="audio-btn" onclick='speak(${JSON.stringify(ex.en)}, 0.95)'>🔊</button>
+        </div>
+      `).join("")}
+    </div>
+  </section>
+`).join("");
+
+document.getElementById("practiceRoot").innerHTML = practice.map((item, i) => `
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-text"><span class="q-num">${i + 1}</span>${item.q}</div>
+      <button class="audio-btn" onclick='speak(${JSON.stringify(item.q)}, 0.95)'>🔊</button>
+    </div>
+    <div class="q-opts">${item.opts.map(o => `<span class="opt-pill">${o}</span>`).join("")}</div>
+    <button class="ans-btn" onclick="document.getElementById('ans-${i}').classList.toggle('show')">إظهار الإجابة</button>
+    <div class="ans-box" id="ans-${i}">
+      الإجابة: <span class="en-inline">${item.ans}</span><br>${item.note}
+    </div>
+  </div>
+`).join("");
+
+function toggleAll(show) {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

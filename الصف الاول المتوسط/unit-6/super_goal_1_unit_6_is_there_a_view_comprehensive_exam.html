@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 6: Is There a View? | Comprehensive Exam</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #152a45;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal));
+    color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: 0 10px 26px rgba(30,58,95,0.22);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+  .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .section-head { border-bottom: 2px solid var(--teal-light); padding-bottom: 10px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .section-head h2 { color: var(--navy); font-size: 1.2rem; }
+  .section-count { background: var(--gold-light); color: #92400e; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 10px; font-size: 0.82rem; font-weight: 700; }
+  .passage-box { direction: ltr; text-align: left; background: #f0f9ff; border: 1.5px solid #bae6fd; border-left: 5px solid var(--navy); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 1.02rem; line-height: 1.85; }
+  .q-card { background: #fafcff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .q-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .q-text { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); font-size: 1rem; flex: 1; }
+  .q-num { display: inline-block; background: var(--navy); color: #fff; font-size: 0.78rem; padding: 1px 8px; border-radius: 6px; margin-right: 6px; }
+  .audio-mini { border: 1px solid #cbd5e1; background: #fff; color: var(--teal); border-radius: 8px; padding: 2px 8px; font-size: 0.8rem; cursor: pointer; }
+  .opts { direction: ltr; text-align: left; margin: 8px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-pill { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.9rem; }
+  .ans-btn { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: #ecfdf5; border-right: 4px solid var(--teal); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; color: #065f46; }
+  .ans-box.show { display: block; }
+  .en-ans { direction: ltr; text-align: left; display: inline-block; font-weight: 800; color: var(--navy); }
+  .brand-footer { text-align: center; margin-top: 26px; padding: 18px; background: var(--navy-dark); color: #e2e8f0; border-radius: 14px; font-size: 0.92rem; }
+  .brand-footer strong { color: #fde68a; }
+  .brand-footer .phone { direction: ltr; display: inline-block; font-weight: 700; color: #fff; }
+  @media print { body::before { opacity: 0.03; } .toolbar, .ans-btn, .audio-mini { display: none !important; } .section-card { break-inside: avoid-page; box-shadow: none; } .q-card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Unit 6</span>
+      <h1>Is There a View? — الاختبار الشامل للوحدة</h1>
+      <p>36 سؤالاً شاملاً لكل مهارات الوحدة السادسة مع إجابات نموذجية مخفية ونطق أمريكي وزر طباعة.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-role">Online English Teacher</div>
+      <div class="t-phone">01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="font-weight:700; color:var(--navy);">إجمالي الأسئلة: <span id="totalQ">36</span> سؤالاً (إجابات مخفية)</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button class="btn btn-teal" onclick="toggleAll(true)">Show All Answers</button>
+      <button class="btn btn-outline" onclick="toggleAll(false)">Hide All Answers</button>
+      <button class="btn btn-gold" onclick="window.print()">🖨 Print Exam</button>
+    </div>
+  </div>
+
+  <div id="examRoot"></div>
+
+  <footer class="brand-footer">
+    إعداد: <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher | واتساب / تواصل: <span class="phone">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 6: Is There a View?
+  </footer>
+
+</div>
+
+<script>
+const sections = [
+  {
+    title: "Part 1: Rooms, Furniture & Appliances Vocabulary",
+    arTitle: "القسم الأول: الغرف والأثاث والأجهزة المنزلية",
+    items: [
+      { q: "You sleep in the ______.", opts: ["bedroom", "kitchen", "garage", "bathroom"], ans: "bedroom", note: "ننام في غرفة النوم (bedroom)." },
+      { q: "You cook food in the ______.", opts: ["living room", "kitchen", "balcony", "bedroom"], ans: "kitchen", note: "نطبخ الطعام في المطبخ (kitchen)." },
+      { q: "The car is in the ______.", opts: ["garage", "closet", "kitchen", "dining room"], ans: "garage", note: "السيارة توضع في الكراج (garage)." },
+      { q: "The milk and juice are in the ______.", opts: ["microwave", "refrigerator", "washer", "closet"], ans: "refrigerator", note: "الحليب والعصير يُحفظان في الثلاجة." },
+      { q: "You wash clothes in the ______.", opts: ["washer", "stove", "dishwasher", "lamp"], ans: "washer", note: "نغسل الملابس في الغسالة (washer)." },
+      { q: "You put your clothes inside the ______.", opts: ["closet", "rug", "mirror", "vase"], ans: "closet", note: "الملابس تُوضع داخل دولاب الملابس (closet)." },
+      { q: "You put flowers in a ______.", opts: ["sink", "vase", "stove", "dryer"], ans: "vase", note: "الزهور تُوضع في المزهرية (vase)." },
+      { q: "There is a ______ on the floor of the living room.", opts: ["rug", "mirror", "curtain", "shower"], ans: "rug", note: "السجادة (rug) تُوضع على الأرضية." },
+      { q: "You wash your hands in the ______.", opts: ["sink", "sofa", "bed", "desk"], ans: "sink", note: "نغسل اليدين في الحوض (sink)." },
+      { q: "You sit on the ______ to watch TV.", opts: ["sofa", "stove", "refrigerator", "bathtub"], ans: "sofa", note: "نجلس على الأريكة (sofa) لمشاهدة التلفاز." }
+    ]
+  },
+  {
+    title: "Part 2: Grammar — There is/are, Prepositions & Conjunctions",
+    arTitle: "القسم الثاني: القواعد (There is/are، حروف الجر، والروابط)",
+    items: [
+      { q: "______ a sofa in the living room.", opts: ["There is", "There are", "Are there", "There be"], ans: "There is", note: "مفرد (a sofa) يأخذ There is." },
+      { q: "______ two lamps on the desk.", opts: ["There is", "There are", "Is there", "There isn't"], ans: "There are", note: "جمع (two lamps) يأخذ There are." },
+      { q: "______ a microwave in the kitchen?", opts: ["Is there", "Are there", "There are", "Do there"], ans: "Is there", note: "سؤال عن مفرد." },
+      { q: "Are there any curtains on the window? — No, ______.", opts: ["there isn't", "there aren't", "there are", "it isn't"], ans: "there aren't", note: "نفي جمع." },
+      { q: "The lamp is ______ the table.", opts: ["on", "under", "in", "of"], ans: "on", note: "المصباح فوق الطاولة." },
+      { q: "The shoes are ______ the bed.", opts: ["under", "on", "in", "to"], ans: "under", note: "الأحذية تحت السرير." },
+      { q: "There is a garden ______ the house.", opts: ["in front of", "in", "on", "under"], ans: "in front of", note: "حديقة أمام المنزل." },
+      { q: "The tree is ______ the garage.", opts: ["behind", "in", "on", "at"], ans: "behind", note: "الشجرة خلف الكراج." },
+      { q: "There is a desk ______ a chair in my room.", opts: ["and", "but", "or"], ans: "and", note: "إضافة: and." },
+      { q: "The apartment is small, ______ it is very nice.", opts: ["and", "but", "or"], ans: "but", note: "تناقض: but." },
+      { q: "Do you want the blue rug ______ the red rug?", opts: ["and", "but", "or"], ans: "or", note: "اختيار: or." },
+      { q: "Correct the mistake: There isn't any chairs here.", opts: ["There aren't any chairs here.", "There isn't any chair here.", "There no are chairs here."], ans: "There aren't any chairs here.", note: "chairs جمع ويأخذ aren't." }
+    ]
+  },
+  {
+    title: "Part 3: Reading Comprehension",
+    arTitle: "القسم الثالث: قطعة القراءة والفهم",
+    passage: "Layla lives in a modern apartment on the fourth floor. There are two bedrooms, a living room, a kitchen, and a bathroom. The living room has a big sofa, an armchair, and a TV. There is a nice balcony in front of the living room with a great view of the sea. In the kitchen, there is a stove and a refrigerator, but there isn't a dryer.",
+    items: [
+      { q: "What floor is Layla's apartment on?", opts: ["First floor", "Second floor", "Fourth floor"], ans: "Fourth floor", note: "شقة ليلى في الطابق الرابع." },
+      { q: "How many bedrooms are in the apartment?", opts: ["One", "Two", "Three"], ans: "Two", note: "توجد غرفتا نوم." },
+      { q: "What is in front of the living room?", opts: ["A garage", "A balcony", "A garden"], ans: "A balcony", note: "توجد شرفة أمام غرفة الجلوس." },
+      { q: "What view does the balcony have?", opts: ["The mountains", "The sea", "The desert"], ans: "The sea", note: "إطلالة رائعة على البحر." },
+      { q: "True or False: There is a dryer in the kitchen.", opts: ["True", "False"], ans: "False", note: "خطأ؛ لا توجد نشافة ملابس في المطبخ." },
+      { q: "What is in the living room?", opts: ["A sofa, an armchair, and a TV", "A bed and a desk", "A stove and a sink"], ans: "A sofa, an armchair, and a TV", note: "أريكة وكرسي بذراعين وتلفاز." }
+    ]
+  },
+  {
+    title: "Part 4: Quick Check — Rooms, Objects & Location",
+    arTitle: "القسم الرابع: مراجعة سريعة للأماكن والأثاث",
+    items: [
+      { q: "A ______ is for washing dishes.", opts: ["dishwasher", "washer", "dryer"], ans: "dishwasher", note: "غسالة الصحون." },
+      { q: "You dry wet clothes in a ______.", opts: ["dryer", "stove", "microwave"], ans: "dryer", note: "النشافة لتجفيف الملابس." },
+      { q: "You eat dinner in the ______.", opts: ["dining room", "bathroom", "garage"], ans: "dining room", note: "غرفة الطعام." },
+      { q: "You take a shower in the ______.", opts: ["bathroom", "kitchen", "living room"], ans: "bathroom", note: "الحمام." },
+      { q: "A ______ keeps your room bright at night.", opts: ["lamp", "rug", "closet"], ans: "lamp", note: "المصباح." },
+      { q: "You look at yourself in a ______.", opts: ["mirror", "shelf", "cabinet"], ans: "mirror", note: "المرآة." },
+      { q: "There isn't a TV ______ a computer in the dining room.", opts: ["or", "but", "and"], ans: "or", note: "نستخدم or مع النفي." },
+      { q: "The books are ______ the shelf.", opts: ["on", "under", "behind"], ans: "on", note: "الكتب على الرف." }
+    ]
+  }
+];
+
+function stripHtml(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const preferred = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+  for (const name of preferred) {
+    const f = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us") && v.name.includes(name));
+    if (f) return f;
+  }
+  return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+         voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+
+function speak(text, rate = 0.95) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+let globalNum = 1;
+document.getElementById("examRoot").innerHTML = sections.map(sec => {
+  const passageHtml = sec.passage
+    ? `<div class="passage-box">${sec.passage} <button class="audio-mini" onclick='speak(${JSON.stringify(sec.passage)}, 0.95)'>🔊 Listen</button></div>`
+    : "";
+  const cards = sec.items.map(item => {
+    const n = globalNum++;
+    return `
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-text"><span class="q-num">${n}</span>${item.q}</div>
+          <button class="audio-mini" onclick='speak(${JSON.stringify(item.q)}, 0.95)'>🔊</button>
+        </div>
+        <div class="opts">${item.opts.map(o => `<span class="opt-pill">${o}</span>`).join("")}</div>
+        <button class="ans-btn" onclick="document.getElementById('a-${n}').classList.toggle('show')">إظهار الإجابة</button>
+        <div class="ans-box" id="a-${n}">الإجابة: <span class="en-ans">${item.ans}</span><br>${item.note}</div>
+      </div>
+    `;
+  }).join("");
+  return `
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <h2 style="direction:ltr; text-align:left;">${sec.title}</h2>
+          <div style="color:var(--muted); font-size:0.9rem;">${sec.arTitle}</div>
+        </div>
+        <span class="section-count">${sec.items.length} سؤال</span>
+      </div>
+      ${passageHtml}
+      ${cards}
+    </section>
+  `;
+}).join("");
+
+document.getElementById("totalQ").textContent = globalNum - 1;
+function toggleAll(show) { document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show)); }
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

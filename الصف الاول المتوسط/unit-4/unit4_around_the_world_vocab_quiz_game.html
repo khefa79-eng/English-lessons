@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4: Around the World — Vocab Quiz Game | Mrs. Kheffa El-Etriby</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --primary: #1e3a5f;
+      --primary-dark: #142842;
+      --accent: #0ea5e9;
+      --teal: #0f766e;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --amber: #f59e0b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(30, 58, 95, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Repeating Diagonal Watermark */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      opacity: 0.05;
+    }
+    .watermark-grid {
+      position: absolute;
+      width: 220%;
+      height: 220%;
+      top: -60%;
+      left: -60%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(360px, 1fr));
+      gap: 72px;
+      transform: rotate(-28deg);
+    }
+    .watermark-item {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e3a5f;
+      white-space: nowrap;
+      user-select: none;
+      text-align: center;
+    }
+
+    /* Header */
+    .top-header {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--teal) 100%);
+      color: #fff;
+      padding: 16px 20px 22px;
+      box-shadow: 0 6px 22px rgba(20, 40, 66, 0.22);
+      border-bottom: 4px solid var(--amber);
+    }
+    .brand-bar {
+      max-width: 900px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 10px 16px;
+      backdrop-filter: blur(6px);
+    }
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .brand-name-en {
+      font-size: 1.12rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .brand-meta {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-title {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .header-title h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.35rem, 3vw, 1.95rem);
+      font-weight: 800;
+    }
+    .header-title p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 780px;
+      width: 100%;
+      margin: 26px auto 40px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .start-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+    .start-hero h2 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.55rem;
+    }
+    .start-hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .rules-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+    .rules-box strong { color: var(--primary-dark); }
+
+    .input-group {
+      margin-bottom: 18px;
+      direction: rtl;
+      text-align: right;
+    }
+    .input-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+    .name-input, .select-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1.02rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+      background: #fff;
+    }
+    .name-input:focus, .select-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.2s;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.26);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Quiz Screen */
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .score-pill {
+      background: #f0fdfa;
+      color: var(--teal);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      border: 1px solid #99f6e4;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      text-align: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #dbeafe;
+      border-radius: 16px;
+      padding: 24px 18px;
+      margin-bottom: 22px;
+    }
+    .q-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      direction: rtl;
+    }
+    .q-pos {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .q-cat {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      margin-left: 6px;
+    }
+    .q-arabic {
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: rtl;
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 560px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 60px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+      transform: translateY(-2px);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #065f46 !important;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+    .option-btn.wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #991b1b !important;
+    }
+
+    .feedback-bar {
+      display: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      direction: rtl;
+    }
+    .feedback-bar.show { display: flex; animation: fadeIn 0.2s ease; }
+    .feedback-bar.ok {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success);
+      color: #065f46;
+    }
+    .feedback-bar.err {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger);
+      color: #991b1b;
+    }
+    .feedback-text {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .audio-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .audio-btn:hover { filter: brightness(0.97); }
+
+    .btn-next {
+      width: 100%;
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-next.show { display: block; }
+    .btn-next:hover { background: var(--primary); }
+
+    /* Result Certificate Card */
+    .result-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border: 4px solid var(--primary);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .result-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px dashed #bae6fd;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .cert-brand {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .cert-icon {
+      font-size: 3.4rem;
+      margin: 4px 0 8px;
+    }
+    .cert-student {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 6px 0 4px;
+    }
+    .cert-unit {
+      font-size: 0.98rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .score-display {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: #fff;
+      border: 2px solid var(--teal);
+      border-radius: 16px;
+      padding: 12px 28px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
+    }
+    .score-num {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+    .score-pct {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .motivational-msg {
+      font-size: 1.22rem;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 10px auto 6px;
+      max-width: 520px;
+      direction: rtl;
+    }
+    .motivational-msg.high {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1.5px solid var(--success);
+    }
+    .motivational-msg.encourage {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid var(--amber);
+    }
+    .screenshot-tip {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+      direction: rtl;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
+      margin-bottom: 12px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* Footer */
+    .bottom-footer {
+      position: relative;
+      z-index: 10;
+      background: var(--primary-dark);
+      color: #e2e8f0;
+      padding: 14px 20px;
+      border-top: 4px solid var(--amber);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true">
+    <div class="watermark-grid" id="watermarkGrid"></div>
+  </div>
+
+  <header class="top-header">
+    <div class="brand-bar">
+      <div class="brand-identity">
+        <div class="brand-avatar">🌍</div>
+        <div>
+          <div class="brand-name-en">Mrs. Kheffa El-Etriby</div>
+          <div class="brand-meta">
+            <span>🎓 Online English Teacher</span>
+            <span>•</span>
+            <span dir="ltr">📞 01090570624</span>
+          </div>
+        </div>
+      </div>
+      <div style="font-weight:700; font-size:0.9rem; color:#fde68a;" dir="ltr">SuperGoal 1 • Unit 4</div>
+    </div>
+    <div class="header-title">
+      <h1 dir="ltr">Unit 4: Around the World — Vocab Quiz Game</h1>
+      <p dir="rtl">لعبة اختيارات الكلمات التفاعلية (42 كلمة وعبارة) • اختبر نفسك وأرسل نتيجتك للميس!</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card">
+      <div class="start-hero">
+        <div class="start-badge">SuperGoal 1 • Unit 4: Around the World</div>
+        <h2>Ready to Challenge Yourself? 🎯</h2>
+        <p dir="rtl">أهلاً بك في لعبة كلمات الوحدة الرابعة! اكتب اسمك واختر القسم للبدء.</p>
+      </div>
+
+      <div class="rules-box">
+        <strong>قوانين اللعبة:</strong><br/>
+        • يظهر لك المعنى <strong>بالعربية</strong> وعليك اختيار الكلمة الصحيحة من <strong>4 اختيارات بالإنجليزية</strong>.<br/>
+        • كل سؤال له <strong>محاولة واحدة فقط</strong> (لا يمكن تغيير الإجابة بعد الاختيار).<br/>
+        • في النهاية ستحصل على <strong>بطاقة النتيجة جاهزة للسكرين شوت</strong> ويمكنك إرسالها مباشرة على واتساب!
+      </div>
+
+      <div class="input-group">
+        <label for="studentNameInput">اسم الطالب بالكامل (مطلوب):</label>
+        <input type="text" id="studentNameInput" class="name-input" placeholder="اكتب اسمك هنا..." autocomplete="off" />
+      </div>
+
+      <div class="input-group">
+        <label for="partSelect">اختر الجزء المطلوب:</label>
+        <select id="partSelect" class="select-input">
+          <option value="all">جميع كلمات الوحدة (42 كلمة وعبارة) / All Lessons</option>
+          <option value="nouns">الأسماء والأفعال والصفات (21 كلمة) / Nouns, Verbs &amp; Adjectives</option>
+          <option value="countries">الدول (16 دولة) / Countries</option>
+          <option value="expr">التعبيرات (5 عبارات) / Expressions</option>
+        </select>
+      </div>
+
+      <button id="startBtn" class="btn-primary" disabled onclick="startGame()">
+        🚀 ابدأ اللعبة الآن / Start Game
+      </button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="card hidden">
+      <div class="quiz-top-bar">
+        <div class="progress-pill" id="progressText">Question 1 / 42</div>
+        <div class="score-pill" id="scoreText">Score: 0</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-label">اختر الكلمة أو العبارة الإنجليزية الصحيحة لمعنى:</div>
+        <div>
+          <span class="q-pos" id="questionPos">noun</span>
+          <span class="q-cat" id="questionCat">الأسماء والأفعال والصفات</span>
+        </div>
+        <h2 class="q-arabic" id="questionArabic">عنوان</h2>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="feedback-bar" id="feedbackBar">
+        <div class="feedback-text" id="feedbackText"></div>
+        <button class="audio-btn" id="listenBtn" onclick="speakCurrentWord()">🔊 Listen (en-US)</button>
+      </div>
+
+      <button class="btn-next" id="nextBtn" onclick="nextQuestion()">السؤال التالي / Next Question ➡️</button>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="card hidden">
+      <div class="result-card" id="resultCard">
+        <div class="cert-brand">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+        <div class="cert-icon" id="certIcon">🏆</div>
+        <div class="cert-student" id="certStudentName">اسم الطالب</div>
+        <div class="cert-unit" id="certUnitTitle">SuperGoal 1 • Unit 4: Around the World</div>
+
+        <div class="score-display">
+          <span class="score-num" id="certScore">0 / 42</span>
+          <span class="score-pct" id="certPercent">(0%)</span>
+        </div>
+
+        <div class="motivational-msg" id="certMessage"></div>
+        <div class="screenshot-tip">📸 خُد سكرين شوت لهذه البطاقة أو أرسلها مباشرة على واتساب!</div>
+      </div>
+
+      <a id="whatsappBtn" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+        💬 إرسال النتيجة على واتساب (01090570624)
+      </a>
+
+      <button class="btn-secondary" onclick="restartGame()">🔄 لعب مرة أخرى / Play Again</button>
+    </section>
+  </main>
+
+  <footer class="bottom-footer">
+    <strong>Mrs. Kheffa El-Etriby</strong> — Online English Teacher • <span dir="ltr">📞 01090570624</span> • Unit 4: Around the World
+  </footer>
+
+  <script>
+    // Populate Diagonal Watermark
+    (function initWatermark() {
+      const grid = document.getElementById('watermarkGrid');
+      if (!grid) return;
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'watermark-item';
+        el.textContent = 'Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624';
+        grid.appendChild(el);
+      }
+    })();
+
+    const VOCAB_LIST = [
+  {
+    "word": "address",
+    "ar": "عنوان",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "area code",
+    "ar": "رمز المنطقة",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "avenue",
+    "ar": "جادة / شارع واسع",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "bus",
+    "ar": "حافلة",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "capital",
+    "ar": "عاصمة",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "cell number",
+    "ar": "رقم الجوال",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "country",
+    "ar": "دولة / بلد",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "email",
+    "ar": "بريد إلكتروني",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "home",
+    "ar": "منزل / وطن",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "language",
+    "ar": "لغة",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "nationality",
+    "ar": "جنسية",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "people",
+    "ar": "ناس / أشخاص",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "street",
+    "ar": "شارع",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "telephone number",
+    "ar": "رقم الهاتف",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "tourist",
+    "ar": "سائح",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "viewer",
+    "ar": "مشاهد",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "world",
+    "ar": "العالم",
+    "pos": "noun",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "believe",
+    "ar": "يصدق",
+    "pos": "verb",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "say",
+    "ar": "يقول",
+    "pos": "verb",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "hot",
+    "ar": "حار",
+    "pos": "adjective",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "official",
+    "ar": "رسمي",
+    "pos": "adjective",
+    "cat": "nouns",
+    "catAr": "الأسماء والأفعال والصفات"
+  },
+  {
+    "word": "Saudi Arabia",
+    "ar": "السعودية",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Egypt",
+    "ar": "مصر",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Jordan",
+    "ar": "الأردن",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Oman",
+    "ar": "عُمان",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Syria",
+    "ar": "سوريا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Australia",
+    "ar": "أستراليا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Brazil",
+    "ar": "البرازيل",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Canada",
+    "ar": "كندا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "China",
+    "ar": "الصين",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "England",
+    "ar": "إنجلترا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "France",
+    "ar": "فرنسا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Mexico",
+    "ar": "المكسيك",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Russia",
+    "ar": "روسيا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Spain",
+    "ar": "إسبانيا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "United States",
+    "ar": "الولايات المتحدة",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "Venezuela",
+    "ar": "فنزويلا",
+    "pos": "country",
+    "cat": "countries",
+    "catAr": "الدول"
+  },
+  {
+    "word": "on business",
+    "ar": "في رحلة عمل",
+    "pos": "idiom",
+    "cat": "expr",
+    "catAr": "التعبيرات"
+  },
+  {
+    "word": "on vacation",
+    "ar": "في إجازة",
+    "pos": "idiom",
+    "cat": "expr",
+    "catAr": "التعبيرات"
+  },
+  {
+    "word": "Excuse me.",
+    "ar": "معذرة / لو سمحت",
+    "pos": "expression",
+    "cat": "expr",
+    "catAr": "التعبيرات"
+  },
+  {
+    "word": "How about you?",
+    "ar": "ماذا عنك؟",
+    "pos": "expression",
+    "cat": "expr",
+    "catAr": "التعبيرات"
+  },
+  {
+    "word": "Where are you from?",
+    "ar": "من أين أنت؟",
+    "pos": "expression",
+    "cat": "expr",
+    "catAr": "التعبيرات"
+  }
+];
+
+    const PART_LABELS = {
+      all: 'All Lessons (42 items)',
+      nouns: 'Nouns, Verbs & Adjectives (21 items)',
+      countries: 'Countries (16 items)',
+      expr: 'Expressions (5 items)'
+    };
+
+    let studentName = '';
+    let selectedPart = 'all';
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let currentCorrectWord = '';
+
+    const nameInput = document.getElementById('studentNameInput');
+    const startBtn = document.getElementById('startBtn');
+
+    nameInput.addEventListener('input', () => {
+      startBtn.disabled = nameInput.value.trim().length < 2;
+    });
+
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !startBtn.disabled) {
+        startGame();
+      }
+    });
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestions(part) {
+      const targetList = part === 'all' ? VOCAB_LIST : VOCAB_LIST.filter(v => v.cat === part);
+      const shuffledTarget = shuffle(targetList);
+      return shuffledTarget.map(item => {
+        const sameCatPos = VOCAB_LIST.filter(v => v.word !== item.word && v.cat === item.cat && v.pos === item.pos);
+        const sameCat = VOCAB_LIST.filter(v => v.word !== item.word && v.cat === item.cat && v.pos !== item.pos);
+        const samePos = VOCAB_LIST.filter(v => v.word !== item.word && v.cat !== item.cat && v.pos === item.pos);
+        const others = VOCAB_LIST.filter(v => v.word !== item.word && v.cat !== item.cat && v.pos !== item.pos);
+        const pool = [...shuffle(sameCatPos), ...shuffle(sameCat), ...shuffle(samePos), ...shuffle(others)];
+        const distractors = [];
+        for (const candidate of pool) {
+          if (!distractors.includes(candidate.word) && candidate.word !== item.word) {
+            distractors.push(candidate.word);
+          }
+          if (distractors.length === 3) break;
+        }
+        const options = shuffle([item.word, ...distractors]);
+        return {
+          ar: item.ar,
+          pos: item.pos,
+          catAr: item.catAr,
+          correct: item.word,
+          options: options
+        };
+      });
+    }
+
+    function startGame() {
+      studentName = nameInput.value.trim();
+      if (!studentName) return;
+      selectedPart = document.getElementById('partSelect').value;
+      questions = buildQuestions(selectedPart);
+      currentIndex = 0;
+      score = 0;
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = questions[currentIndex];
+      currentCorrectWord = q.correct;
+
+      document.getElementById('progressText').textContent = `Question ${currentIndex + 1} / ${questions.length}`;
+      document.getElementById('scoreText').textContent = `Score: ${score}`;
+      document.getElementById('progressFill').style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+      document.getElementById('questionPos').textContent = q.pos;
+      document.getElementById('questionCat').textContent = q.catAr;
+      document.getElementById('questionArabic').textContent = q.ar;
+
+      const optionsGrid = document.getElementById('optionsGrid');
+      optionsGrid.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(btn, opt, q.correct);
+        optionsGrid.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBar');
+      fb.className = 'feedback-bar';
+      document.getElementById('nextBtn').classList.remove('show');
+    }
+
+    function selectOption(selectedBtn, chosen, correct) {
+      if (answered) return;
+      answered = true;
+
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === correct) {
+          b.classList.add('correct');
+          b.innerHTML = `✅ ${correct}`;
+        }
+      });
+
+      const fb = document.getElementById('feedbackBar');
+      const fbText = document.getElementById('feedbackText');
+
+      if (chosen === correct) {
+        score++;
+        document.getElementById('scoreText').textContent = `Score: ${score}`;
+        fb.className = 'feedback-bar show ok';
+        fbText.textContent = `إجابة صحيحة! أحسنت يا ${studentName} 🎉`;
+      } else {
+        selectedBtn.classList.add('wrong');
+        selectedBtn.innerHTML = `❌ ${chosen}`;
+        fb.className = 'feedback-bar show err';
+        fbText.textContent = `إجابة خاطئة! الإجابة الصحيحة هي: ${correct}`;
+      }
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.textContent = (currentIndex === questions.length - 1)
+        ? 'عرض النتيجة النهائية / Show Result 🏆'
+        : 'السؤال التالي / Next Question ➡️';
+      nextBtn.classList.add('show');
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function speakCurrentWord() {
+      if (!('speechSynthesis' in window) || !currentCorrectWord) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(currentCorrectWord);
+      utter.lang = 'en-US';
+      utter.rate = 0.8;
+      const voices = window.speechSynthesis.getVoices();
+      const usVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-us'))
+                   || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (usVoice) utter.voice = usVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function showResults() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.remove('hidden');
+
+      const total = questions.length;
+      const pct = Math.round((score / total) * 100);
+      const partLabel = PART_LABELS[selectedPart] || 'Unit 4: Around the World';
+
+      document.getElementById('certStudentName').textContent = studentName;
+      document.getElementById('certUnitTitle').textContent = `SuperGoal 1 • Unit 4: Around the World — ${partLabel}`;
+      document.getElementById('certScore').textContent = `${score} / ${total}`;
+      document.getElementById('certPercent').textContent = `(${pct}%)`;
+
+      const msgEl = document.getElementById('certMessage');
+      const iconEl = document.getElementById('certIcon');
+
+      let msgText = '';
+      if (score >= total - 1) {
+        iconEl.textContent = '🏆';
+        msgText = 'Bravo! ممتاز يا بطل! أداء رائع جداً! 🌟';
+        msgEl.className = 'motivational-msg high';
+      } else {
+        iconEl.textContent = '💪';
+        msgText = 'شد حيلك وذاكر أكتر المرة الجاية! تقدر تحقق درجة أعلى! 📚';
+        msgEl.className = 'motivational-msg encourage';
+      }
+      msgEl.textContent = msgText;
+
+      const waMessage = `السلام عليكم مس خفه،%0Aأنا الطالب/ة: *${encodeURIComponent(studentName)}*%0Aأنهيت لعبة الكلمات: *SuperGoal 1 - Unit 4: Around the World (${encodeURIComponent(partLabel)})*%0Aالنتيجة: *${score} / ${total} (${pct}%)*`;
+      document.getElementById('whatsappBtn').href = `https://wa.me/201090570624?text=${waMessage}`;
+    }
+
+    function restartGame() {
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 - Unit 4: Around the World | Vocabulary</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #142842;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; position: relative;
+  }
+  .watermark-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    opacity: 0.045; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around;
+  }
+  .watermark-item {
+    transform: rotate(-30deg); font-size: 1.05rem; font-weight: 800;
+    color: var(--navy); white-space: nowrap; padding: 36px 40px; user-select: none;
+  }
+  .page-wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #274c77 65%, var(--teal) 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 10px 28px rgba(30,58,95,0.2);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .series-badge {
+    display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem;
+    font-weight: 700; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .brand-header h1 { font-size: 1.55rem; font-weight: 800; line-height: 1.25; }
+  .brand-header .sub { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
+  .teacher-badge {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px; padding: 10px 16px; text-align: right; min-width: 245px;
+  }
+  .teacher-badge .t-name { font-weight: 800; font-size: 0.98rem; }
+  .teacher-badge .t-title { font-size: 0.82rem; color: #fde68a; font-weight: 600; }
+  .teacher-badge .t-phone { font-size: 0.85rem; color: #e2e8f0; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .search-box {
+    flex: 1 1 220px; padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 0.95rem; outline: none;
+  }
+  .search-box:focus { border-color: var(--teal); }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1.5px solid var(--border); background: #f8fafc; color: var(--navy);
+    padding: 7px 12px; border-radius: 9px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .voice-btn {
+    background: var(--gold); color: #fff; border: none; padding: 8px 14px;
+    border-radius: 9px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .stats-bar {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 14px; font-size: 0.9rem; color: var(--muted); font-weight: 600;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .vocab-card {
+    background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--teal);
+    border-radius: 14px; padding: 15px 16px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .vocab-card.cat-countries { border-top-color: var(--gold); }
+  .vocab-card.cat-expr { border-top-color: var(--navy); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .word-en { font-size: 1.15rem; font-weight: 800; color: var(--navy); direction: ltr; text-align: left; }
+  .pos-tag {
+    font-size: 0.72rem; font-weight: 700; background: var(--teal-light); color: var(--teal);
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .cat-countries .pos-tag { background: var(--gold-light); color: #92400e; }
+  .cat-expr .pos-tag { background: #e2e8f0; color: var(--navy); }
+  .word-ar {
+    font-size: 1.03rem; font-weight: 700; color: var(--teal); direction: rtl; text-align: right;
+    margin-bottom: 8px; background: #f8fafc; padding: 5px 10px; border-radius: 8px;
+  }
+  .example-box {
+    font-size: 0.9rem; color: #334155; direction: ltr; text-align: left;
+    margin-bottom: 10px; padding-left: 10px; border-left: 3px solid var(--border);
+  }
+  .example-ar { font-size: 0.82rem; color: var(--muted); direction: rtl; text-align: right; margin-top: 3px; }
+  .card-actions { display: flex; gap: 8px; margin-top: auto; }
+  .speak-btn {
+    flex: 1; border: none; background: var(--navy); color: #fff; padding: 7px 10px;
+    border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .speak-btn.sent { background: var(--teal); }
+  .table-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; margin-top: 24px; overflow-x: auto;
+  }
+  .table-card h2 { color: var(--navy); font-size: 1.2rem; margin-bottom: 10px; }
+  table.cc-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  table.cc-table th, table.cc-table td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; }
+  table.cc-table th { background: var(--navy); color: #fff; }
+  table.cc-table td.ar { direction: rtl; text-align: right; color: var(--teal); font-weight: 700; }
+  .brand-footer {
+    margin-top: 28px; background: var(--navy); color: #e2e8f0; border-radius: 14px;
+    padding: 16px 20px; text-align: center; font-size: 0.88rem;
+  }
+  .brand-footer strong { color: #fde68a; }
+  @media print { .toolbar, .card-actions { display: none; } }
+</style>
+</head>
+<body>
+<div class="watermark-layer" id="watermarkLayer"></div>
+
+<div class="page-wrap">
+  <header class="brand-header">
+    <div>
+      <span class="series-badge">Super Goal 1 (أول متوسط) &bull; Unit 4 &bull; Vocabulary</span>
+      <h1>Unit 4: Around the World &mdash; Vocabulary</h1>
+      <div class="sub">Countries, Nationalities, Capitals &amp; Personal Information &bull; en-US Audio</div>
+    </div>
+    <div class="teacher-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-title">Online English Teacher</div>
+      <div class="t-phone">&#128222; 01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" class="search-box" id="searchBox" placeholder="Search English word or Arabic meaning...">
+    <div class="filter-group" id="filterGroup">
+      <button class="filter-btn active" data-cat="all">All (42)</button>
+      <button class="filter-btn" data-cat="nouns">Nouns &amp; Verbs (21)</button>
+      <button class="filter-btn" data-cat="countries">Countries &amp; Nationalities (16)</button>
+      <button class="filter-btn" data-cat="expr">Expressions (5)</button>
+    </div>
+    <button class="voice-btn" id="testVoiceBtn">&#128266; Test Voice</button>
+  </div>
+
+  <div class="stats-bar">
+    <span id="countLabel">Showing 42 of 42 items</span>
+    <span>Click <strong>Word</strong> (0.92x) or <strong>Sentence</strong> (0.95x) for American English audio</span>
+  </div>
+
+  <div class="grid" id="vocabGrid"></div>
+
+  <section class="table-card">
+    <h2>Countries, Nationalities &amp; Capitals Reference Table (SB p. 27)</h2>
+    <table class="cc-table">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Nationality</th>
+          <th>Capital</th>
+          <th>Code</th>
+          <th style="text-align:right;">الدولة / الجنسية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Saudi Arabia</td><td>Saudi</td><td>Riyadh</td><td>+966</td><td class="ar">السعودية / سعودي</td></tr>
+        <tr><td>Egypt</td><td>Egyptian</td><td>Cairo</td><td>+20</td><td class="ar">مصر / مصري</td></tr>
+        <tr><td>Jordan</td><td>Jordanian</td><td>Amman</td><td>-</td><td class="ar">الأردن / أردني</td></tr>
+        <tr><td>Oman</td><td>Omani</td><td>Muscat</td><td>-</td><td class="ar">عُمان / عُماني</td></tr>
+        <tr><td>Syria</td><td>Syrian</td><td>Damascus</td><td>-</td><td class="ar">سوريا / سوري</td></tr>
+        <tr><td>Australia</td><td>Australian</td><td>Canberra</td><td>+61</td><td class="ar">أستراليا / أسترالي</td></tr>
+        <tr><td>Brazil</td><td>Brazilian</td><td>Brasilia</td><td>-</td><td class="ar">البرازيل / برازيلي</td></tr>
+        <tr><td>Canada</td><td>Canadian</td><td>Ottawa</td><td>-</td><td class="ar">كندا / كندي</td></tr>
+        <tr><td>China</td><td>Chinese</td><td>Beijing</td><td>+86</td><td class="ar">الصين / صيني</td></tr>
+        <tr><td>England</td><td>English</td><td>London</td><td>-</td><td class="ar">إنجلترا / إنجليزي</td></tr>
+        <tr><td>France</td><td>French</td><td>Paris</td><td>-</td><td class="ar">فرنسا / فرنسي</td></tr>
+        <tr><td>Mexico</td><td>Mexican</td><td>Mexico City</td><td>+52</td><td class="ar">المكسيك / مكسيكي</td></tr>
+        <tr><td>Russia</td><td>Russian</td><td>Moscow</td><td>-</td><td class="ar">روسيا / روسي</td></tr>
+        <tr><td>Spain</td><td>Spanish</td><td>Madrid</td><td>+34</td><td class="ar">إسبانيا / إسباني</td></tr>
+        <tr><td>United States</td><td>American</td><td>Washington, D.C.</td><td>+1</td><td class="ar">أمريكا / أمريكي</td></tr>
+        <tr><td>Venezuela</td><td>Venezuelan</td><td>Caracas</td><td>-</td><td class="ar">فنزويلا / فنزويلي</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="brand-footer">
+    <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone / WhatsApp: <strong>01090570624</strong><br>
+    Super Goal 1 (أول متوسط) &mdash; Saudi Fast Revision Series &bull; Unit 4: Around the World
+  </footer>
+</div>
+
+<script>
+const SpeechEngine = {
+  bestVoice: null,
+  init() {
+    const pick = () => {
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enUS = voices.filter(v => (v.lang || '').toLowerCase() === 'en-us');
+      const pool = enUS.length ? enUS : voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+      this.bestVoice = pool.find(v => preferred.some(p => v.name.includes(p))) || pool[0] || null;
+    };
+    pick();
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = pick;
+    }
+  },
+  clean(text) {
+    return String(text || '').replace(/<[^>]*>/g, ' ').replace(/\//g, ' or ').replace(/\s+/g, ' ').trim();
+  },
+  speak(text, rate = 0.92) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(this.clean(text));
+    u.lang = 'en-US';
+    u.rate = Math.min(1.05, Math.max(0.88, rate));
+    if (this.bestVoice) u.voice = this.bestVoice;
+    window.speechSynthesis.speak(u);
+  }
+};
+SpeechEngine.init();
+
+const VOCAB = [
+  // Nouns & Verbs & Adjectives (21)
+  { en: "address", ar: "عنوان", pos: "noun", cat: "nouns", ex: "My address is 219 King Street.", exAr: "عنواني هو ٢١٩ شارع الملك." },
+  { en: "area code", ar: "رمز المنطقة", pos: "noun", cat: "nouns", ex: "The area code for my city is 305.", exAr: "رمز المنطقة لمدينتي هو ٣٠٥." },
+  { en: "avenue", ar: "جادة / شارع واسع", pos: "noun", cat: "nouns", ex: "She lives on Emerson Avenue.", exAr: "هي تعيش في جادة إيمرسون." },
+  { en: "bus", ar: "حافلة", pos: "noun", cat: "nouns", ex: "Here is our bus to the airport.", exAr: "ها هي حافلتنا إلى المطار." },
+  { en: "capital", ar: "عاصمة", pos: "noun", cat: "nouns", ex: "Riyadh is the capital of Saudi Arabia.", exAr: "الرياض هي عاصمة المملكة العربية السعودية." },
+  { en: "cell number", ar: "رقم الجوال", pos: "noun", cat: "nouns", ex: "Here is my email and cell number.", exAr: "إليك بريدي الإلكتروني ورقم جوالي." },
+  { en: "country", ar: "دولة / بلد", pos: "noun", cat: "nouns", ex: "What country are you from?", exAr: "من أي بلد أنت؟" },
+  { en: "email", ar: "بريد إلكتروني", pos: "noun", cat: "nouns", ex: "My email address is a.friend@mail.sa.", exAr: "عنوان بريدي الإلكتروني هو a.friend@mail.sa." },
+  { en: "home", ar: "منزل / وطن", pos: "noun", cat: "nouns", ex: "What is your home address?", exAr: "ما هو عنوان منزلك؟" },
+  { en: "language", ar: "لغة", pos: "noun", cat: "nouns", ex: "The official language in Mexico is Spanish.", exAr: "اللغة الرسمية في المكسيك هي الإسبانية." },
+  { en: "nationality", ar: "جنسية", pos: "noun", cat: "nouns", ex: "What is your nationality? I am Saudi.", exAr: "ما جنسيتك؟ أنا سعودي." },
+  { en: "people", ar: "ناس / أشخاص", pos: "noun", cat: "nouns", ex: "People from all around the world visit New York.", exAr: "الناس من جميع أنحاء العالم يزورون نيويورك." },
+  { en: "street", ar: "شارع", pos: "noun", cat: "nouns", ex: "He lives on 297 Birch Street.", exAr: "هو يعيش في ٢٩٧ شارع بيرش." },
+  { en: "telephone number", ar: "رقم الهاتف", pos: "noun", cat: "nouns", ex: "What is your telephone number?", exAr: "ما هو رقم هاتفك؟" },
+  { en: "tourist", ar: "سائح", pos: "noun", cat: "nouns", ex: "Hello. Are you a tourist?", exAr: "مرحباً. هل أنت سائح؟" },
+  { en: "viewer", ar: "مشاهد", pos: "noun", cat: "nouns", ex: "Say hi to our viewers!", exAr: "قل مرحباً لمشاهدينا!" },
+  { en: "world", ar: "العالم", pos: "noun", cat: "nouns", ex: "They are from all around the world.", exAr: "هم من جميع أنحاء العالم." },
+  { en: "believe", ar: "يصدق", pos: "verb", cat: "nouns", ex: "I am in New York. Can you believe it?", exAr: "أنا في نيويورك. هل تصدق ذلك؟" },
+  { en: "say", ar: "يقول", pos: "verb", cat: "nouns", ex: "For zero, we often say oh.", exAr: "للرقم صفر، غالباً ما نقول أوه." },
+  { en: "hot", ar: "حار", pos: "adj", cat: "nouns", ex: "Is it hot in Jordan in the summer?", exAr: "هل الجو حار في الأردن صيفاً؟" },
+  { en: "official", ar: "رسمي", pos: "adj", cat: "nouns", ex: "English and French are official languages in Canada.", exAr: "الإنجليزية والفرنسية لغتان رسميتان في كندا." },
+
+  // Countries & Nationalities (16)
+  { en: "Saudi Arabia / Saudi", ar: "السعودية / سعودي", pos: "country/nat", cat: "countries", ex: "I am from Saudi Arabia. I am Saudi.", exAr: "أنا من السعودية. أنا سعودي." },
+  { en: "Egypt / Egyptian", ar: "مصر / مصري", pos: "country/nat", cat: "countries", ex: "Mahmoud is from Egypt. He is Egyptian.", exAr: "محمود من مصر. هو مصري." },
+  { en: "Jordan / Jordanian", ar: "الأردن / أردني", pos: "country/nat", cat: "countries", ex: "A person from Jordan is Jordanian.", exAr: "الشخص من الأردن أردني." },
+  { en: "Oman / Omani", ar: "عُمان / عُماني", pos: "country/nat", cat: "countries", ex: "He lives in Muscat, Oman. He is Omani.", exAr: "يعيش في مسقط بعُمان. هو عُماني." },
+  { en: "Syria / Syrian", ar: "سوريا / سوري", pos: "country/nat", cat: "countries", ex: "Damascus is the capital of Syria.", exAr: "دمشق هي عاصمة سوريا." },
+  { en: "Australia / Australian", ar: "أستراليا / أسترالي", pos: "country/nat", cat: "countries", ex: "Tom is from Australia. He is Australian.", exAr: "توم من أستراليا. هو أسترالي." },
+  { en: "Brazil / Brazilian", ar: "البرازيل / برازيلي", pos: "country/nat", cat: "countries", ex: "The capital of Brazil is Brasilia.", exAr: "عاصمة البرازيل هي برازيليا." },
+  { en: "Canada / Canadian", ar: "كندا / كندي", pos: "country/nat", cat: "countries", ex: "Ottawa is the capital of Canada.", exAr: "أوتاوا هي عاصمة كندا." },
+  { en: "China / Chinese", ar: "الصين / صيني", pos: "country/nat", cat: "countries", ex: "He is from Shanghai, China. He is Chinese.", exAr: "هو من شنغهاي في الصين. هو صيني." },
+  { en: "England / English", ar: "إنجلترا / إنجليزي", pos: "country/nat", cat: "countries", ex: "John and Paul are English. They are from Liverpool.", exAr: "جون وبول إنجليزيان. هما من ليفربول." },
+  { en: "France / French", ar: "فرنسا / فرنسي", pos: "country/nat", cat: "countries", ex: "Paris is the capital of France.", exAr: "باريس هي عاصمة فرنسا." },
+  { en: "Mexico / Mexican", ar: "المكسيك / مكسيكي", pos: "country/nat", cat: "countries", ex: "We are from Mexico City, Mexico.", exAr: "نحن من مكسيكو سيتي في المكسيك." },
+  { en: "Russia / Russian", ar: "روسيا / روسي", pos: "country/nat", cat: "countries", ex: "Moscow is in Russia.", exAr: "موسكو تقع في روسيا." },
+  { en: "Spain / Spanish", ar: "إسبانيا / إسباني", pos: "country/nat", cat: "countries", ex: "Madrid is the capital of Spain.", exAr: "مدريد هي عاصمة إسبانيا." },
+  { en: "United States / American", ar: "الولايات المتحدة / أمريكي", pos: "country/nat", cat: "countries", ex: "Washington, D.C. is the capital of the United States.", exAr: "واشنطن العاصمة هي عاصمة الولايات المتحدة." },
+  { en: "Venezuela / Venezuelan", ar: "فنزويلا / فنزويلي", pos: "country/nat", cat: "countries", ex: "Caracas is the capital of Venezuela.", exAr: "كراكاس هي عاصمة فنزويلا." },
+
+  // Expressions (5)
+  { en: "on business", ar: "في رحلة عمل", pos: "idiom", cat: "expr", ex: "Mr. Omar is here on business.", exAr: "السيد عمر هنا في رحلة عمل." },
+  { en: "on vacation", ar: "في إجازة", pos: "idiom", cat: "expr", ex: "Pat is on vacation in Brazil.", exAr: "بات في إجازة في البرازيل." },
+  { en: "Excuse me.", ar: "معذرة / لو سمحت", pos: "expression", cat: "expr", ex: "Excuse me. Is this the Airport Shuttle stop?", exAr: "معذرة. هل هذا موقف حافلة المطار؟" },
+  { en: "How about you?", ar: "ماذا عنك؟", pos: "expression", cat: "expr", ex: "I am from Saudi Arabia. How about you?", exAr: "أنا من السعودية. ماذا عنك؟" },
+  { en: "Where are you from?", ar: "من أين أنت؟", pos: "expression", cat: "expr", ex: "Where are you from? I am from Egypt.", exAr: "من أين أنت؟ أنا من مصر." }
+];
+
+let activeCat = 'all';
+const grid = document.getElementById('vocabGrid');
+const searchBox = document.getElementById('searchBox');
+const countLabel = document.getElementById('countLabel');
+
+function render() {
+  const q = searchBox.value.trim().toLowerCase();
+  const filtered = VOCAB.filter(item => {
+    const catOk = activeCat === 'all' || item.cat === activeCat;
+    const qOk = !q || item.en.toLowerCase().includes(q) || item.ar.includes(q) || item.ex.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  countLabel.textContent = `Showing ${filtered.length} of ${VOCAB.length} items`;
+  grid.innerHTML = filtered.map(item => `
+    <div class="vocab-card cat-${item.cat}">
+      <div>
+        <div class="card-top">
+          <div class="word-en">${item.en}</div>
+          <span class="pos-tag">${item.pos}</span>
+        </div>
+        <div class="word-ar">${item.ar}</div>
+        <div class="example-box">
+          ${item.ex}
+          <div class="example-ar">${item.exAr}</div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="speak-btn" onclick="speakWord(${VOCAB.indexOf(item)})">&#128266; Word</button>
+        <button class="speak-btn sent" onclick="speakSent(${VOCAB.indexOf(item)})">&#128266; Sentence</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.speakWord = i => SpeechEngine.speak(VOCAB[i].en, 0.92);
+window.speakSent = i => SpeechEngine.speak(VOCAB[i].ex, 0.95);
+
+document.getElementById('filterGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat;
+  render();
+});
+searchBox.addEventListener('input', render);
+document.getElementById('testVoiceBtn').addEventListener('click', () => {
+  SpeechEngine.speak("Welcome to Super Goal 1, Unit 4: Around the World, with Mrs. Kheffa El-Etriby.", 0.95);
+});
+
+const wm = document.getElementById('watermarkLayer');
+for (let i = 0; i < 24; i++) {
+  const el = document.createElement('div');
+  el.className = 'watermark-item';
+  el.textContent = 'Mrs. Kheffa El-Etriby • 01090570624';
+  wm.appendChild(el);
+}
+render();
+</script>
+</body>
+</html>

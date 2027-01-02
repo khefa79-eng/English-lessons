@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 - Unit 4: Around the World | Grammar</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --blue-bg: #eff6ff; --blue-border: #3b82f6;
+    --green-bg: #f0fdf4; --green-border: #16a34a;
+    --purple-bg: #faf5ff; --purple-border: #9333ea;
+    --bg: #f4f7fa; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; position: relative;
+  }
+  .watermark-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    opacity: 0.045; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around;
+  }
+  .watermark-item {
+    transform: rotate(-30deg); font-size: 1.05rem; font-weight: 800;
+    color: var(--navy); white-space: nowrap; padding: 36px 40px; user-select: none;
+  }
+  .page-wrap { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 18px 16px 48px; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #274c77 65%, var(--teal) 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 10px 28px rgba(30,58,95,0.2);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .series-badge {
+    display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem;
+    font-weight: 700; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .brand-header h1 { font-size: 1.55rem; font-weight: 800; }
+  .brand-header .sub { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
+  .teacher-badge {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px; padding: 10px 16px; text-align: right; min-width: 245px;
+  }
+  .teacher-badge .t-name { font-weight: 800; font-size: 0.98rem; }
+  .teacher-badge .t-title { font-size: 0.82rem; color: #fde68a; font-weight: 600; }
+  .teacher-badge .t-phone { font-size: 0.85rem; color: #e2e8f0; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-section {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .rule-title {
+    font-size: 1.25rem; font-weight: 800; color: var(--navy);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 2px solid var(--teal-light); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .rule-title .ar-title { font-size: 1.03rem; color: var(--teal); direction: rtl; }
+  .explain-box {
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+    border-left: 5px solid var(--blue-border); background: var(--blue-bg);
+  }
+  .explain-box.green { background: var(--green-bg); border-left-color: var(--green-border); }
+  .explain-box.purple { background: var(--purple-bg); border-left-color: var(--purple-border); }
+  .explain-box .en-note { direction: ltr; text-align: left; font-size: 0.95rem; font-weight: 600; color: #1e293b; }
+  .explain-box .ar-note { direction: rtl; text-align: right; font-size: 0.95rem; color: #334155; margin-top: 6px; }
+
+  .hl-be { background: #fef08a; color: #854d0e; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+  .hl-prep { background: #bbf7d0; color: #166534; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+  .hl-modal { background: #e9d5ff; color: #6b21a8; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+  .hl-wh { background: #bfdbfe; color: #1e40af; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+
+  table.g-table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.92rem; }
+  table.g-table th, table.g-table td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; }
+  table.g-table th { background: var(--navy); color: #fff; }
+
+  .examples-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .ex-row {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .ex-text { flex: 1 1 320px; }
+  .ex-en { direction: ltr; text-align: left; font-weight: 600; color: #0f172a; font-size: 0.96rem; }
+  .ex-ar { direction: rtl; text-align: right; color: var(--muted); font-size: 0.87rem; margin-top: 2px; }
+  .play-mini {
+    background: var(--teal); color: #fff; border: none; border-radius: 8px;
+    padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+
+  .practice-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .ctrl-btn { background: var(--navy); color: #fff; border: none; padding: 8px 14px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+  .ctrl-btn.gold { background: var(--gold); }
+  .q-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .q-num { display: inline-block; background: var(--navy); color: #fff; font-weight: 800; font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+  .q-text { direction: ltr; text-align: left; font-size: 0.98rem; font-weight: 600; color: #0f172a; margin: 6px 0; }
+  .q-choices { direction: ltr; text-align: left; font-size: 0.93rem; color: #334155; margin: 4px 0 10px 22px; }
+  .reveal-btn { background: var(--teal); color: #fff; border: none; padding: 6px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 10px; background: #ecfdf5; border: 1px solid #86efac; border-radius: 9px; padding: 10px 12px; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; text-align: left; font-weight: 800; color: #166534; font-size: 0.95rem; }
+  .ans-ar { direction: rtl; text-align: right; color: #14532d; font-size: 0.88rem; margin-top: 3px; }
+  .brand-footer { margin-top: 28px; background: var(--navy); color: #e2e8f0; border-radius: 14px; padding: 16px 20px; text-align: center; font-size: 0.88rem; }
+  .brand-footer strong { color: #fde68a; }
+  @media print { .play-mini, .practice-controls, .reveal-btn { display: none; } .ans-box { display: block; } }
+</style>
+</head>
+<body>
+<div class="watermark-layer" id="watermarkLayer"></div>
+
+<div class="page-wrap">
+  <header class="brand-header">
+    <div>
+      <span class="series-badge">Super Goal 1 (أول متوسط) &bull; Unit 4 &bull; Grammar</span>
+      <h1>Unit 4: Around the World &mdash; Grammar Guide</h1>
+      <div class="sub">Verb <em>be</em> &bull; Question Word <em>Where</em> &bull; Prepositions <em>from / in / on</em> &bull; Requests &amp; Offers (<em>Can / Will</em>)</div>
+    </div>
+    <div class="teacher-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-title">Online English Teacher</div>
+      <div class="t-phone">&#128222; 01090570624</div>
+    </div>
+  </header>
+
+  <!-- RULE 1 -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>1. Verb <em>be</em> (Negative, Questions &amp; Short Answers)</span>
+      <span class="ar-title">فعل الكينونة (النفي، السؤال، والإجابات القصيرة)</span>
+    </div>
+    <div class="explain-box">
+      <div class="en-note">
+        We use <span class="hl-be">am / is / are</span> to talk about nationality, origin, and basic information.<br>
+        Negative: <strong>I'm not</strong> &bull; <strong>isn't</strong> (= is not) &bull; <strong>aren't</strong> (= are not).
+      </div>
+      <div class="ar-note">
+        نستخدم فعل الكينونة <strong>be (am / is / are)</strong> للحديث عن الجنسية والبلد والمعلومات الشخصية. وفي النفي نضيف <strong>not</strong>، وفي السؤال نبدأ بالفعل المساعد قبل الفاعل.
+      </div>
+    </div>
+    <table class="g-table">
+      <thead>
+        <tr><th>Subject</th><th>Negative (–)</th><th>Question (?)</th><th>Short Answers (+ / –)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>I</strong></td><td>I'm not from the U.S.</td><td>Am I...?</td><td>Yes, I am. / No, I'm not.</td></tr>
+        <tr><td><strong>He / She / It</strong></td><td>He / She / It isn't</td><td>Is he / she / it from Saudi Arabia?</td><td>Yes, he/she/it is. / No, he/she/it isn't.</td></tr>
+        <tr><td><strong>You / We / They</strong></td><td>You / We / They aren't</td><td>Are you / we / they from Saudi Arabia?</td><td>Yes, we/they are. / No, we/they aren't.</td></tr>
+      </tbody>
+    </table>
+    <div class="examples-list" id="exList1"></div>
+  </section>
+
+  <!-- RULE 2 -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>2. Question Word: <em>Where</em> &amp; Prepositions: <em>from, in, on</em></span>
+      <span class="ar-title">أداة السؤال Where وحروف الجر from / in / on</span>
+    </div>
+    <div class="explain-box green">
+      <div class="en-note">
+        &bull; <span class="hl-wh">Where</span> are you/they <span class="hl-prep">from</span>? &nbsp; / &nbsp; <span class="hl-wh">Where</span> is he/she/it <span class="hl-prep">from</span>?<br>
+        &bull; <span class="hl-prep">from</span> + country / city (origin): <em>Sally is <strong>from</strong> England.</em><br>
+        &bull; <span class="hl-prep">in</span> + city / country (location): <em>Rome is <strong>in</strong> Italy.</em><br>
+        &bull; <span class="hl-prep">on</span> + business / vacation: <em>Mr. Omar is here <strong>on</strong> business. Pat is <strong>on</strong> vacation.</em>
+      </div>
+      <div class="ar-note">
+        نستخدم <strong>Where ... from?</strong> للسؤال عن بلد الشخص. ونستخدم:<br>
+        <strong>from</strong> قبل البلد/المدينة للدلالة على الأصل، و<strong>in</strong> قبل المدينة/الدولة للدلالة على الموقع، و<strong>on</strong> مع <strong>business</strong> (عمل) و<strong>vacation</strong> (إجازة).
+      </div>
+    </div>
+    <div class="examples-list" id="exList2"></div>
+  </section>
+
+  <!-- RULE 3 -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>3. Requests &amp; Offers: <em>Can / Will</em> (SB p. 33)</span>
+      <span class="ar-title">الطلبات والعروض المهذبة بـ Can و Will</span>
+    </div>
+    <div class="explain-box purple">
+      <div class="en-note">
+        &bull; <strong>Requests (الطلب):</strong> <span class="hl-modal">Will</span> you help me? / <span class="hl-modal">Can</span> you open the window?<br>
+        &nbsp;&nbsp;<em>Agree:</em> Sure. / Of course. / OK. / No problem. &nbsp;|&nbsp; <em>Refuse:</em> Sorry. I'm busy. / Sorry. I can't.<br>
+        &bull; <strong>Offers (العرض):</strong> I <span class="hl-modal">can</span> help you. / I <span class="hl-modal">will</span> be your partner.<br>
+        &nbsp;&nbsp;<em>Accept:</em> Thank you. / All right. / OK. / Thanks. &nbsp;|&nbsp; <em>Refuse:</em> No thanks. / No, that's all right.
+      </div>
+      <div class="ar-note">
+        نستخدم <strong>Can / Will</strong> لعمل <strong>طلبات مهذبة</strong> أو <strong>تقديم عروض مساعدة</strong>. ولا تنسَ استخدام عبارات التهذيب: <strong>please</strong>، <strong>thank you</strong>، و<strong>you're welcome</strong>.
+      </div>
+    </div>
+    <div class="examples-list" id="exList3"></div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>4. Grammar Practice (20 Questions)</span>
+      <span class="ar-title">تدريبات شاملة على القواعد</span>
+    </div>
+    <div class="practice-controls">
+      <span style="font-size:0.9rem;color:var(--muted);font-weight:600;">Solve each question first, then reveal the model answer.</span>
+      <div style="display:flex;gap:8px;">
+        <button class="ctrl-btn" onclick="toggleAll(true)">Show All Answers</button>
+        <button class="ctrl-btn gold" onclick="toggleAll(false)">Hide All Answers</button>
+      </div>
+    </div>
+    <div id="practiceList"></div>
+  </section>
+
+  <footer class="brand-footer">
+    <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone / WhatsApp: <strong>01090570624</strong><br>
+    Super Goal 1 (أول متوسط) &mdash; Saudi Fast Revision Series &bull; Unit 4: Around the World
+  </footer>
+</div>
+
+<script>
+const SpeechEngine = {
+  bestVoice: null,
+  init() {
+    const pick = () => {
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enUS = voices.filter(v => (v.lang || '').toLowerCase() === 'en-us');
+      const pool = enUS.length ? enUS : voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+      this.bestVoice = pool.find(v => preferred.some(p => v.name.includes(p))) || pool[0] || null;
+    };
+    pick();
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = pick;
+    }
+  },
+  clean(text) {
+    return String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  },
+  speak(text, rate = 0.95) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(this.clean(text));
+    u.lang = 'en-US';
+    u.rate = Math.min(1.05, Math.max(0.88, rate));
+    if (this.bestVoice) u.voice = this.bestVoice;
+    window.speechSynthesis.speak(u);
+  }
+};
+SpeechEngine.init();
+
+const EX1 = [
+  { html: '<span class="hl-be">Are</span> you from Saudi Arabia? Yes, I <span class="hl-be">am</span>.', plain: 'Are you from Saudi Arabia? Yes, I am.', ar: 'هل أنت من السعودية؟ نعم، أنا كذلك.' },
+  { html: '<span class="hl-be">Is</span> Dan from New York? No, he <span class="hl-be">isn\'t</span>.', plain: 'Is Dan from New York? No, he isn\'t.', ar: 'هل دان من نيويورك؟ لا، ليس كذلك.' },
+  { html: 'They <span class="hl-be">aren\'t</span> Russian. They <span class="hl-be">are</span> Polish.', plain: 'They aren\'t Russian. They are Polish.', ar: 'هم ليسوا روساً. هم بولنديون.' },
+  { html: 'I\'m <span class="hl-be">not</span> a tourist. I\'m here on business.', plain: 'I\'m not a tourist. I\'m here on business.', ar: 'أنا لست سائحاً. أنا هنا في رحلة عمل.' },
+  { html: '<span class="hl-be">Is</span> the capital of Brazil Spanish? No, it <span class="hl-be">isn\'t</span>.', plain: 'Is the official language in Brazil Spanish? No, it isn\'t.', ar: 'هل اللغة الرسمية في البرازيل هي الإسبانية؟ لا، ليست كذلك.' }
+];
+
+const EX2 = [
+  { html: '<span class="hl-wh">Where</span> are you <span class="hl-prep">from</span>? I\'m <span class="hl-prep">from</span> Mexico.', plain: 'Where are you from? I\'m from Mexico.', ar: 'من أين أنت؟ أنا من المكسيك.' },
+  { html: '<span class="hl-wh">Where</span> is your friend <span class="hl-prep">from</span>? He\'s <span class="hl-prep">from</span> Oman.', plain: 'Where is your friend from? He\'s from Oman.', ar: 'من أين صديقك؟ هو من عُمان.' },
+  { html: 'Rome is <span class="hl-prep">in</span> Italy.', plain: 'Rome is in Italy.', ar: 'روما تقع في إيطاليا.' },
+  { html: 'Mr. Omar is here <span class="hl-prep">on</span> business.', plain: 'Mr. Omar is here on business.', ar: 'السيد عمر هنا في رحلة عمل.' },
+  { html: 'Pat is <span class="hl-prep">on</span> vacation in Brazil.', plain: 'Pat is on vacation in Brazil.', ar: 'بات في إجازة في البرازيل.' }
+];
+
+const EX3 = [
+  { html: '<span class="hl-modal">Will</span> you help me, please? Sure!', plain: 'Will you help me, please? Sure!', ar: 'هل يمكنك مساعدتي من فضلك؟ بالتأكيد!' },
+  { html: '<span class="hl-modal">Can</span> you open the window, please? OK.', plain: 'Can you open the window, please? OK.', ar: 'هل يمكنك فتح النافذة من فضلك؟ حسناً.' },
+  { html: '<span class="hl-modal">Can</span> you spell your name, please? Of course.', plain: 'Can you spell your name, please? Of course.', ar: 'هل يمكنك تهجئة اسمك من فضلك؟ بالطبع.' },
+  { html: 'I <span class="hl-modal">can</span> give you a pencil. Thank you!', plain: 'I can give you a pencil. Thank you!', ar: 'يمكنني أن أعطيك قلم رصاص. شكراً لك!' },
+  { html: 'I <span class="hl-modal">will</span> be your partner. All right!', plain: 'I will be your partner. All right!', ar: 'سأكون شريكك. حسناً!' }
+];
+
+function renderExamples(id, data) {
+  document.getElementById(id).innerHTML = data.map(ex => `
+    <div class="ex-row">
+      <div class="ex-text">
+        <div class="ex-en">${ex.html}</div>
+        <div class="ex-ar">${ex.ar}</div>
+      </div>
+      <button class="play-mini" onclick="SpeechEngine.speak('${ex.plain.replace(/'/g, "\\'")}', 0.95)">&#128266; Listen</button>
+    </div>
+  `).join('');
+}
+
+const QUESTIONS = [
+  { q: "Choose: ______ they Russian? No, they aren't.", c: "a) Is  b) Are  c) Am", a: "b) Are", ar: "الضمير they يأخذ Are في السؤال." },
+  { q: "Choose: ______ your friend Japanese? No, he isn't.", c: "a) Are  b) Is  c) Am", a: "b) Is", ar: "المفرد (your friend) يأخذ Is." },
+  { q: "Choose: ______ are you from? I am from Egypt.", c: "a) What  b) Where  c) When", a: "b) Where", ar: "نسأل عن المكان أو البلد بـ Where." },
+  { q: "Choose: Sally is ______ England.", c: "a) from  b) on  c) in", a: "a) from", ar: "نستخدم from مع البلد الأصلي." },
+  { q: "Choose: Cairo is ______ Egypt.", c: "a) on  b) from  c) in", a: "c) in", ar: "نستخدم in لبيان موقع المدينة داخل الدولة." },
+  { q: "Choose: Mr. Omar is here ______ business.", c: "a) in  b) from  c) on", a: "c) on", ar: "تعبير ثابت: on business." },
+  { q: "Choose: Are you ______ vacation? Yes, I am.", c: "a) on  b) in  c) from", a: "a) on", ar: "تعبير ثابت: on vacation." },
+  { q: "Choose: Is Seattle in California? No, it ______.", c: "a) aren't  b) isn't  c) am not", a: "b) isn't", ar: "إجابة منفية مختصرة للمفرد غير العاقل." },
+  { q: "Choose: Are you Saudi? Yes, I ______.", c: "a) is  b) are  c) am", a: "c) am", ar: "في الإجابة المثبتة مع I نقول: Yes, I am." },
+  { q: "Choose: ______ you give me your email address, please?", c: "a) Can  b) Are  c) Where", a: "a) Can", ar: "للطلب المهذب نستخدم Can أو Will." },
+  { q: "Complete: We ______ (not be) from the U.S. We're from Canada.", c: "", a: "aren't (are not)", ar: "نفي verb be مع We هو aren't." },
+  { q: "Complete: Where ______ he from? He ______ from Vietnam.", c: "", a: "is / is", ar: "مع he نستخدم is." },
+  { q: "Complete: Manchester and Liverpool ______ (not be) in Spain.", c: "", a: "aren't (are not)", ar: "مدينتان (جمع) فتأخذ aren't." },
+  { q: "Complete: What ______ their nationality? They ______ Omani.", c: "", a: "is / are", ar: "nationality مفرد (is) وthey جمع (are)." },
+  { q: "Complete: ______ it hot in Jordan? Yes, it ______.", c: "", a: "Is / is", ar: "المفرد غير العاقل it يأخذ Is." },
+  { q: "Correct the mistake: Are Tom from Australia?", c: "", a: "Is Tom from Australia?", ar: "Tom مفرد فيأخذ Is وليس Are." },
+  { q: "Correct the mistake: I am in vacation in Riyadh.", c: "", a: "I am on vacation in Riyadh.", ar: "نستخدم on قبل vacation." },
+  { q: "Correct the mistake: He is here at business.", c: "", a: "He is here on business.", ar: "نستخدم on قبل business." },
+  { q: "Make a polite request with Can: Spell your name.", c: "", a: "Can you spell your name, please?", ar: "طلب مهذب بـ Can وplease." },
+  { q: "Make a polite offer with Will: I / be / your partner.", c: "", a: "I will be your partner.", ar: "عرض مساعدة بـ will." }
+];
+
+document.getElementById('practiceList').innerHTML = QUESTIONS.map((item, i) => `
+  <div class="q-card">
+    <div class="q-text"><span class="q-num">Q${i+1}</span> ${item.q}</div>
+    ${item.c ? `<div class="q-choices">${item.c}</div>` : ''}
+    <button class="reveal-btn" onclick="document.getElementById('ans-${i}').classList.toggle('show')">إظهار الإجابة / Show Answer</button>
+    <div class="ans-box" id="ans-${i}">
+      <div class="ans-en">&#9989; ${item.a}</div>
+      <div class="ans-ar">${item.ar}</div>
+    </div>
+  </div>
+`).join('');
+
+window.toggleAll = show => QUESTIONS.forEach((_, i) => document.getElementById('ans-' + i).classList.toggle('show', show));
+
+renderExamples('exList1', EX1);
+renderExamples('exList2', EX2);
+renderExamples('exList3', EX3);
+
+const wm = document.getElementById('watermarkLayer');
+for (let i = 0; i < 24; i++) {
+  const el = document.createElement('div');
+  el.className = 'watermark-item';
+  el.textContent = 'Mrs. Kheffa El-Etriby • 01090570624';
+  wm.appendChild(el);
+}
+</script>
+</body>
+</html>

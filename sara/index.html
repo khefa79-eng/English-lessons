@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فهرس سارة - Mrs. Kheffa</title>
+<title>فهرس ملفات سارة - Mrs. Kheffa</title>
 <style>
   body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 15px; margin: 0; }
-  .box { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .box { max-width: 650px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
   h2 { text-align: center; color: #0f4c81; margin-top: 0; }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; gap: 10px; }
-  .name { font-weight: bold; font-size: 15px; }
+  .msg { text-align: center; color: #666; padding: 15px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; gap: 10px; flex-wrap: wrap; }
+  .name { font-weight: bold; font-size: 14px; direction: ltr; text-align: left; flex: 1; word-break: break-all; }
   .btns { display: flex; gap: 6px; }
   a, button { padding: 7px 12px; border: none; border-radius: 6px; color: #fff; font-size: 13px; cursor: pointer; text-decoration: none; }
   a { background: #0f4c81; }
@@ -18,32 +19,36 @@
 </head>
 <body>
 <div class="box">
-  <h2>فهرس ملفات سارة (Mrs. Kheffa)</h2>
-  <div id="list"></div>
+  <h2>فهرس ملفات سارة (تلقائي - Mrs. Kheffa)</h2>
+  <div id="list" class="msg">جاري تحميل كل الملفات...</div>
 </div>
 <script>
+const api = "https://api.github.com/repos/khefa79-eng/English-lessons/contents/sara";
 const base = "https://khefa79-eng.github.io/English-lessons/sara/";
-const files = [
-  ["امتحان 1A & 1B", "Exam_Units_1A_1B_Translated.html"],
-  ["امتحان 2A & 2B", "Exam_Units_2A_2B_Translated.html"],
-  ["امتحان 3A & 3B", "Exam_Units_3A_3B_Translated.html"],
-  ["امتحان 4A & 4B", "Exam_Units_4A_4B_Translated.html"],
-  ["مراجعة Unit 1", "Unit1_Review.html"],
-  ["مقال 1: Personality", "Essay_1_Personality.html"],
-  ["مقال 3: Historical Films", "Essay_3_Historical_Films.html"],
-  ["مقال 4: Fears", "Essay_4_Fears_and_Phobias.html"]
-];
 const list = document.getElementById("list");
-files.forEach(([title, file]) => {
-  const url = base + file;
-  list.innerHTML += `<div class="row">
-    <span class="name">${title}</span>
-    <span class="btns">
-      <a href="${url}" target="_blank">فتح</a>
-      <button onclick="copy('${url}', this)">نسخ</button>
-    </span>
-  </div>`;
-});
+
+fetch(api)
+  .then(r => r.json())
+  .then(data => {
+    list.innerHTML = "";
+    list.className = "";
+    const files = data.filter(f => f.type === "file" && f.name !== "index.html");
+    files.forEach(f => {
+      const url = base + f.name;
+      const cleanName = f.name.replace(/\.html$/i, "").replace(/_/g, " ");
+      list.innerHTML += `<div class="row">
+        <span class="name">${cleanName}</span>
+        <span class="btns">
+          <a href="${url}" target="_blank">فتح</a>
+          <button onclick="copy('${url}', this)">نسخ</button>
+        </span>
+      </div>`;
+    });
+  })
+  .catch(() => {
+    list.textContent = "حدث خطأ في تحميل الملفات، تأكدي من الاتصال بالإنترنت.";
+  });
+
 function copy(text, btn) {
   const t = document.createElement("textarea");
   t.value = text;

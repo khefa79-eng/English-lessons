@@ -6,8 +6,9 @@
 <title>فهرس ملفات سارة - Mrs. Kheffa</title>
 <style>
   body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 15px; margin: 0; }
-  .box { max-width: 650px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .box { max-width: 700px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
   h2 { text-align: center; color: #0f4c81; margin-top: 0; }
+  .count { text-align: center; color: #0f4c81; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
   .msg { text-align: center; color: #666; padding: 15px; }
   .row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; gap: 10px; flex-wrap: wrap; }
   .name { font-weight: bold; font-size: 14px; direction: ltr; text-align: left; flex: 1; word-break: break-all; }
@@ -20,22 +21,33 @@
 <body>
 <div class="box">
   <h2>فهرس ملفات سارة (تلقائي - Mrs. Kheffa)</h2>
+  <div id="count" class="count"></div>
   <div id="list" class="msg">جاري تحميل كل الملفات...</div>
 </div>
 <script>
-const api = "https://api.github.com/repos/khefa79-eng/English-lessons/contents/sara";
-const base = "https://khefa79-eng.github.io/English-lessons/sara/";
+const api = "https://api.github.com/repos/khefa79-eng/English-lessons/git/trees/main?recursive=1";
+const base = "https://khefa79-eng.github.io/English-lessons/";
 const list = document.getElementById("list");
+const count = document.getElementById("count");
 
-fetch(api)
+fetch(api + "&t=" + Date.now())
   .then(r => r.json())
   .then(data => {
     list.innerHTML = "";
     list.className = "";
-    const files = data.filter(f => f.type === "file" && f.name !== "index.html");
+    const files = (data.tree || []).filter(f =>
+      f.type === "blob" &&
+      f.path.toLowerCase().startsWith("sara/") &&
+      !f.path.toLowerCase().endsWith("/index.html")
+    );
+    count.textContent = "عدد الملفات: " + files.length;
+    if (!files.length) {
+      list.textContent = "لا توجد ملفات ظاهرة حالياً.";
+      return;
+    }
     files.forEach(f => {
-      const url = base + f.name;
-      const cleanName = f.name.replace(/\.html$/i, "").replace(/_/g, " ");
+      const url = base + f.path;
+      const cleanName = f.path.replace(/^sara\//i, "").replace(/\.html$/i, "").replace(/_/g, " ");
       list.innerHTML += `<div class="row">
         <span class="name">${cleanName}</span>
         <span class="btns">

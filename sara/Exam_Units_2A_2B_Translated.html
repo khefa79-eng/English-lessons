@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam – Units 2A &amp; 2B – Mrs. Kheffa El-Etriby</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Tahoma,Arial,sans-serif;background:#eef3f8;color:#1d2733;line-height:1.5}
+body::before{content:"Mrs. Kheffa El-Etriby";position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,9vw,90px);font-weight:700;color:rgba(11,95,165,.07);transform:rotate(-28deg);white-space:nowrap}
+.wrap{position:relative;z-index:1;max-width:760px;margin:auto;padding:0 12px 40px}
+header{background:linear-gradient(135deg,#0b5fa5,#1b8bd0);color:#fff;border-radius:0 0 18px 18px;padding:18px;text-align:center}
+header h1{margin:0;font-size:24px}header p{margin:4px 0}
+.info{background:#fff;border-radius:12px;padding:10px 14px;margin:12px 0;direction:rtl;text-align:right}
+.card{background:#000;color:#fff;border-radius:6px;padding:16px 20px;margin:14px 0}
+.card h3{margin:0 0 10px;font-size:19px}
+.opt{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font-size:18px;padding:6px 4px;cursor:pointer;border-radius:6px}
+.opt:hover{background:#222}
+.opt.sel{background:#1b4f8a}
+.opt.ok{background:#1d7a3e}.opt.no{background:#a12b2b}
+.sa{background:#2e8b57;color:#fff;border:0;border-radius:8px;padding:6px 14px;margin-top:8px;cursor:pointer;font-weight:600}
+.ans{display:none;margin-top:10px;background:#e6f6ec;color:#12331f;border-left:5px solid #2e8b57;border-radius:6px;padding:8px 12px}
+.ans.show{display:block}
+.fin{background:#fff;border-radius:12px;padding:16px;margin-top:20px;text-align:center}
+.fin input{font-size:18px;padding:8px;width:90%;max-width:360px;border:2px solid #0b5fa5;border-radius:8px}
+.big{background:#0b5fa5;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:18px;cursor:pointer;margin:10px 4px}
+.big:disabled{opacity:.5}
+#res{font-size:20px;margin-top:10px}
+footer{text-align:center;margin-top:18px;font-size:14px;color:#456}
+</style></head><body><div class="wrap">
+<header><h1>Mrs. Kheffa El-Etriby</h1><p>Online English Teacher</p><p>📞 01090570624</p>
+<p style="font-size:18px"><b>Exam – Units 2A &amp; 2B</b></p></header>
+<div class="info"><b>تعليمات:</b> اختار الإجابة الصح لكل سؤال (محاولة واحدة فقط). تقدر تضغط «Show Answer» تحت أي سؤال عشان تشوف الإجابة النموذجية، لكن السؤال اللي تشوف إجابته من غير ما تجاوب بيتحسب غلط. في الآخر اكتب اسمك واضغط «Finish» عشان تشوف درجتك وتبعتها للميس على الواتساب.</div>
+<div id="qs"></div>
+<div class="fin"><h3>Student name / اسم الطالب</h3>
+<input id="nm" placeholder="Write your name here"><br>
+<button class="big" id="fb" onclick="fin()">Finish &amp; see my score</button>
+<div id="res"></div><a id="wa" style="display:none" target="_blank"><button class="big" style="background:#25a244">📲 Send result to teacher (WhatsApp)</button></a></div>
+<footer>© Mrs. Kheffa El-Etriby – Online English Teacher – 01090570624</footer></div>
+<script>
+// [question, correct, wrong1, wrong2, wrong3, explanation]
+const D=[
+["Which word has a silent “b”?","debt","moon","mice","ghost","debt: a silent b was inserted by 16th-century writers who looked to Latin “debitum”."],
+["Which word has a silent “k”?","know","moon","mice","blood","know /nəʊ/."],
+["Which word has a silent “g”?","gnome","moon","blood","mice","gnome /nəʊm/."],
+["Which word has a silent “h” (in spelling)?","rhubarb","moon","blood","mice","rhubarb /ˈruːbɑːb/."],
+["Why is “ghost” spelt with an h?","A Flemish compositor spelt it the Flemish way (“gheest”).","The French changed it.","Monks copied it from Latin.","Shakespeare invented it.","A Flemish printer in the late 15th century was bewildered by English spelling."],
+["After the Norman invasion, Anglo-Saxon spellings were replaced by:","French ones","Latin ones","Greek ones","German ones","e.g. servis became service, mys became mice."],
+["“Mys” became:","mice","mouse","mis","mize","Anglo-Saxon “mys” → French-style spelling “mice”."],
+["Scribes added a silent “b” to “debt” because they looked to:","Latin","French","Flemish","Greek","They linked it to Latin “debitum”."],
+["Dan Quayle spelt “potato” in 1992 as:","potatoe","potato","pottato","potatow","He added an “e” and was embarrassed."],
+["Shakespeare:","wrote his name in several ways","always spelt his name the same","couldn't write","spelt every word correctly","Shakspere, Shakespeare, Shaksper…"],
+["Which spelling does The Times style guide keep?","moveable","movable","moovable","movible","The Times keeps the e; The Guardian prefers movable."],
+["The book “Spell it out” was written by:","David Crystal","Daisy Goodwin","Roald Dahl","Daniel Hahn","The reviewer is Daisy Goodwin."],
+["“Bewildered” means:","confused","happy","angry","bored","bewildered = very confused."],
+["“Snobbery” means:","behaving as if you are better than others","kindness","shyness","honesty","snobbery = feeling superior."],
+["A “scribe” is:","a person who copied documents by hand","a printer","a politician","a teacher","Scribes copied documents before printing was invented."],
+["“Stigma” means:","a feeling of shame or disapproval","a prize","a rule","a habit","stigma = social disapproval."],
+["“Spelling is more fluid than we might think” means spelling is:","changing","fixed","difficult","boring","fluid = not fixed."],
+["“Orthography” means:","the system of spelling","pronunciation","grammar","handwriting","orthography = spelling system."],
+["“Flemish” means from:","Flanders (northern Belgium)","France","Spain","Greece","Glossary: from Flanders."],
+["Estimates suggest ____ of English words are pronounced according to a rule or pattern.","around 80%","around 8%","around 20%","100%","See ‘Learning spelling rules or patterns’."],
+["“It plainly marks for my revue” – the correct spelling of “revue” is:","review","reveiw","revew","rivew","revue (a show) / review (check)."],
+["“Mistakes I cannot sea” – the correct word is:","see","sea","c","si","homophone: see (eyes) / sea (water)."],
+["“I've run this poem threw it” – the correct word is:","through","threw","thru","true","through = from one side to the other."],
+["“I'm sure your pleased to no” – the correct words are:","you're … know","your … no","you're … no","your … know","you're = you are; know = have knowledge."],
+["“It's letter-perfect in it's weigh” – the correct words are:","its … way","it's … weigh","its … weigh","it's … way","its = possessive; way = manner."],
+["“My checker told me sew” – the correct word is:","so","sow","sew","soe","so = that's why / therefore."],
+["The message of the poem is that spell checkers:","can't find mistakes when a wrong word is spelt correctly","are always perfect","are slow","are expensive","Homophones aren't detected."],
+["Words that sound the same but are spelt differently (sea / see) are:","homophones","synonyms","antonyms","collocations","homophones."],
+["Choose the different word (silent h):","dishonest","hurt","heart","himself","“dishonest” starts with a silent h; the others have /h/."],
+["Choose the different word:","power","throw","elbow","grow","power has /aʊ/; the others have /əʊ/."],
+["Choose the different word:","river","compromise","despite","write","river has /ɪ/; the others have /aɪ/."],
+["Choose the different word:","whose","whenever","why","which","whose starts with /h/; the others with /w/."],
+["Choose the different word:","chorus","challenging","achieve","catch","chorus starts with /k/; the others with /tʃ/."],
+["Choose the different word:","sure","sense","seem","synonym","sure starts with /ʃ/; the others with /s/."],
+["Choose the different word:","reporter","work","world","worse","reporter has /ɔː/; the others have /ɜː/."],
+["Which word contains the sound /ɔː/?","jaw","chime","howl","worm","jaw /dʒɔː/."],
+["How is “chime” pronounced?","/tʃaɪm/","/tʃɪm/","/kaɪm/","/ʃaɪm/","chime /tʃaɪm/."],
+["Which word has the same vowel sound as “worm”?","whirl","jaw","howl","chime","worm /wɜːm/, whirl /wɜːl/."],
+["/ðeə/ – “____ going to be late.” (pronoun + contracted verb)","They're","There","Their","Thair","They're = they are."],
+["/ðeə/ – “Put your bag over ____.” (adverb)","there","their","they're","thare","there = in that place."],
+["/ðeə/ – “Is that ____ car?” (possessive adjective)","their","there","they're","thier","their = belonging to them."],
+["I can ____ three languages fluently.","speak","say","tell","talk","speak a language."],
+["____ me the truth. Did you really do this yourself?","Tell","Say","Speak","Talk","tell the truth."],
+["This situation can't go on. We need to ____.","talk","tell","say","told","We need to talk = discuss."],
+["What did you ____? I couldn't hear you.","say","tell","speak","talk","say = produce words."],
+["Could I ____ to Gill, please?","speak","tell","say","told","speak to someone (on the phone)."],
+["You could learn the basics in, let's ____, six months.","say","tell","speak","talk","let's say = for example."],
+["“To pick up a language” means:","to learn it by practising rather than being taught","to forget it","to teach it","to translate it","pick up = learn informally."],
+["“To brush up your Spanish” means:","to quickly improve it after not using it for a long time","to forget it","to start learning","to teach it","brush up = refresh a skill."],
+["“I can get by in German” means:","I can manage with the German I know","I can't speak German","I'm fluent","I'm learning","get by = manage with what you have."],
+["“You could almost pass for a local!” means:","be accepted as a local","pass a test","visit a local","leave the town","pass for = be accepted as."],
+["“It was hard to take in what he said” means:","to understand/absorb it","to repeat it","to forget it","to write it","take in = absorb, understand."],
+["Choose the synonym of “error”:","mistake","vocabulary","language","respond","error = mistake (error is more formal)."],
+["“Answer sb” has the same meaning as:","respond to sb","ask sb to","mistake","vocabulary","respond to = answer (more formal)."],
+["“Request sb to” has the same meaning as:","ask sb to","respond to","language","error","request = more formal than ask."],
+["“Tongue” has the same meaning as:","language","vocabulary","mistake","answer","mother tongue = native language."],
+["“Lexis” has the same meaning as:","vocabulary","language","mistake","answer","lexis = vocabulary."],
+["Which word is more formal?","error","mistake","both","none","error is more formal than mistake."],
+["“We're talking at cross purposes” means:","each person is talking about something different","we agree completely","we are shouting","we are whispering","A: asking about your family, but you tell me about yours!"],
+["“The word's on the tip of my tongue” means:","I can't remember it now, but I'm sure I will soon","it's very hard to pronounce","it's a rude word","I love it","tip of the tongue = almost remembered."],
+["“I got the wrong end of the stick” means:","I misunderstood","I won","I got angry","I finished","wrong end of the stick = misunderstanding."],
+["“I can't get my tongue round this word” means:","it's hard to pronounce","I forgot it","I love it","I wrote it","get your tongue round = pronounce."],
+["“I can't get my head round this definition” means:","I can't understand it","I can't remember it","I can't write it","I can't read it","get your head round = understand."],
+["Received Pronunciation (RP) is:","the standard accent of southern England","an accent from Scotland","an American accent","an Australian accent","RP is used in dictionaries."],
+["Only about ____ of the UK population speak with RP.","2%","20%","50%","80%","It is often claimed that only 2% speak RP."],
+["“Bairn” is a Scottish word for:","child","dog","house","friend","bairn = child."],
+["“Doon the brae” (Scots) means:","down the hill","up the mountain","at school","in the house","brae = hillside."],
+["Roald Dahl's autobiography is called:","Boy","Matilda","The BFG","Charlie","Boy – illustrated by Quentin Blake."],
+["How many bars of chocolate were in each box?","twelve","ten","eleven","twenty","Twelve bars, eleven new + one control bar."],
+["The boys gave each chocolate bar marks from:","nought to ten","one to five","one to one hundred","A to F","One column for marks (0–10), one for comments."],
+["The boys were aged between:","thirteen and eighteen","five and ten","ten and twelve","eighteen and twenty","See the text (line 25)."],
+["“With great gusto” means:","with enthusiasm and energy","slowly","angrily","sadly","gusto = enthusiasm."],
+["Choose the dramatic synonym of “imagine”:","picture","forget","taste","grab","“I used to picture a long white room.”"],
+["Choose the dramatic synonym of “create by mixing together”:","concoct","slap","leap","grab","“concocting their wonderful new inventions”."],
+["Choose the dramatic synonym of “take quickly (in one's hand)”:","grab","leap","rush","slap","“I would grab it in my hand”."],
+["Choose the dramatic synonym of “run quickly”:","rush","slap","leap","picture","“go rushing out of the lab”."],
+["Choose the dramatic synonym of “jump”:","leap","grab","slap","rush","“he would leap from his chair”."],
+["Choose the dramatic synonym of “hit (with the hand)”:","slap","rush","leap","concoct","“He would slap me on the back”."],
+["“I used to imagine myself working in a lab” describes:","a repeated/habitual action in the past","a specific past event","a future plan","a present habit","used to = past habit."],
+["“I was looking for a plot… I remembered… I began to write” describes:","specific incidents in the past","repeated actions","present habits","future plans","Specific events use past simple / past continuous."],
+["Every summer we ____ go to the seaside.","would","were","have","had been","would = repeated action in the past."],
+["When I was little I ____ terrified of the dark.","used to be","would be","use to be","was be","For states we use used to (not would)."],
+["Last year, I ____ my keys on the train.","lost","used to lose","would lose","was lost","A specific incident → past simple."],
+["Which form can't normally be used for past STATES (be, have, know)?","would","used to","past simple","past continuous","Would is for repeated actions only."],
+["Which suffix makes abstract nouns from nouns (child → ____)?","-hood","-ness","-ment","-tion","child → childhood."],
+["adult → ____","adulthood","adultness","adultment","adultity","adult + hood."],
+["friend → ____","friendship","friendhood","friendness","frienddom","friend + ship."],
+["free → ____","freedom","freeness","freeship","freehood","free + dom."],
+["wise → ____","wisdom","wiseness","wiseship","wisehood","wise + dom."],
+["curious → ____","curiosity","curiousness","curiosment","curioshood","curious → curiosity."],
+["imagine → ____","imagination","imagineness","imaginement","imaginehood","imagine → imagination."],
+["disappoint → ____","disappointment","disappointness","disappointation","disappointdom","disappoint + ment."],
+["achieve → ____","achievement","achievation","achieveness","achievedom","achieve + ment."],
+["neighbour → ____","neighbourhood","neighbourship","neighbourness","neighbourdom","neighbour + hood."],
+["possible → ____","possibility","possibleness","possibleship","possiblement","possible → possibility."],
+["tempt → ____","temptation","temptment","temptness","temptity","tempt → temptation."],
+["celebrate → ____","celebration","celebratement","celebrateness","celebrateship","celebrate → celebration."],
+["Choose the different word:","bed","childhood","fear","freedom","bed is a concrete noun; the others are abstract."],
+["Choose the different word:","trousers","kindness","sadness","happiness","trousers is concrete; the others are abstract nouns."],
+["Adjective of “anger”:","angry","angrily","angered","angerful","anger → angry."],
+["Adjective of “shame”:","ashamed","shamely","shameness","shamely","shame → ashamed."],
+["Adjective of “danger”:","dangerous","dangerful","dangerly","dangered","danger → dangerous."],
+["Verb of “belief”:","believe","beliefed","belive","believes","belief → believe."],
+["Verb of “hatred”:","hate","hated","hatred","hatefull","hatred → hate."],
+["Verb of “loss”:","lose","loss","loose","losen","loss → lose."],
+["Verb of “memory”:","remember","memorial","memories","rememory","memory → remember / memorize."],
+["Which syllable is stressed in “curiosity”?","third (cu-ri-O-si-ty)","first","second","last","curiOsity."],
+["Which syllable is stressed in “relationship”?","second (re-LA-tion-ship)","first","third","fourth","reLAtionship."],
+["Which word is stressed on the first syllable?","freedom","relation","disappoint","celebration","FREEdom."],
+["Which endings often cause a change in stress?","-ity and -ation","-hood and -ship","-ness and -dom","-ment and -dom","curiosity, celebration move the stress."],
+["I'm writing to express my sympathy for your terrible ____.","loss","freedom","friendship","anger","a terrible loss."],
+["To my complete ____, I realized I'd won first prize.","amazement","hatred","memory","danger","to my amazement = I was very surprised."],
+["I've been seeing my girlfriend for six months. It's quite a serious ____.","relationship","friendship","neighbourhood","belief","a serious relationship."],
+["There's a strong ____ that I'll be offered the manager's job.","possibility","loss","hatred","memory","a strong possibility."],
+["I could smell gas, but the plumber decided there was no immediate ____.","danger","amazement","loss","hatred","no immediate danger."],
+["When I heard I'd failed, it was a huge ____. I'd been expecting to pass.","disappointment","excitement","freedom","wisdom","a huge disappointment."],
+["Contrary to popular ____, schooldays are not the happiest of times.","belief","hatred","loss","danger","contrary to popular belief."],
+["My eldest daughter has a very vivid ____ – she'll end up a writer.","imagination","loss","danger","hatred","a vivid imagination."],
+["I remember ____ in the back garden.","standing","to stand","stand","stood","remember + verb-ing."],
+["He felt great ____ when he won the prize. (excite)","excitement","exciting","excited","excitation","excite + ment."]
+];
+const L='ABCD';let ans=[],lock=[],R=[],done=false;
+const box=document.getElementById('qs');
+D.forEach((d,i)=>{const p=i%4,o=d.slice(2,5);o.splice(p,0,d[1]);R[i]=p;ans[i]=-1;
+const c=document.createElement('div');c.className='card';
+c.innerHTML='<h3>'+(i+1)+'. '+d[0]+'</h3>'+o.map((t,j)=>'<button class="opt" onclick="pick('+i+','+j+')">'+L[j]+') '+t+'</button>').join('')+'<button class="sa" onclick="sh('+i+')">Show Answer</button><div class="ans"><b>Correct answer: '+L[p]+') '+d[1]+'</b><br>'+d[5]+'</div>';
+box.appendChild(c)});
+function pick(i,j){if(lock[i]||done)return;ans[i]=j;lock[i]=1;mark(i)}
+function sh(i){lock[i]=1;mark(i);box.children[i].querySelector('.ans').classList.add('show')}
+function mark(i){const b=box.children[i].querySelectorAll('.opt');b.forEach((x,j)=>{x.classList.remove('sel','ok','no');if(j==ans[i])x.classList.add('sel')});
+const sa=box.children[i].querySelector('.ans').classList.contains('show');
+if(sa||done){b[R[i]].classList.add('ok');if(ans[i]>=0&&ans[i]!=R[i])b[ans[i]].classList.add('no')}}
+function fin(){const n=document.getElementById('nm').value.trim();if(!n){alert('Please write your name first / اكتب اسمك الأول');return}
+done=true;let s=0;D.forEach((d,i)=>{if(ans[i]==R[i])s++;lock[i]=1;box.children[i].querySelector('.ans').classList.add('show');mark(i)});
+const pc=Math.round(s/D.length*100);
+const m=pc>=85?'Excellent! Congratulations, '+n+'! 🌟':pc>=60?'Good job, '+n+'! Keep practising 👍':'Keep studying and work harder, '+n+' – you can do it! 💪';
+document.getElementById('res').innerHTML='<b>'+n+'</b>: '+s+' / '+D.length+' ('+pc+'%)<br>'+m;
+document.getElementById('fb').disabled=true;document.getElementById('nm').disabled=true;
+const t='Exam Units 2A & 2B - Student: '+n+' - Score: '+s+'/'+D.length+' ('+pc+'%)';
+const a=document.getElementById('wa');a.href='https://wa.me/201090570624?text='+encodeURIComponent(t);a.style.display='inline';scrollTo(0,document.body.scrollHeight)}
+</script><style>.tr{background:#f2b134;color:#222;margin-inline-end:8px}.tx{display:none;direction:rtl;text-align:right;color:#ffe08a;margin-top:8px}.w{cursor:pointer}.w:hover{text-decoration:underline}</style>
+<script>const AR=["أي كلمة فيها حرف “b” صامت؟", "أي كلمة فيها حرف “k” صامت؟", "أي كلمة فيها حرف “g” صامت؟", "أي كلمة فيها حرف “h” صامت؟", "لماذا تُكتب «ghost» بحرف h؟", "بعد الغزو النورماندي، حلت محل التهجئة الأنجلوساكسونية:", "أصبحت «Mys»:", "أضاف النسّاخ b صامتة إلى «debt» لأنهم رجعوا إلى:", "كتب دان كويل كلمة «potato» عام 1992 هكذا:", "شكسبير:", "أي تهجئة يحتفظ بها دليل أسلوب صحيفة The Times؟", "من ألف كتاب «Spell it out»؟", "ما معنى “Bewildered”؟", "ما معنى “Snobbery”؟", "الـ «scribe» هو:", "ما معنى “Stigma”؟", "«التهجئة أكثر مرونة مما نظن» تعني أنها:", "ما معنى “Orthography”؟", "«Flemish» تعني من:", "تشير التقديرات إلى أن ____ من الكلمات الإنجليزية تُنطق وفق قاعدة أو نمط.", "ما التهجئة الصحيحة لكلمة «revue» في الجملة؟", "«Mistakes I cannot sea»: ما الكلمة الصحيحة؟", "«I've run this poem threw it»: ما الكلمة الصحيحة؟", "«I'm sure your pleased to no»: ما الكلمات الصحيحة؟", "«It's letter-perfect in it's weigh»: ما الكلمات الصحيحة؟", "«My checker told me sew»: ما الكلمة الصحيحة؟", "رسالة القصيدة أن المدقق الإملائي:", "الكلمات المتشابهة نطقاً والمختلفة تهجئةً تسمى:", "اختر الكلمة المختلفة (حرف h الصامت):", "اختر الكلمة المختلفة:", "اختر الكلمة المختلفة:", "اختر الكلمة المختلفة:", "اختر الكلمة المختلفة:", "اختر الكلمة المختلفة:", "اختر الكلمة المختلفة:", "أي كلمة تحتوي على الصوت /ɔː/؟", "كيف تُنطق «chime»؟", "أي كلمة بها نفس صوت الحرف المتحرك في «worm»؟", "«____ ستتأخر.» (ضمير + فعل مختصر)", "«ضع حقيبتك ____.» (ظرف)", "«هل تلك سيارت____؟» (صفة ملكية)", "أستطيع أن ____ ثلاث لغات بطلاقة.", "____ لي الحقيقة. هل فعلت هذا بنفسك حقاً؟", "لا يمكن أن يستمر هذا الوضع. نحتاج أن ____.", "ماذا ____؟ لم أستطع سماعك.", "هل يمكنني أن ____ مع جيل من فضلك؟", "يمكنك تعلم الأساسيات في، لـ____، ستة أشهر.", "ما معنى “To pick up a language”؟", "ما معنى “To brush up your Spanish”؟", "ما معنى “I can get by in German”؟", "ما معنى “You could almost pass for a local!”؟", "ما معنى “It was hard to take in what he said”؟", "اختر مرادف “error”:", "“Answer sb” لها نفس معنى:", "“Request sb to” لها نفس معنى:", "“Tongue” لها نفس معنى:", "“Lexis” لها نفس معنى:", "أي كلمة أكثر رسمية؟", "ما معنى “We're talking at cross purposes”؟", "ما معنى “The word's on the tip of my tongue”؟", "ما معنى “I got the wrong end of the stick”؟", "ما معنى “I can't get my tongue round this word”؟", "ما معنى “I can't get my head round this definition”؟", "النطق المتعارف عليه (RP) هو:", "حوالي ____ فقط من سكان بريطانيا يتحدثون بلكنة RP.", "«Bairn» كلمة اسكتلندية تعني:", "«Doon the brae» بالاسكتلندية تعني:", "عنوان السيرة الذاتية لرولد دال هو:", "كم قطعة شوكولاتة كانت في كل صندوق؟", "كان الأولاد يقيّمون كل قطعة بدرجة من:", "كانت أعمار الأولاد بين:", "ما معنى “With great gusto”؟", "اختر المرادف الأكثر دراماتيكية لكلمة “imagine”:", "اختر المرادف الأكثر دراماتيكية لكلمة “create by mixing together”:", "اختر المرادف الأكثر دراماتيكية لكلمة “take quickly (in one's hand)”:", "اختر المرادف الأكثر دراماتيكية لكلمة “run quickly”:", "اختر المرادف الأكثر دراماتيكية لكلمة “jump”:", "اختر المرادف الأكثر دراماتيكية لكلمة “hit (with the hand)”:", "«كنت أتخيل نفسي أعمل في معمل» تصف:", "«كنت أبحث عن حبكة… تذكرت… بدأت أكتب» تصف:", "كل صيف كنا ____ نذهب إلى شاطئ البحر.", "عندما كنت صغيراً ____ أخاف من الظلام.", "العام الماضي ____ مفاتيحي في القطار.", "أي صيغة لا تستخدم عادة مع أفعال الحالة في الماضي؟", "أي لاحقة تصنع اسماً معنوياً من الأسماء (child ← ____)؟", "الاسم المعنوي من adult:", "الاسم المعنوي من friend:", "الاسم المعنوي من free:", "الاسم المعنوي من wise:", "الاسم المعنوي من curious:", "الاسم المعنوي من imagine:", "الاسم المعنوي من disappoint:", "الاسم المعنوي من achieve:", "الاسم المعنوي من neighbour:", "الاسم المعنوي من possible:", "الاسم المعنوي من tempt:", "الاسم المعنوي من celebrate:", "اختر الكلمة المختلفة:", "اختر الكلمة المختلفة:", "الصفة من “anger”:", "الصفة من “shame”:", "الصفة من “danger”:", "الفعل من “belief”:", "الفعل من “hatred”:", "الفعل من “loss”:", "الفعل من “memory”:", "أي مقطع عليه النبر في “curiosity”؟", "أي مقطع عليه النبر في “relationship”؟", "أي كلمة عليها النبر في المقطع الأول؟", "أي النهايات تسبب غالباً تغير موضع النبر؟", "أكتب لأعبر عن تعاطفي مع ____ الفادحة.", "ولـ____ التامة، أدركت أنني فزت بالجائزة الأولى.", "أواعد صديقتي منذ ستة أشهر. إنها ____ جادة.", "هناك ____ قوي أن تُعرض عليّ وظيفة المدير.", "شممت غازاً، لكن السباك قرر أنه لا يوجد ____ فوري.", "عندما عرفت أنني رسبت كانت ____ كبيرة، فقد توقعت النجاح.", "خلافاً لـ____ الشائع، أيام الدراسة ليست أسعد الأوقات.", "ابنتي الكبرى لديها ____ خصب جداً، ستصبح كاتبة.", "أتذكر ____ في الحديقة الخلفية.", "شعر بـ____ عظيمة عندما فاز بالجائزة."];
+function say(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}
+[...box.children].forEach((c,i)=>{c.querySelectorAll('h3,.opt').forEach(el=>{const n=el.firstChild;if(!n)return;const f=document.createDocumentFragment();el.textContent.split(/(\s+)/).forEach(w=>{if(!/[a-z]{1,}/i.test(w)||/^[A-D]\)$/.test(w))return f.append(w);const s=document.createElement('span');s.className='w';s.textContent=w;s.onclick=e=>{e.stopPropagation();say(w.replace(/[^a-zA-Z'’ -]/g,''))};f.append(s)});el.textContent='';el.append(f)});
+const t=document.createElement('div');t.className='tx';t.textContent=AR[i];const b=document.createElement('button');b.className='sa tr';b.textContent='ترجمة السؤال';b.onclick=()=>t.style.display=t.style.display=='block'?'none':'block';c.querySelector('.sa').before(b);c.querySelector('.ans').before(t)});</script><style>#tip{position:fixed;left:8px;right:8px;bottom:12px;z-index:99;background:#ffe08a;color:#111;border-radius:12px;padding:12px;text-align:center;font-size:21px;direction:rtl;display:none;box-shadow:0 4px 18px #0006}</style><div id="tip"></div>
+<script>(()=>{const M={"affectionate": "حنون", "assertive": "واثق وحازم", "bossy": "متسلط", "curious": "فضولي", "easy-going": "سهل التعامل", "loyal": "وفي", "moody": "متقلب المزاج", "outgoing": "اجتماعي", "rebellious": "متمرد", "reliable": "يُعتمد عليه", "sensible": "عاقل", "sensitive": "حساس", "stubborn": "عنيد", "conscientious": "ذو ضمير حي", "determined": "مصمم", "thorough": "دقيق ومتقن", "steady": "ثابت", "spontaneous": "عفوي", "anxious": "قلق", "lively": "مفعم بالحيوية", "nosy": "متطفل", "sociable": "ودود يحب الناس", "stingy": "بخيل", "needy": "محتاج للاهتمام", "self-sufficient": "مكتفٍ ذاتياً", "resourceful": "واسع الحيلة", "sympathetic": "متعاطف", "spontaneity": "العفوية", "a pain in the neck": "شخص مزعج", "a quick temper": "سرعة الغضب", "a heart of gold": "قلب طيب", "down to earth": "متواضع وواقعي", "put things off": "يؤجل الأمور", "to the letter": "بالحرف", "get stuck": "يتعثر", "head-on": "بمواجهة مباشرة", "gut feeling": "إحساس داخلي", "a white lie": "كذبة بيضاء", "catch your eye": "يلفت نظرك", "demanding": "مُتعِب ويتطلب جهداً", "colleagues": "زملاء العمل", "quit": "يستقيل", "apply for": "يتقدم لوظيفة", "be fired": "يُطرد من العمل", "be laid off": "يُسرَّح مؤقتاً أو لتقليص العمالة", "clock off": "ينصرف من العمل", "perks": "مزايا إضافية", "rewarding": "مُرضٍ ومجزٍ", "skills": "مهارات", "tedious": "ممل", "unpaid": "بدون أجر", "resign": "يقدم استقالته", "sack": "يفصل موظفاً", "get promoted": "يترقى", "qualifications": "مؤهلات", "monotonous": "رتيب", "motivating": "محفز", "workforce": "القوى العاملة", "look down on": "يحتقر", "keep up with": "يواكب", "build up": "يتزايد", "does my head in": "يضايقني جداً", "go blank": "يتوقف ذهنه", "life or death": "مسألة حياة أو موت", "breaks my heart": "يحزنني بشدة", "wearing": "مُرهِق", "tackle": "يتعامل مع مشكلة", "workload": "عبء العمل", "ancestors": "الأجداد", "refer": "يشير إلى", "except": "ما عدا", "unnecessary": "غير ضروري", "difference": "اختلاف", "coincidence": "مصادفة", "embarrass": "يُحرِج", "manoeuvres": "مناورات", "definitely": "بالتأكيد", "separated": "انفصلوا", "spelling": "التهجئة", "bewildered": "متحير", "random": "عشوائي", "snobbery": "التعالي", "scribes": "النُّسّاخ", "stigma": "وصمة عار", "fluid": "متغير ومرن", "pick up": "يكتسب لغة بالممارسة", "brush up": "ينعش معلوماته", "get by": "يتدبر أمره", "pass for": "يُحسَب كأنه", "take in": "يستوعب", "error": "خطأ (رسمي)", "respond": "يرد", "request": "يطلب رسمياً", "tongue": "لسان أو لغة", "lexis": "المفردات", "at cross purposes": "سوء تفاهم في المقصود", "on the tip of my tongue": "على طرف لساني", "the wrong end of the stick": "فهم خاطئ", "get my head round": "أفهم شيئاً صعباً", "accent": "لهجة أو لكنة", "fluently": "بطلاقة", "childhood": "الطفولة", "adulthood": "مرحلة البلوغ", "neighbourhood": "الحي", "friendship": "الصداقة", "membership": "العضوية", "partnership": "الشراكة", "relationship": "علاقة", "freedom": "الحرية", "boredom": "الملل", "wisdom": "الحكمة", "curiosity": "الفضول", "generosity": "الكرم", "possibility": "الاحتمال", "awareness": "الوعي", "happiness": "السعادة", "illness": "المرض", "kindness": "اللطف", "sadness": "الحزن", "achievement": "الإنجاز", "amazement": "الدهشة", "disappointment": "خيبة الأمل", "excitement": "الإثارة", "improvement": "التحسن", "celebration": "الاحتفال", "frustration": "الإحباط", "imagination": "الخيال", "temptation": "الإغراء", "anger": "الغضب", "shame": "الخزي", "death": "الموت", "danger": "الخطر", "belief": "الاعتقاد", "hatred": "الكراهية", "loss": "الخسارة", "memory": "الذاكرة", "fear": "الخوف", "embarrassment": "الإحراج", "stunt": "حيلة دعائية", "concoct": "يخلط ويبتكر", "grab": "يخطف بيده", "leap": "يقفز", "slap": "يصفع أو يربت بقوة", "onset": "بداية المرض", "assess": "يقيّم", "impairment": "ضعف أو قصور", "verbal fluency": "الطلاقة اللفظية", "stride": "خطوة تقدم", "get your own back on": "ينتقم من", "get over": "يتعافى من", "get even": "يرد الأذى بمثله", "get back together": "يعودان لبعض", "get rid of": "يتخلص من", "get into trouble": "يقع في مشكلة", "get your own way": "ينفذ ما يريد", "get behind": "يتأخر في عمله", "get away with": "يفلت من العقاب", "get to know": "يتعرف على", "get out of": "يتهرب من", "get on your nerves": "يثير أعصابك", "get together": "يتقابلون", "get hold of": "ينجح في الاتصال بـ", "get the chance": "تُتاح له الفرصة", "get by on": "يعيش بمبلغ قليل", "heartbroken": "مكسور القلب", "avant-garde": "طليعي ومبتكر", "faux pas": "زلة اجتماعية", "déjà vu": "إحساس أنه حدث من قبل", "rendezvous": "موعد سري", "entrepreneur": "رائد أعمال", "cliché": "عبارة مستهلكة", "bouquet": "باقة ورد", "fiancé": "خطيب", "fait accompli": "أمر واقع", "dress up the truth": "يجمّل الحقيقة", "make up your mind": "يقرر", "miss out on": "يفوّت على نفسه", "succeed": "يخلف في الحكم", "execute": "يُعدِم", "against overwhelming odds": "رغم صعوبات هائلة", "helmet": "خوذة", "commander": "قائد", "prisoner-of-war camp": "معسكر أسرى حرب", "recapture": "يستعيد", "shoot": "يطلق النار", "troops": "قوات", "surrender": "يستسلم", "kidnap": "يختطف", "civil war": "حرب أهلية", "hang": "يشنق", "capture": "يأسر", "captive": "أسير", "rebellion": "تمرد", "revolution": "ثورة", "revolt": "يثور", "loot": "ينهب", "siege": "حصار", "survival": "البقاء على قيد الحياة", "victory": "نصر", "victorious": "منتصر", "historian": "مؤرخ", "historic": "تاريخي مهم", "historical": "متعلق بالتاريخ", "execution": "إعدام", "archers": "رماة السهام", "arrows": "سهام", "spears": "رماح", "retreat": "انسحاب", "ceasefire": "وقف إطلاق النار", "coup": "انقلاب", "refugees": "لاجئون", "allies": "حلفاء", "casualties": "الضحايا من قتلى وجرحى", "civilians": "مدنيون", "blow up": "يفجّر", "break out": "يندلع", "defeat": "يهزم", "shell": "يقصف", "missiles": "صواريخ", "bullets": "رصاصات", "nerdish": "مهووس بالتفاصيل", "schmaltzy": "عاطفي مبالغ فيه", "yarn": "حكاية", "click": "طقطقة", "slam": "يرزع الباب", "crash": "صوت تحطم", "slurp": "يرتشف بصوت", "drip": "يقطر", "snore": "يشخر", "stammer": "يتلعثم", "screech": "صرير حاد", "scream": "يصرخ", "splash": "يرش الماء", "shout": "يصيح", "sniff": "يشهق بأنفه", "yell": "يزعق", "hum": "يدندن أو طنين", "crunch": "يقرمش", "mumble": "يتمتم", "rattle": "يهتز محدثاً قعقعة", "buzz": "يئز", "creak": "يصر كالباب القديم", "sigh": "يتنهد", "whisper": "يهمس", "whistle": "يصفّر", "seemingly": "ظاهرياً", "abruptly": "فجأة", "incessantly": "بلا توقف", "continually": "باستمرار", "strangely": "بشكل غريب", "with ease": "بسهولة", "in proximity": "على مقربة", "misophonia": "كراهية أصوات معينة", "phobia": "رهاب", "underachieve": "يحقق أقل من قدراته", "depressing": "كئيب", "entertaining": "مسلٍّ", "fast-moving": "سريع الأحداث", "gripping": "يشد الانتباه", "haunting": "يعلق بالذهن", "heavy-going": "صعب القراءة", "implausible": "غير مقنع", "intriguing": "مثير للفضول", "moving": "مؤثر عاطفياً", "thought-provoking": "يثير التفكير", "spoiler": "حرق الأحداث", "enhance": "يعزز", "implore": "يتوسل", "immobile": "بلا حركة", "merely": "مجرد", "rucksack": "حقيبة ظهر", "mute": "صامت", "cower": "ينكمش خوفاً", "a fact of life": "أمر واقع في الحياة", "upsetting": "مزعج", "business as usual": "الأمور طبيعية", "plunged into darkness": "غرق في الظلام", "a balm": "بلسم مهدئ", "a tinge of disappointment": "لمسة خيبة أمل", "give up": "يستسلم، يتخلى", "fight back": "يقاوم", "escape": "يهرب", "attack": "يهاجم", "soldiers": "جنود", "prisoners": "سجناء", "slaves": "عبيد", "judges": "قضاة", "kidnapped": "مُختطَف", "rescue": "ينقذ", "protect": "يحمي", "revenge": "انتقام", "recover": "يتعافى", "avoid": "يتجنب", "annoy": "يضايق", "calm": "يهدئ", "frighten": "يخيف", "executed": "أُعدم", "released": "أُطلق سراحه", "elected": "مُنتخَب", "recaptured": "أُمسك مجدداً", "freed": "محرَّر", "odds": "احتمالات النجاح", "overwhelming": "ساحق", "obviously": "من الواضح", "in fact": "في الحقيقة", "at least": "على الأقل", "i mean": "أقصد", "captor": "آسر", "looter": "ناهب", "survivor": "ناجٍ", "exhibition": "معرض", "success": "نجاح", "interpret": "يفسر", "memoir": "مذكرات شخصية", "extras": "ممثلو الأدوار الثانوية", "reshot": "أُعيد تصويره", "apparently": "على ما يبدو", "suddenly": "فجأة", "without stopping": "بلا توقف", "again and again": "مراراً وتكراراً", "easily": "بسهولة", "near": "قريب", "cacophony": "خليط أصوات مزعجة", "melody": "لحن", "silence": "صمت", "relieved": "مطمئن ومرتاح", "terror": "رعب", "rattled": "اهتز بقعقعة", "terrified": "مرعوب", "consonant": "حرف ساكن", "cluster": "تجمع متتالٍ", "diagnosis": "تشخيص", "whistled": "صفّر", "opinion": "رأي", "personally speaking": "من وجهة نظري الشخصية", "by the way": "على فكرة", "as far as i'm concerned": "من وجهة نظري", "strangers": "غرباء", "encourage": "يشجع", "bubble": "فقاعة (مساحة خاصة)", "reveals": "يكشف", "enjoyable": "ممتع", "mystery": "لغز", "twist": "مفاجأة في الحبكة", "hooked": "منجذب بشدة", "backpack": "حقيبة ظهر", "suitcase": "حقيبة سفر", "inversion": "قلب ترتيب الكلمات", "emphasis": "توكيد", "unadventurous": "لا يحب المغامرة", "tough": "قاسٍ وصلب", "fussy": "صعب الإرضاء", "promotion": "ترقية", "fired": "مفصول", "resigned": "استقال", "demoralizing": "محبط للمعنويات", "staff": "الموظفون", "central heating": "التدفئة المركزية", "economy": "الاقتصاد", "standard of living": "مستوى المعيشة", "motorway": "طريق سريع", "boarding pass": "بطاقة صعود الطائرة", "reserved": "متحفظ", "bilingualism": "ثنائية اللغة", "dementia": "خرف الشيخوخة", "cognitive": "إدراكي", "benefits": "مزايا", "participants": "المشاركون", "researchers": "الباحثون", "charity": "جمعية خيرية", "assessed": "قُيِّم", "classics": "دراسة الحضارتين اليونانية والرومانية", "eruption": "ثوران بركان", "assassinated": "اغتيل", "exiled": "منفي", "torch": "يحرق، مشعل", "whatever": "أو أي شيء", "guys": "أشخاص، شباب", "expires": "تنتهي صلاحيته", "filthy": "قذر جداً", "laundry": "الغسيل", "cheating": "الغش", "unlikely": "غير مرجح", "bound": "أكيد أن", "permit": "تصريح", "anechoic": "عديم الصدى", "chamber": "غرفة", "absorbent": "ماصّ", "cowered": "انكمش خوفاً", "jangled nerves": "أعصاب متوترة", "whining": "يتذمر بأنين", "ironically": "من المفارقة", "stammered": "تلعثم", "orthography": "علم الإملاء", "flemish": "فلمنكي (من فلاندرز ببلجيكا)", "revue": "عرض مسرحي", "scribe": "ناسخ", "chime": "رنين الأجراس", "worm": "دودة", "received pronunciation": "النطق الإنجليزي المعياري", "bairn": "طفل (اسكتلندية)", "gusto": "حماس", "picture": "يتخيل، صورة", "concocting": "يبتكر بالخلط", "grabbed": "خطف بيده", "rush": "يندفع", "suffix": "لاحقة آخر الكلمة", "abstract": "معنوي مجرد", "stress": "النبر، ضغط", "syllable": "مقطع صوتي", "auxiliary": "فعل مساعد", "linker": "أداة ربط", "criterion": "معيار", "immediate boss": "المدير المباشر", "community": "المجتمع", "nationalities": "جنسيات", "agree": "يوافق", "disagree": "يعترض", "soften": "يخفف", "politely": "بأدب", "slowly": "ببطء", "rarely": "نادراً", "quietly": "بهدوء", "angrily": "بغضب", "difficulty": "صعوبة"},tip=document.getElementById('tip'),C={};let tm,cur;
+const norm=t=>t.toLowerCase().replace(/’/g,"'");
+function show(a,b){tip.textContent='';const s=document.createElement('bdi');s.textContent=a;tip.append(s,' = '+b);tip.style.display='block';clearTimeout(tm);tm=setTimeout(()=>tip.style.display='none',6000)}
+tip.onclick=()=>tip.style.display='none';
+document.addEventListener('click',e=>{if(!e.target.classList.contains('w'))return;e.stopPropagation();
+const w=norm(e.target.textContent).replace(/[^a-zà-ÿ' -]/g,'').replace(/^'+|'+$/g,'');if(!w)return;say(w);cur=w;
+const line=norm(e.target.closest('h3,.opt').textContent);
+let k=Object.keys(M).filter(p=>p.includes(' ')&&p.split(/[ -]/).includes(w)&&line.includes(p)).sort((a,b)=>b.length-a.length)[0];
+if(!k)k=[w,w.replace(/'s$/,''),w.replace(/s$/,''),w.replace(/ed$/,''),w.replace(/d$/,''),w.replace(/ly$/,''),w.replace(/ing$/,'')].find(x=>Object.hasOwn(M,x));
+if(k)return show(k,M[k]);if(C[w])return show(w,C[w]);show(w,'…');
+fetch('https://api.mymemory.translated.net/get?langpair=en|ar&q='+encodeURIComponent(w)).then(r=>r.json()).then(j=>{if(j.responseStatus!=200)throw 0;C[w]=j.responseData.translatedText;if(cur===w)show(w,C[w])}).catch(()=>{if(cur===w)show(w,'المعنى يحتاج اتصالاً بالإنترنت')})},true)})();</script>
+</body></html>

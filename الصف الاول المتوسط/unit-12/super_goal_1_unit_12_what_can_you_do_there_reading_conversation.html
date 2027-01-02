@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 12: What Can You Do There? | Reading & Conversation</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn { flex: 1; min-width: 200px; background: var(--card); color: var(--navy); border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: 0.15s; }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .dict-banner { background: var(--gold-light); border: 1.5px solid #fcd34d; border-radius: 12px; padding: 11px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; }
+  .dict-word { direction: ltr; font-weight: 800; color: var(--navy-dark); font-size: 1.05rem; }
+  .dict-ar { font-weight: 700; color: #92400e; font-size: 1rem; }
+
+  .reader-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; align-items: center; }
+  .ctrl-btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.86rem; font-weight: 700; color: #fff; cursor: pointer; }
+  .btn-play { background: var(--teal); }
+  .btn-pause { background: var(--gold); }
+  .btn-resume { background: var(--navy); }
+  .btn-stop { background: #dc2626; }
+  .status-txt { font-size: 0.85rem; color: var(--muted); margin-right: auto; font-weight: 600; }
+
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); margin-bottom: 20px; }
+  .panel.active { display: block; }
+  .panel h2 { direction: ltr; text-align: left; color: var(--navy-dark); font-size: 1.3rem; margin-bottom: 6px; border-bottom: 2px solid var(--teal-light); padding-bottom: 8px; }
+  .sent-block { direction: ltr; text-align: left; padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; border-left: 4px solid transparent; transition: 0.2s; font-size: 1.05rem; }
+  .sent-block.active-sent { background: #fef9c3; border-left-color: var(--gold); }
+  .speaker { font-weight: 800; color: var(--teal); margin-right: 6px; }
+  .w-tok { display: inline-block; padding: 1px 3px; border-radius: 5px; cursor: pointer; transition: 0.12s; }
+  .w-tok:hover { background: #dbeafe; color: var(--navy-dark); }
+  .w-tok.active-word { background: #fde047; color: #111827; font-weight: 700; }
+
+  .qa-section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .qa-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .qa-head h3 { color: var(--navy-dark); font-size: 1.2rem; }
+  .btn-all { background: var(--gold); color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+  .q-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .btn-reveal { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 12: Reading &amp; Conversation</h1>
+      <p>اضغط على أي كلمة لسماع نطقها الأمريكي ومعناها بالعربية، أو استخدم أزرار القارئ للاستماع للنص كاملًا مع التظليل.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('reading', this)">📖 Reading: Places to Visit in Saudi Arabia</button>
+    <button class="tab-btn" onclick="switchTab('conv', this)">💬 Conversation: Weekend Plans</button>
+  </div>
+
+  <div class="dict-banner">
+    <div><span class="dict-word" id="dictWord">Tap any English word</span></div>
+    <div class="dict-ar" id="dictAr">اضغط على أي كلمة إنجليزية لإظهار معناها وسماع نطقها</div>
+  </div>
+
+  <div class="reader-controls">
+    <button class="ctrl-btn btn-play" onclick="startReading()">▶ تشغيل النص</button>
+    <button class="ctrl-btn btn-pause" onclick="pauseReading()">⏸ إيقاف مؤقت</button>
+    <button class="ctrl-btn btn-resume" onclick="resumeReading()">⏯ استئناف</button>
+    <button class="ctrl-btn btn-stop" onclick="stopReading()">⏹ إيقاف</button>
+    <span class="status-txt" id="readStatus">جاهز للقراءة</span>
+  </div>
+
+  <div class="panel active" id="panel-reading">
+    <h2>Places to Visit in Saudi Arabia</h2>
+    <div id="readingBody"></div>
+  </div>
+
+  <div class="panel" id="panel-conv">
+    <h2>Conversation: Can You Go This Weekend?</h2>
+    <div id="convBody"></div>
+  </div>
+
+  <section class="qa-section">
+    <div class="qa-head">
+      <h3>أسئلة الفهم والاستيعاب (10 أسئلة بإجابات مخفية)</h3>
+      <button class="btn-all" onclick="toggleAll()">إظهار / إخفاء الكل</button>
+    </div>
+    <div id="qaList"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 12: What Can You Do There? (Reading &amp; Conversation)
+  </footer>
+</div>
+
+<script>
+const dict = {
+  "saudi":"سعودي", "arabia":"العربية", "has":"لديها", "many":"العديد", "amazing":"مذهل",
+  "places":"أماكن", "to":"إلى / أن", "visit":"يزور", "in":"في", "al":"الـ", "baha":"الباحة",
+  "visitors":"الزوار", "can":"يستطيع", "walk":"يمشي", "the":"الـ", "mountains":"جبال",
+  "and":"و", "enjoy":"يستمتع", "cool":"بارد لطيف", "green":"أخضر", "views":"مناظر",
+  "families":"عائلات", "like":"يحب", "have":"يتناول / يقوم بـ", "picnics":"نزهات",
+  "fresh":"منعش", "air":"هواء", "uqair":"العقير", "on":"على", "beach":"شاطئ",
+  "you":"أنت", "swim":"يسبح", "sea":"بحر", "go":"يذهب", "fishing":"الصيد", "or":"أو",
+  "sailing":"الإبحار", "it":"هو/هي", "is":"يكون", "a":"أداة نكرة", "great":"رائع",
+  "place":"مكان", "for":"من أجل", "water":"ماء", "sports":"رياضات", "relaxing":"الاسترخاء",
+  "alula":"العلا", "tourists":"سياح", "see":"يرى", "famous":"مشهور", "historical":"تاريخي",
+  "sites":"مواقع", "desert":"صحراء", "rocks":"صخور", "they":"هم", "also":"أيضًا",
+  "camping":"تخييم", "under":"تحت", "stars":"نجوم", "take":"يأخذ / يلتقط", "photos":"صور",
+  "everyone":"الجميع", "find":"يجد", "something":"شيء ما", "fun":"ممتع", "do":"يفعل",
+  "there":"هناك", "want":"يريد", "ride":"يركب", "bikes":"دراجات", "park":"حديقة",
+  "weekend":"عطلة نهاية الأسبوع", "sure":"بالتأكيد", "when":"متى", "good":"مناسب",
+  "how":"كيف", "about":"حول / عن", "saturday":"السبت", "morning":"صباح", "at":"في",
+  "eight":"ثمانية", "o'clock":"تمامًا", "early":"مبكر", "are":"تكون", "crazy":"مجنون (تعبير مرح)",
+  "let's":"هيا بنا", "meet":"نلتقي", "ten":"عشرة", "sounds":"يبدو", "perfect":"مثالي",
+  "can't":"لا يستطيع", "rollerblade":"يتزلج بعجلات", "don't":"لا", "worry":"تقلق",
+  "we":"نحن", "play":"يلعب", "tennis":"تنس", "instead":"بدلًا من ذلك"
+};
+
+const readingSents = [
+  "Saudi Arabia has many amazing places to visit.",
+  "In Al Baha, visitors can walk in the mountains and enjoy cool, green views.",
+  "Families like to have picnics there in the fresh air.",
+  "In Al Uqair on the beach, you can swim in the sea, go fishing, or go sailing.",
+  "It is a great place for water sports and relaxing.",
+  "In AlUla, tourists can see famous historical sites and amazing desert rocks.",
+  "They can also go camping under the stars and take wonderful photos.",
+  "Everyone can find something fun to do there!"
+];
+
+const convSents = [
+  { sp: "Ali:", txt: "Do you want to ride bikes in the park this weekend?" },
+  { sp: "Imad:", txt: "Sure! When is good for you?" },
+  { sp: "Ali:", txt: "How about Saturday morning at eight o'clock?" },
+  { sp: "Imad:", txt: "Eight o'clock on a Saturday morning! Are you crazy?" },
+  { sp: "Ali:", txt: "Okay, let's meet at ten o'clock instead." },
+  { sp: "Imad:", txt: "Sounds perfect! Can you rollerblade too?" },
+  { sp: "Ali:", txt: "No, I can't rollerblade, but we can play tennis after lunch!" },
+  { sp: "Imad:", txt: "Great idea! I enjoy playing tennis." }
+];
+
+const qa = [
+  { q: "1. What can visitors do in Al Baha?", a: "They can walk in the mountains and enjoy cool, green views.", w: "الباحة مشهورة بالجبال والمناظر الخضراء." },
+  { q: "2. What do families like to do in Al Baha?", a: "They like to have picnics in the fresh air.", w: "القيام بنزهات عائلية في الهواء المنعش." },
+  { q: "3. Name two activities you can do at Al Uqair.", a: "Swim in the sea, go fishing, or go sailing.", w: "أنشطة مائية على شاطئ العقير." },
+  { q: "4. What is AlUla famous for?", a: "Famous historical sites and amazing desert rocks.", w: "العلا مشهورة بالمواقع التاريخية وصخور الصحراء." },
+  { q: "5. What can tourists do at night in AlUla?", a: "They can go camping under the stars.", w: "التخييم تحت النجوم." },
+  { q: "6. In the conversation, where does Ali want to ride bikes?", a: "In the park.", w: "في الحديقة العامة." },
+  { q: "7. Why did Imad say 'Are you crazy?'", a: "Because Ali suggested meeting at 8 o'clock on a Saturday morning.", w: "رأى أن الساعة 8 صباحًا يوم السبت مبكرة جدًا." },
+  { q: "8. What time do Ali and Imad agree to meet?", a: "At ten o'clock on Saturday morning.", w: "اتفقا على الساعة العاشرة صباحًا." },
+  { q: "9. Can Ali rollerblade?", a: "No, he can't.", w: "قال: No, I can't rollerblade." },
+  { q: "10. What sport does Imad enjoy playing?", a: "Tennis.", w: "قال: I enjoy playing tennis." }
+];
+
+let currentTab = "reading";
+let speakingQueue = [];
+let qIndex = 0;
+let isReading = false;
+let isPaused = false;
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function cleanKey(w) { return w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ""); }
+function speakWord(w, el) {
+  stopReading();
+  document.querySelectorAll(".w-tok").forEach(t => t.classList.remove("active-word"));
+  el.classList.add("active-word");
+  const key = cleanKey(w);
+  document.getElementById("dictWord").textContent = key || w;
+  document.getElementById("dictAr").textContent = dict[key] || "اضغط تشغيل النص للاستماع للجملة كاملة";
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(key || w);
+  u.lang = "en-US";
+  u.rate = 0.92;
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function tokenize(text) {
+  return text.split(" ").map(tok => `<span class="w-tok" onclick='speakWord(${JSON.stringify(tok)}, this)'>${tok}</span>`).join(" ");
+}
+function renderTexts() {
+  document.getElementById("readingBody").innerHTML = readingSents.map((s, i) => `<div class="sent-block" id="reading-sent-${i}">${tokenize(s)}</div>`).join("");
+  document.getElementById("convBody").innerHTML = convSents.map((s, i) => `<div class="sent-block" id="conv-sent-${i}"><span class="speaker">${s.sp}</span>${tokenize(s.txt)}</div>`).join("");
+}
+function switchTab(tab, btn) {
+  stopReading();
+  currentTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("panel-" + tab).classList.add("active");
+}
+function clearHighlights() {
+  document.querySelectorAll(".sent-block").forEach(s => s.classList.remove("active-sent"));
+  document.querySelectorAll(".w-tok").forEach(w => w.classList.remove("active-word"));
+}
+function startReading() {
+  stopReading();
+  if (!("speechSynthesis" in window)) return;
+  speakingQueue = currentTab === "reading" ? readingSents.map((t, i) => ({ id: `reading-sent-${i}`, txt: t })) : convSents.map((c, i) => ({ id: `conv-sent-${i}`, txt: c.txt }));
+  qIndex = 0; isReading = true; isPaused = false;
+  document.getElementById("readStatus").textContent = "جاري القراءة...";
+  playNext();
+}
+function playNext() {
+  if (!isReading || qIndex >= speakingQueue.length) {
+    stopReading();
+    document.getElementById("readStatus").textContent = "انتهت القراءة";
+    return;
+  }
+  clearHighlights();
+  const item = speakingQueue[qIndex];
+  const el = document.getElementById(item.id);
+  if (el) el.classList.add("active-sent");
+  const u = new SpeechSynthesisUtterance(item.txt);
+  u.lang = "en-US";
+  u.rate = 0.95;
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  u.onend = () => { if (isReading && !isPaused) { qIndex++; playNext(); } };
+  window.speechSynthesis.speak(u);
+}
+function pauseReading() {
+  if (window.speechSynthesis && isReading) { window.speechSynthesis.pause(); isPaused = true; document.getElementById("readStatus").textContent = "متوقف مؤقتًا"; }
+}
+function resumeReading() {
+  if (window.speechSynthesis && isPaused) { window.speechSynthesis.resume(); isPaused = false; document.getElementById("readStatus").textContent = "جاري القراءة..."; }
+}
+function stopReading() {
+  isReading = false; isPaused = false;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearHighlights();
+  document.getElementById("readStatus").textContent = "جاهز للقراءة";
+}
+renderTexts();
+document.getElementById("qaList").innerHTML = qa.map((item, i) => `
+  <div class="q-item">
+    <div class="q-en">${item.q}</div>
+    <button class="btn-reveal" onclick="document.getElementById('qans${i}').classList.toggle('show')">إظهار الإجابة</button>
+    <div class="ans-box" id="qans${i}">الإجابة: <span class="ans-en">${item.a}</span> — ${item.w}</div>
+  </div>
+`).join("");
+let allShown = false;
+function toggleAll() {
+  allShown = !allShown;
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

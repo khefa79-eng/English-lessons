@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 12: What Can You Do There? | Comprehensive Exam</title>
+<style>
+  :root { --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1; --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #64748b; --border: #cbd5e1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header { background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal)); color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(30,58,95,0.22); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; }
+  .tb-btn { border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.86rem; cursor: pointer; color: #fff; }
+  .btn-show { background: var(--teal); }
+  .btn-hide { background: var(--gold); }
+  .btn-print { background: var(--navy); }
+
+  .sec-card { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
+  .sec-card.teal { border-top-color: var(--teal); }
+  .sec-card.gold { border-top-color: var(--gold); }
+  .sec-card h2 { font-size: 1.18rem; color: var(--navy-dark); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0; }
+
+  .passage { direction: ltr; text-align: left; background: #f8fafc; border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; font-size: 0.98rem; color: #1e293b; }
+  .q-card { border: 1px solid #e2e8f0; border-radius: 11px; padding: 11px 14px; margin-bottom: 9px; background: #fbfdff; }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); margin-bottom: 5px; }
+  .q-opts { direction: ltr; text-align: left; font-size: 0.91rem; color: #334155; margin-bottom: 7px; }
+  .q-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ans { background: var(--navy); color: #fff; border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .btn-aud { background: var(--teal); color: #fff; border: none; border-radius: 7px; padding: 5px 11px; font-size: 0.81rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 7px; background: var(--teal-light); border-right: 4px solid var(--teal); padding: 7px 11px; border-radius: 7px; font-size: 0.89rem; }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; unicode-bidi: isolate; font-weight: 800; color: var(--teal); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.86rem; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--navy); }
+  @media print { .toolbar, .btn-aud, .btn-ans { display: none !important; } .ans-box { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Fast Revision</span>
+      <h1>Unit 12: Comprehensive Exam (36 Questions)</h1>
+      <p>اختبار شامل على الوحدة الثانية عشرة: المفردات، القواعد، قطعة فهم، ومراجعة سريعة بإجابات مخفية.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby</div>
+      <div class="t-role">أ. خفه الاتربي • Online English Teacher</div>
+      <div class="t-phone">📱 01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="font-weight:700;color:var(--navy);">إجمالي الأسئلة: 36 سؤالًا</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="tb-btn btn-show" onclick="setAll(true)">إظهار جميع الإجابات</button>
+      <button class="tb-btn btn-hide" onclick="setAll(false)">إخفاء جميع الإجابات</button>
+      <button class="tb-btn btn-print" onclick="window.print()">🖨 طباعة الاختبار</button>
+    </div>
+  </div>
+
+  <section class="sec-card">
+    <h2>Section A: Vocabulary &amp; Places (10 Questions)</h2>
+    <div id="secA"></div>
+  </section>
+
+  <section class="sec-card teal">
+    <h2>Section B: Grammar — Can, Infinitives &amp; Gerunds (12 Questions)</h2>
+    <div id="secB"></div>
+  </section>
+
+  <section class="sec-card gold">
+    <h2>Section C: Reading Comprehension — Summer Trip to AlUla (8 Questions)</h2>
+    <div class="passage">
+      Last winter, Sami and his family visited AlUla. AlUla is a famous place in Saudi Arabia with amazing desert rocks and historical sites. During the day, Sami can take photos and walk near the mountains with his brother. His sister loves to draw the beautiful views. In the evening, the family enjoys camping under the stars and cooking dinner outdoors. Sami can't wait to visit AlUla again next year!
+    </div>
+    <button class="btn-aud" style="margin-bottom:12px;" onclick="speakPassage()">🔊 الاستماع للقطعة كاملة</button>
+    <div id="secC"></div>
+  </section>
+
+  <section class="sec-card">
+    <h2>Section D: Quick Check — Fix &amp; Reorder (6 Questions)</h2>
+    <div id="secD"></div>
+  </section>
+
+  <footer>
+    تم الإعداد بواسطة <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> • Online English Teacher • <span dir="ltr">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 12: What Can You Do There? (Comprehensive Exam)
+  </footer>
+</div>
+
+<script>
+const secA = [
+  { q: "1. You can ___ in the sea at the beach.", o: "A) swim  B) climb  C) ski  D) draw", a: "A) swim" },
+  { q: "2. Let's go ___ in the desert under the stars.", o: "A) sailing  B) camping  C) shopping  D) swimming", a: "B) camping" },
+  { q: "3. Visitors can see famous ___ sites in AlUla.", o: "A) noisy  B) historical  C) broken  D) tired", a: "B) historical" },
+  { q: "4. Don't forget your camera to ___ photos.", o: "A) ride  B) fly  C) take  D) eat", a: "C) take" },
+  { q: "5. We usually ___ out at the park on Fridays.", o: "A) hang  B) walk  C) sleep  D) wake", a: "A) hang" },
+  { q: "6. My brother can ___ a bike very fast.", o: "A) dive  B) ride  C) fish  D) relax", a: "B) ride" },
+  { q: "7. Families like to have a ___ on the grass.", o: "A) picnic  B) museum  C) mall  D) desert", a: "A) picnic" },
+  { q: "8. A place where tourists stay on vacation is a ___.", o: "A) kite  B) bike  C) resort  D) photo", a: "C) resort" },
+  { q: "9. People go ___ at the mall.", o: "A) fishing  B) sailing  C) shopping  D) hiking", a: "C) shopping" },
+  { q: "10. You can walk in the ___ in Al Baha.", o: "A) sea  B) mountains  C) lake  D) mall", a: "B) mountains" }
+];
+
+const secB = [
+  { q: "11. I can ___ Arabic and English.", o: "A) speak  B) speaks  C) speaking  D) to speak", a: "A) speak" },
+  { q: "12. Can you rollerblade? — No, I ___.", o: "A) can  B) don't  C) can't  D) am not", a: "C) can't" },
+  { q: "13. She enjoys ___ in the mountains.", o: "A) walk  B) walks  C) to walk  D) walking", a: "D) walking" },
+  { q: "14. We want ___ a boat trip tomorrow.", o: "A) take  B) taking  C) to take  D) takes", a: "C) to take" },
+  { q: "15. He likes ___ photos of nature.", o: "A) takes  B) took  C) to take  D) taken", a: "C) to take" },
+  { q: "16. ___ your dad go fishing on weekends? — Yes, he can.", o: "A) Is  B) Can  C) Do  D) Does", a: "B) Can" },
+  { q: "17. What can tourists ___ at Al Uqair?", o: "A) do  B) does  C) doing  D) to do", a: "A) do" },
+  { q: "18. My sister can't ___ a car yet.", o: "A) drives  B) driving  C) to drive  D) drive", a: "D) drive" },
+  { q: "19. They enjoy ___ tennis together.", o: "A) play  B) playing  C) to play  D) plays", a: "B) playing" },
+  { q: "20. I don't like ___ up early on Saturday.", o: "A) get  B) gets  C) to get  D) got", a: "C) to get" },
+  { q: "21. Let's go ___ at the beach!", o: "A) sail  B) sailing  C) sailed  D) sails", a: "B) sailing" },
+  { q: "22. Ali can swim, ___ he can't dive.", o: "A) and  B) but  C) so  D) or", a: "B) but" }
+];
+
+const secC = [
+  { q: "23. When did Sami and his family visit AlUla?", o: "A) Last summer  B) Last winter  C) Last month  D) Yesterday", a: "B) Last winter" },
+  { q: "24. What is AlUla famous for?", o: "A) Tall skyscrapers  B) Desert rocks and historical sites  C) Beaches  D) Snow", a: "B) Desert rocks and historical sites" },
+  { q: "25. What can Sami do during the day?", o: "A) Swim and fish  B) Take photos and walk near the mountains  C) Go shopping  D) Ski", a: "B) Take photos and walk near the mountains" },
+  { q: "26. Who does Sami walk with?", o: "A) His friend  B) His brother  C) His teacher  D) His uncle", a: "B) His brother" },
+  { q: "27. What does Sami's sister love to do?", o: "A) Cook dinner  B) Ride a bike  C) Draw the views  D) Play tennis", a: "C) Draw the views" },
+  { q: "28. What does the family enjoy doing in the evening?", o: "A) Camping and cooking outdoors  B) Watching TV  C) Swimming  D) Visiting the mall", a: "A) Camping and cooking outdoors" },
+  { q: "29. True or False: Sami wants to visit AlUla again next year.", o: "A) True  B) False", a: "A) True" },
+  { q: "30. Where does Sami's family sleep when camping?", o: "A) At a hotel  B) Under the stars  C) In a school  D) At the beach", a: "B) Under the stars" }
+];
+
+const secD = [
+  { q: "31. Fix: He can rides a bike.", o: "صحح الخطأ", a: "He can ride a bike." },
+  { q: "32. Fix: I enjoy to swim in the sea.", o: "صحح الخطأ", a: "I enjoy swimming in the sea." },
+  { q: "33. Fix: She wants visiting Al Baha.", o: "صحح الخطأ", a: "She wants to visit Al Baha." },
+  { q: "34. Reorder: can / What / do / there / you / ?", o: "رتب الكلمات", a: "What can you do there?" },
+  { q: "35. Reorder: can't / I / rollerblade / .", o: "رتب الكلمات", a: "I can't rollerblade." },
+  { q: "36. Write a short answer: Can you swim? (Yes)", o: "اكتب إجابة قصيرة", a: "Yes, I can." }
+];
+
+const voicePref = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const us = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  for (const name of voicePref) {
+    const match = us.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) return match;
+  }
+  return us[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g, " ").replace(/___/g, "blank").trim());
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+function speakPassage() {
+  speak(document.querySelector(".passage").innerText, 0.95);
+}
+function renderSec(id, items) {
+  document.getElementById(id).innerHTML = items.map((item, i) => `
+    <div class="q-card">
+      <div class="q-en">${item.q}</div>
+      <div class="q-opts">${item.o}</div>
+      <div class="q-actions">
+        <button class="btn-ans" onclick="document.getElementById('${id}-a-${i}').classList.toggle('show')">إظهار الإجابة</button>
+        <button class="btn-aud" onclick='speak(${JSON.stringify(item.q.replace(/^\d+\.\s*/,""))}, 0.95)'>🔊 نطق</button>
+      </div>
+      <div class="ans-box" id="${id}-a-${i}">الإجابة النموذجية: <span class="ans-en">${item.a}</span></div>
+    </div>
+  `).join("");
+}
+renderSec("secA", secA);
+renderSec("secB", secB);
+renderSec("secC", secC);
+renderSec("secD", secD);
+function setAll(show) {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

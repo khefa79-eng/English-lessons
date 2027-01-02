@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Grammar — SuperGoal 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #0f294a;
+    --blue: #1d4ed8;
+    --sky: #eff6ff;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --rose: #be123c;
+    --rose-bg: #fff1f2;
+    --violet: #6d28d9;
+    --violet-bg: #f5f3ff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --card: #ffffff;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* Fixed full-viewport repeating diagonal watermark */
+  .watermark-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27220%27%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20fill%3D%27rgba%2815%2C%2023%2C%2042%2C%200.055%29%27%20font-family%3D%27Cairo%2C%20sans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20transform%3D%27rotate%28-24%20180%20110%29%27%3EMrs.%20Kheffa%20El-Etriby%20%E2%80%A2%20Online%20English%20Teacher%20%E2%80%A2%2001090570624%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  /* Brand Header */
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(15, 41, 74, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .teacher-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: right;
+    direction: rtl;
+  }
+  .teacher-badge .t-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fde68a;
+  }
+  .teacher-badge .t-meta {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+  .unit-hero {
+    direction: rtl;
+    text-align: right;
+  }
+  .unit-pill {
+    display: inline-block;
+    background: #fef08a;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .unit-hero h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .unit-hero .en-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #bfdbfe;
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* English LTR blocks & Questions */
+  .en-box, .q-card, .example-item, .vocab-card, .passage-box {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+  .ar-note, .expl-box, .rule-ar {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* Audio Button */
+  .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sky);
+    color: var(--blue);
+    border: 1.5px solid #93c5fd;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .audio-btn:hover {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .audio-btn.speaking {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  /* Answer Reveal */
+  .reveal-btn {
+    margin-top: 10px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 15px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .reveal-btn:hover {
+    background: var(--blue);
+  }
+  .answer-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--teal-bg);
+    border-left: 4px solid var(--teal);
+    color: #0f172a;
+    font-size: 0.92rem;
+  }
+  .answer-panel.open {
+    display: block;
+  }
+
+  /* Footer */
+  .brand-footer {
+    margin-top: 32px;
+    background: var(--navy);
+    color: #f1f5f9;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    direction: rtl;
+  }
+  .brand-footer .en-line {
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    color: #fde68a;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .unit-hero h1 { font-size: 1.25rem; }
+    .page-wrap { padding: 12px 10px 40px; }
+  }
+
+  .rule-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+  .tag-subj { background: #dbeafe; color: #1e40af; padding: 1px 7px; border-radius: 5px; font-weight: 700; }
+  .tag-verb { background: #dcfce7; color: #166534; padding: 1px 7px; border-radius: 5px; font-weight: 700; }
+  .tag-prep { background: #fef3c7; color: #92400e; padding: 1px 7px; border-radius: 5px; font-weight: 700; }
+  .tag-wh   { background: #ede9fe; color: #5b21b6; padding: 1px 7px; border-radius: 5px; font-weight: 700; }
+  .formula-box {
+    direction: ltr;
+    text-align: left;
+    background: #f1f5f9;
+    border-left: 4px solid var(--violet);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 10px 0 12px;
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+</style>
+</head>
+<body>
+
+  <div class="watermark-overlay" aria-hidden="true"></div>
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="unit-hero">
+        <span class="unit-pill">SuperGoal 1 • Unit 2 • Grammar</span>
+        <h1>قواعد الوحدة الثانية مشروحة بالألوان — سوبر جول 1</h1>
+        <div class="en-sub">Unit 2: What Day Is Today? — Color-Coded Grammar</div>
+      </div>
+      <div class="teacher-badge">
+        <div class="t-name">Name: Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+        <div class="t-meta">Title: Online English Teacher • Phone: 01090570624</div>
+      </div>
+    </header>
+
+
+  <!-- Rule 1: Possessive Adjectives (our, your, their) -->
+  <section class="rule-section">
+    <h2 class="rule-ar" style="color:var(--navy);font-size:1.25rem;margin-bottom:6px;">١. صفات الملكية للجمع: our / your / their</h2>
+    <div class="ar-note" style="margin-bottom:10px;">
+      تأتي صفات الملكية قبل الاسم لتوضح لمن يعود: <span class="tag-prep">our</span> = لنا (نحن)، <span class="tag-prep">your</span> = لكم (أنتم/أنتن)، <span class="tag-prep">their</span> = لهم/لهن (هم/هن).
+    </div>
+    <div class="formula-box">
+      <span class="tag-prep">Possessive Adjective (our / your / their)</span> + <span class="tag-subj">Noun (vacation, names, test)</span> + <span class="tag-verb">Verb</span>
+    </div>
+    
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">1. Our vacation is in May.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">إجازتنا في شهر مايو.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Our vacation is in May." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">2. Your vacation is in May, too.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">إجازتكم في شهر مايو أيضًا.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Your vacation is in May, too." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">3. Their vacation is in June.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">إجازتهم في شهر يونيو.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Their vacation is in June." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">4. Our names are Ali and Adel.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">أسماؤنا علي وعادل.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Our names are Ali and Adel." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">5. Their final test is on September twenty-first.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">اختبارهم النهائي في الحادي والعشرين من سبتمبر.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Their final test is on September twenty-first." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">6. What are your names?</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">ما أسماؤكم؟</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="What are your names?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+  </section>
+
+  <!-- Rule 2: Question Words: What, When, How old -->
+  <section class="rule-section">
+    <h2 class="rule-ar" style="color:var(--navy);font-size:1.25rem;margin-bottom:6px;">٢. أدوات الاستفهام: What / When / How old</h2>
+    <div class="ar-note" style="margin-bottom:10px;">
+      • <span class="tag-wh">What</span>: نسأل بها عن الأيام المحددة والتواريخ والأوقات (مثل: What day is today? / What is the date?).<br>
+      • <span class="tag-wh">When</span>: نسأل بها عن الشهور والأسابيع والفصول والوقت العام (مثل: When is your vacation?).<br>
+      • <span class="tag-wh">How old</span>: نسأل بها عن عمر شخص أو شيء (مثل: How old are you?).
+    </div>
+    <div class="formula-box">
+      <span class="tag-wh">WH-Word (What / When / How old)</span> + <span class="tag-verb">be / auxiliary</span> + <span class="tag-subj">Subject</span> ...?
+    </div>
+    
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">1. What day is today?</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">ما يوم اليوم؟</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="What day is today?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">2. What is the date tomorrow?</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">ما تاريخ الغد؟</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="What is the date tomorrow?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">3. When is your vacation?</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">متى إجازتك؟</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="When is your vacation?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">4. When are their football matches?</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">متى مبارياتهم في كرة القدم؟</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="When are their football matches?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">5. How old are you?</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">كم عمرك؟</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="How old are you?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">6. How old is the building?</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">كم عمر المبنى؟</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="How old is the building?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+  </section>
+
+  <!-- Rule 3: Prepositions in and on with Dates & Days -->
+  <section class="rule-section">
+    <h2 class="rule-ar" style="color:var(--navy);font-size:1.25rem;margin-bottom:6px;">٣. حروف الجر الزمنية: in و on مع الشهور والأيام والتواريخ</h2>
+    <div class="ar-note" style="margin-bottom:10px;">
+      • نستخدم <span class="tag-prep">in</span> مع <strong>الشهور</strong> و<strong>الفصول</strong> و<strong>السنوات</strong> (in May, in winter).<br>
+      • نستخدم <span class="tag-prep">on</span> مع <strong>التواريخ المحددة</strong> و<strong>أيام الأسبوع</strong> والأحداث المنتظمة أسبوعيًا أو شهريًا (on Monday, on September 21st, on Mondays).
+    </div>
+    <div class="formula-box">
+      <span class="tag-prep">in</span> + month / season / year &nbsp;&nbsp;|&nbsp;&nbsp; <span class="tag-prep">on</span> + day of week / specific date
+    </div>
+    
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">1. Our vacation is in May.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">إجازتنا في شهر مايو.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Our vacation is in May." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">2. Their matches are in the winter.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">مبارياتهم في فصل الشتاء.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Their matches are in the winter." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">3. Our final test is on September twenty-first.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">اختبارنا النهائي في الحادي والعشرين من سبتمبر.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Our final test is on September twenty-first." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">4. Their English classes are on Monday and Wednesday.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">حصصهم للغة الإنجليزية يومي الإثنين والأربعاء.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Their English classes are on Monday and Wednesday." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">5. We play football on Mondays.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">نلعب كرة القدم أيام الإثنين.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="We play football on Mondays." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">6. My birthday is on June tenth.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">عيد ميلادي في العاشر من يونيو.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="My birthday is on June tenth." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+  </section>
+
+  <!-- Rule 4: Classroom Instructions & Numbers -->
+  <section class="rule-section">
+    <h2 class="rule-ar" style="color:var(--navy);font-size:1.25rem;margin-bottom:6px;">٤. التعليمات الصفية والأعداد الترتيبية في السياق</h2>
+    <div class="ar-note" style="margin-bottom:10px;">
+      تبدأ جملة التعليمات الصفية عادةً بفعل الأمر في المصدر، ويمكن إضافة <span class="tag-verb">Please</span> للأدب، وتُستخدم الأعداد الترتيبية (first, second, third, twelfth...) لترتيب الشهور والتواريخ.
+    </div>
+    <div class="formula-box">
+      <span class="tag-verb">(Please) + Base Verb</span> + Object &nbsp;&nbsp;|&nbsp;&nbsp; <span class="tag-subj">Ordinal Number</span> (1st, 2nd, 3rd...)
+    </div>
+    
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">1. Please sit down.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">من فضلك اجلس.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Please sit down." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">2. Take out your pencils.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">أخرجوا أقلام الرصاص.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Take out your pencils." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">3. Open your books.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">افتحوا كتبكم.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Open your books." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">4. Close your books.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">أغلقوا كتبكم.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Close your books." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">5. Listen and repeat.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">استمع وكرر.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="Listen and repeat." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+        <div class="example-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#f8fafc;border-radius:9px;margin-bottom:8px;border:1px solid #e2e8f0;">
+          <div>
+            <div style="font-weight:700;color:#0f172a;font-size:0.96rem;">6. December is the twelfth month of the year.</div>
+            <div class="ar-note" style="font-size:0.86rem;color:var(--muted);">ديسمبر هو الشهر الثاني عشر من السنة.</div>
+          </div>
+          <button type="button" class="audio-btn" data-speak="December is the twelfth month of the year." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+        </div>
+        
+  </section>
+
+  <!-- Practice Section -->
+  <section class="rule-section">
+    <h2 class="rule-ar" style="color:var(--navy);font-size:1.25rem;margin-bottom:10px;">تدريبات تطبيقية على القواعد</h2>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q1. Choose the correct possessive adjective: ___ vacation is in May. (We)</div>
+        <button type="button" class="audio-btn" data-speak="Q1. Choose the correct possessive adjective: ___ vacation is in May. (We)" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) Our &nbsp;|&nbsp; b) Their &nbsp;|&nbsp; c) His &nbsp;|&nbsp; d) My</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_1', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_1" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) Our</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">الضمير الملكي المناسب للجمع المتكلم (We) هو Our (إجازتنا).</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q2. Choose the correct preposition: Our final test is ___ September.</div>
+        <button type="button" class="audio-btn" data-speak="Q2. Choose the correct preposition: Our final test is ___ September." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) on &nbsp;|&nbsp; b) in &nbsp;|&nbsp; c) at &nbsp;|&nbsp; d) to</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_2', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_2" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) in</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نستخدم حرف الجر in قبل شهور السنة مثل September.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q3. Choose the correct preposition: The test is ___ Monday.</div>
+        <button type="button" class="audio-btn" data-speak="Q3. Choose the correct preposition: The test is ___ Monday." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) in &nbsp;|&nbsp; b) on &nbsp;|&nbsp; c) from &nbsp;|&nbsp; d) of</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_3', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_3" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) on</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نستخدم حرف الجر on قبل أيام الأسبوع مثل Monday.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q4. Choose the correct question word: ___ old are you?</div>
+        <button type="button" class="audio-btn" data-speak="Q4. Choose the correct question word: ___ old are you?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) When &nbsp;|&nbsp; b) What &nbsp;|&nbsp; c) How old &nbsp;|&nbsp; d) Where</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_4', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_4" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">c) How old</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نسأل عن العمر باستخدام How old.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q5. Choose the correct ordinal number: December is the ___ month of the year.</div>
+        <button type="button" class="audio-btn" data-speak="Q5. Choose the correct ordinal number: December is the ___ month of the year." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) twelve &nbsp;|&nbsp; b) twelfth &nbsp;|&nbsp; c) twenty &nbsp;|&nbsp; d) second</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_5', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_5" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) twelfth</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">ديسمبر هو الشهر الثاني عشر (الترتيبي twelfth).</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q6. Choose the correct possessive adjective: Ali and Adel are seven. ___ names are on the list.</div>
+        <button type="button" class="audio-btn" data-speak="Q6. Choose the correct possessive adjective: Ali and Adel are seven. ___ names are on the list." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) Our &nbsp;|&nbsp; b) Their &nbsp;|&nbsp; c) Her &nbsp;|&nbsp; d) Your</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_6', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_6" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) Their</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نستخدم Their للجمع الغائب (علي وعادل = they).</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q7. Choose the correct preposition: Today is Saturday, June ___.</div>
+        <button type="button" class="audio-btn" data-speak="Q7. Choose the correct preposition: Today is Saturday, June ___." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) in &nbsp;|&nbsp; b) on &nbsp;|&nbsp; c) at &nbsp;|&nbsp; d) of</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_7', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_7" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) on</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">في التواريخ المحددة نستخدم on (مثل: on June tenth).</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q8. Choose the correct question word: ___ is your final test? — It's in June.</div>
+        <button type="button" class="audio-btn" data-speak="Q8. Choose the correct question word: ___ is your final test? — It's in June." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) What &nbsp;|&nbsp; b) When &nbsp;|&nbsp; c) How old &nbsp;|&nbsp; d) Who</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_8', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_8" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) When</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نسأل عن الشهر أو الوقت العام باستخدام When.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q9. Choose the correct question word: ___ day is today? — Today is Tuesday.</div>
+        <button type="button" class="audio-btn" data-speak="Q9. Choose the correct question word: ___ day is today? — Today is Tuesday." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) When &nbsp;|&nbsp; b) What &nbsp;|&nbsp; c) How old &nbsp;|&nbsp; d) Why</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_9', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_9" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) What</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نستخدم What للسؤال عن اسم اليوم أو التاريخ المحدد (What day is today?).</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q10. Choose the correct classroom instruction: ___ your books, please.</div>
+        <button type="button" class="audio-btn" data-speak="Q10. Choose the correct classroom instruction: ___ your books, please." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) Open &nbsp;|&nbsp; b) Opening &nbsp;|&nbsp; c) Opens &nbsp;|&nbsp; d) Opened</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_10', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_10" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) Open</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">الأمر المثبت يبدأ بالفعل في المصدر بدون إضافات: Open your books.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q11. Do as shown between brackets: [Ask about age: you / 14 years old]</div>
+        <button type="button" class="audio-btn" data-speak="Q11. Do as shown between brackets: [Ask about age: you / 14 years old]" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) How old are you? &nbsp;|&nbsp; b) When are you? &nbsp;|&nbsp; c) What old are you? &nbsp;|&nbsp; d) How are you old?</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_11', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_11" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) How old are you?</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">صيغة السؤال عن العمر للمخاطب هي How old are you?</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q12. Do as shown between brackets: [Complete with the correct preposition: I play football ___ Saturdays.]</div>
+        <button type="button" class="audio-btn" data-speak="Q12. Do as shown between brackets: [Complete with the correct preposition: I play football ___ Saturdays.]" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) on &nbsp;|&nbsp; b) in &nbsp;|&nbsp; c) at &nbsp;|&nbsp; d) to</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_12', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_12" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) on</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نستخدم on مع أيام الأسبوع والأحداث المتكررة أسبوعيًا (on Saturdays).</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q13. Do as shown between brackets: [Choose the right possessive: We are students. ___ teacher is nice.]</div>
+        <button type="button" class="audio-btn" data-speak="Q13. Do as shown between brackets: [Choose the right possessive: We are students. ___ teacher is nice.]" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) Their &nbsp;|&nbsp; b) Our &nbsp;|&nbsp; c) Your &nbsp;|&nbsp; d) Its</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_13', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_13" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) Our</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نستخدم Our لأن الفاعل We (معلمتنا لطيفة).</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q14. Do as shown between brackets: [Write the date 1/22 in words]</div>
+        <button type="button" class="audio-btn" data-speak="Q14. Do as shown between brackets: [Write the date 1/22 in words]" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) January twenty-second &nbsp;|&nbsp; b) January twenty-two &nbsp;|&nbsp; c) February twenty-second &nbsp;|&nbsp; d) January second</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_14', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_14" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) January twenty-second</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">الشهر الأول هو January واليوم 22 ترتيبيًا هو twenty-second.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">Q15. Do as shown between brackets: [Choose the correct instruction to listen and repeat]</div>
+        <button type="button" class="audio-btn" data-speak="Q15. Do as shown between brackets: [Choose the correct instruction to listen and repeat]" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) Listen and repeat. &nbsp;|&nbsp; b) Close your books. &nbsp;|&nbsp; c) Put your bags away. &nbsp;|&nbsp; d) Look at page twelve.</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('g_ans_15', this)">إظهار الإجابة / Show Answer</button>
+      <div id="g_ans_15" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) Listen and repeat.</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">التعليمة الصفية الصحيحة هي Listen and repeat.</div>
+      </div>
+    </div>
+    
+  </section>
+
+
+    <footer class="brand-footer">
+      <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) | <strong>Title:</strong> Online English Teacher | <strong>Phone:</strong> 01090570624</div>
+      <div class="en-line">SuperGoal 1 — Unit 2: What Day Is Today? • Mrs. Kheffa El-Etriby • 01090570624</div>
+    </footer>
+  </div>
+
+<script>
+
+function speakText(text, btnEl, rate = 0.8) {
+  if (!('speechSynthesis' in window)) {
+    alert('المتصفح لا يدعم النطق الصوتي المباشر. يُفضل فتح الملف في متصفح Chrome.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.audio-btn.speaking').forEach(b => b.classList.remove('speaking'));
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  if (btnEl) btnEl.classList.add('speaking');
+  utter.onend = () => {
+    if (btnEl) btnEl.classList.remove('speaking');
+  };
+  utter.onerror = () => {
+    if (btnEl) btnEl.classList.remove('speaking');
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function speakBtn(btnEl) {
+  const txt = btnEl.getAttribute('data-speak') || '';
+  const r = parseFloat(btnEl.getAttribute('data-rate') || '0.8');
+  speakText(txt, btnEl, isNaN(r) ? 0.8 : r);
+}
+
+function toggleAnswer(panelId, btnEl) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  const isOpen = panel.classList.toggle('open');
+  if (btnEl) {
+    btnEl.textContent = isOpen ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+  }
+}
+
+</script>
+</body>
+</html>

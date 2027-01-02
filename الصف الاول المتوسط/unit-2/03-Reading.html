@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Reading — SuperGoal 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #0f294a;
+    --blue: #1d4ed8;
+    --sky: #eff6ff;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --rose: #be123c;
+    --rose-bg: #fff1f2;
+    --violet: #6d28d9;
+    --violet-bg: #f5f3ff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --card: #ffffff;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* Fixed full-viewport repeating diagonal watermark */
+  .watermark-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27220%27%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20fill%3D%27rgba%2815%2C%2023%2C%2042%2C%200.055%29%27%20font-family%3D%27Cairo%2C%20sans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20transform%3D%27rotate%28-24%20180%20110%29%27%3EMrs.%20Kheffa%20El-Etriby%20%E2%80%A2%20Online%20English%20Teacher%20%E2%80%A2%2001090570624%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  /* Brand Header */
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(15, 41, 74, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .teacher-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: right;
+    direction: rtl;
+  }
+  .teacher-badge .t-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fde68a;
+  }
+  .teacher-badge .t-meta {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+  .unit-hero {
+    direction: rtl;
+    text-align: right;
+  }
+  .unit-pill {
+    display: inline-block;
+    background: #fef08a;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .unit-hero h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .unit-hero .en-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #bfdbfe;
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* English LTR blocks & Questions */
+  .en-box, .q-card, .example-item, .vocab-card, .passage-box {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+  .ar-note, .expl-box, .rule-ar {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* Audio Button */
+  .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sky);
+    color: var(--blue);
+    border: 1.5px solid #93c5fd;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .audio-btn:hover {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .audio-btn.speaking {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  /* Answer Reveal */
+  .reveal-btn {
+    margin-top: 10px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 15px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .reveal-btn:hover {
+    background: var(--blue);
+  }
+  .answer-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--teal-bg);
+    border-left: 4px solid var(--teal);
+    color: #0f172a;
+    font-size: 0.92rem;
+  }
+  .answer-panel.open {
+    display: block;
+  }
+
+  /* Footer */
+  .brand-footer {
+    margin-top: 32px;
+    background: var(--navy);
+    color: #f1f5f9;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    direction: rtl;
+  }
+  .brand-footer .en-line {
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    color: #fde68a;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .unit-hero h1 { font-size: 1.25rem; }
+    .page-wrap { padding: 12px 10px 40px; }
+  }
+
+  .tap-word {
+    cursor: pointer;
+    padding: 1px 2px;
+    border-radius: 4px;
+    transition: background 0.12s ease;
+  }
+  .tap-word:hover {
+    background: #fef08a;
+  }
+  .sent-span.active-sent {
+    background: #fef9c3;
+    border-radius: 6px;
+    padding: 2px 4px;
+  }
+  .word-toast {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .player-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .ctrl-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 700;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .btn-play { background: var(--teal); color: #fff; }
+  .btn-pause { background: var(--amber); color: #fff; }
+  .btn-resume { background: var(--blue); color: #fff; }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  table.mini-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  table.mini-tbl th, table.mini-tbl td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  table.mini-tbl th {
+    background: var(--sky);
+    color: var(--navy);
+  }
+</style>
+</head>
+<body>
+
+  <div class="watermark-overlay" aria-hidden="true"></div>
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="unit-hero">
+        <span class="unit-pill">SuperGoal 1 • Unit 2 • Reading</span>
+        <h1>قراءة الوحدة الثانية: كم أعمارهم؟ — سوبر جول 1</h1>
+        <div class="en-sub">Unit 2 Reading: How Old Are They? (Student Book p. 15)</div>
+      </div>
+      <div class="teacher-badge">
+        <div class="t-name">Name: Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+        <div class="t-meta">Title: Online English Teacher • Phone: 01090570624</div>
+      </div>
+    </header>
+
+
+  <div class="word-toast" id="wordToast">
+    <div class="ar-note"><strong>اضغط على أي كلمة في النص</strong> لسماع نطقها وترجمتها بالعربية</div>
+    <div id="wordReadout" style="font-weight:700;color:#fde047;">Tap any word</div>
+  </div>
+
+  <div class="passage-box" style="background:#fff;border:1px solid var(--border);border-radius:15px;padding:18px;box-shadow:0 3px 10px rgba(15,23,42,0.04);">
+    <h2 style="color:var(--navy);font-size:1.3rem;margin-bottom:10px;">How Old Are They?</h2>
+    <div class="player-bar">
+      <button type="button" class="ctrl-btn btn-play" onclick="playPassage()">▶ Play</button>
+      <button type="button" class="ctrl-btn btn-pause" onclick="pausePassage()">⏸ Pause</button>
+      <button type="button" class="ctrl-btn btn-resume" onclick="resumePassage()">⏯ Resume</button>
+    </div>
+    <p style="font-size:1.05rem;line-height:2.05;color:#0f172a;">
+      <span class="sent-span" id="sent_0"><span class="tap-word" data-word="Flipper" data-ar="فليبر (اسم الدلفين)" onclick="tapWord(this)">Flipper</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="a" data-ar="أداة نكرة (مفرد)" onclick="tapWord(this)">a</span> <span class="tap-word" data-word="dolphin," data-ar="دلفين" onclick="tapWord(this)">dolphin,</span> <span class="tap-word" data-word="and" data-ar="و" onclick="tapWord(this)">and</span> <span class="tap-word" data-word="he" data-ar="هو" onclick="tapWord(this)">he</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="5" data-ar="5 (خمسة)" onclick="tapWord(this)">5</span> <span class="tap-word" data-word="years" data-ar="سنوات" onclick="tapWord(this)">years</span> <span class="tap-word" data-word="old." data-ar="عمره / كبير في السن" onclick="tapWord(this)">old.</span></span> <span class="sent-span" id="sent_1"><span class="tap-word" data-word="That" data-ar="ذلك / هذا" onclick="tapWord(this)">That</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="young" data-ar="صغير السن / شاب" onclick="tapWord(this)">young</span> <span class="tap-word" data-word="for" data-ar="بالنسبة لـ / لـ" onclick="tapWord(this)">for</span> <span class="tap-word" data-word="a" data-ar="أداة نكرة (مفرد)" onclick="tapWord(this)">a</span> <span class="tap-word" data-word="dolphin." data-ar="دلفين" onclick="tapWord(this)">dolphin.</span></span> <span class="sent-span" id="sent_2"><span class="tap-word" data-word="It" data-ar="هو / هي (لغير العاقل)" onclick="tapWord(this)">It</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="the" data-ar="الـ (أداة تعريف)" onclick="tapWord(this)">the</span> <span class="tap-word" data-word="age" data-ar="عمر" onclick="tapWord(this)">age</span> <span class="tap-word" data-word="of" data-ar="من / لـ" onclick="tapWord(this)">of</span> <span class="tap-word" data-word="an" data-ar="أداة نكرة" onclick="tapWord(this)">an</span> <span class="tap-word" data-word="18-year-old" data-ar="عمره 18 عامًا" onclick="tapWord(this)">18-year-old</span> <span class="tap-word" data-word="person." data-ar="شخص" onclick="tapWord(this)">person.</span></span> <span class="sent-span" id="sent_3"><span class="tap-word" data-word="Flipper" data-ar="فليبر (اسم الدلفين)" onclick="tapWord(this)">Flipper</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="a" data-ar="أداة نكرة (مفرد)" onclick="tapWord(this)">a</span> <span class="tap-word" data-word="baby" data-ar="رضيع / صغير" onclick="tapWord(this)">baby</span> <span class="tap-word" data-word="in" data-ar="في" onclick="tapWord(this)">in</span> <span class="tap-word" data-word="human" data-ar="بشري / إنساني" onclick="tapWord(this)">human</span> <span class="tap-word" data-word="years," data-ar="سنوات" onclick="tapWord(this)">years,</span> <span class="tap-word" data-word="but" data-ar="لكن / ولكن" onclick="tapWord(this)">but</span> <span class="tap-word" data-word="he's" data-ar="إنه / هو" onclick="tapWord(this)">he's</span> <span class="tap-word" data-word="a" data-ar="أداة نكرة (مفرد)" onclick="tapWord(this)">a</span> <span class="tap-word" data-word="teen" data-ar="مراهق" onclick="tapWord(this)">teen</span> <span class="tap-word" data-word="in" data-ar="في" onclick="tapWord(this)">in</span> <span class="tap-word" data-word="dolphin" data-ar="دلفين" onclick="tapWord(this)">dolphin</span> <span class="tap-word" data-word="years." data-ar="سنوات" onclick="tapWord(this)">years.</span></span> <span class="sent-span" id="sent_4"><span class="tap-word" data-word="Cleo" data-ar="كليو (اسم القطة)" onclick="tapWord(this)">Cleo</span> <span class="tap-word" data-word="the" data-ar="الـ (أداة تعريف)" onclick="tapWord(this)">the</span> <span class="tap-word" data-word="cat" data-ar="قطة" onclick="tapWord(this)">cat</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="one" data-ar="واحد / سنة واحدة" onclick="tapWord(this)">one</span> <span class="tap-word" data-word="year" data-ar="سنة / عام" onclick="tapWord(this)">year</span> <span class="tap-word" data-word="old." data-ar="عمره / كبير في السن" onclick="tapWord(this)">old.</span></span> <span class="sent-span" id="sent_5"><span class="tap-word" data-word="In" data-ar="في" onclick="tapWord(this)">In</span> <span class="tap-word" data-word="human" data-ar="بشري / إنساني" onclick="tapWord(this)">human</span> <span class="tap-word" data-word="years," data-ar="سنوات" onclick="tapWord(this)">years,</span> <span class="tap-word" data-word="she's" data-ar="إنها" onclick="tapWord(this)">she's</span> <span class="tap-word" data-word="a" data-ar="أداة نكرة (مفرد)" onclick="tapWord(this)">a</span> <span class="tap-word" data-word="15-year-old" data-ar="عمرها 15 عامًا" onclick="tapWord(this)">15-year-old</span> <span class="tap-word" data-word="adolescent." data-ar="مراهق / يافع" onclick="tapWord(this)">adolescent.</span></span> <span class="sent-span" id="sent_6"><span class="tap-word" data-word="Ollie" data-ar="أولي (اسم الفيل الصغير)" onclick="tapWord(this)">Ollie</span> <span class="tap-word" data-word="the" data-ar="الـ (أداة تعريف)" onclick="tapWord(this)">the</span> <span class="tap-word" data-word="elephant" data-ar="فيل" onclick="tapWord(this)">elephant</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="four" data-ar="أربعة" onclick="tapWord(this)">four</span> <span class="tap-word" data-word="years" data-ar="سنوات" onclick="tapWord(this)">years</span> <span class="tap-word" data-word="old," data-ar="عمره / كبير في السن" onclick="tapWord(this)">old,</span> <span class="tap-word" data-word="and" data-ar="و" onclick="tapWord(this)">and</span> <span class="tap-word" data-word="he's" data-ar="إنه / هو" onclick="tapWord(this)">he's</span> <span class="tap-word" data-word="only" data-ar="فقط / وحيد" onclick="tapWord(this)">only</span> <span class="tap-word" data-word="a" data-ar="أداة نكرة (مفرد)" onclick="tapWord(this)">a</span> <span class="tap-word" data-word="baby." data-ar="رضيع / صغير" onclick="tapWord(this)">baby.</span></span> <span class="sent-span" id="sent_7"><span class="tap-word" data-word="Samson," data-ar="سامسون (اسم الفيل الأب)" onclick="tapWord(this)">Samson,</span> <span class="tap-word" data-word="his" data-ar="أبوه / خاصته" onclick="tapWord(this)">his</span> <span class="tap-word" data-word="father," data-ar="أب / والد" onclick="tapWord(this)">father,</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="30." data-ar="30 (ثلاثون)" onclick="tapWord(this)">30.</span></span> <span class="sent-span" id="sent_8"><span class="tap-word" data-word="That's" data-ar="كلمة من النص" onclick="tapWord(this)">That's</span> <span class="tap-word" data-word="still" data-ar="ما زال" onclick="tapWord(this)">still</span> <span class="tap-word" data-word="young" data-ar="صغير السن / شاب" onclick="tapWord(this)">young</span> <span class="tap-word" data-word="for" data-ar="بالنسبة لـ / لـ" onclick="tapWord(this)">for</span> <span class="tap-word" data-word="an" data-ar="أداة نكرة" onclick="tapWord(this)">an</span> <span class="tap-word" data-word="elephant." data-ar="فيل" onclick="tapWord(this)">elephant.</span></span> <span class="sent-span" id="sent_9"><span class="tap-word" data-word="Marla" data-ar="مارلا (اسم السلحفاة)" onclick="tapWord(this)">Marla</span> <span class="tap-word" data-word="is" data-ar="يكون / هو" onclick="tapWord(this)">is</span> <span class="tap-word" data-word="old—even" data-ar="كلمة من النص" onclick="tapWord(this)">old—even</span> <span class="tap-word" data-word="for" data-ar="بالنسبة لـ / لـ" onclick="tapWord(this)">for</span> <span class="tap-word" data-word="a" data-ar="أداة نكرة (مفرد)" onclick="tapWord(this)">a</span> <span class="tap-word" data-word="turtle." data-ar="سلحفاة" onclick="tapWord(this)">turtle.</span></span> <span class="sent-span" id="sent_10"><span class="tap-word" data-word="She's" data-ar="إنها" onclick="tapWord(this)">She's</span> <span class="tap-word" data-word="95." data-ar="95 (خمسة وتسعون)" onclick="tapWord(this)">95.</span></span>
+    </p>
+
+    <div class="charts-grid">
+      <div>
+        <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">Life Span Chart</div>
+        <table class="mini-tbl">
+          <tr><th>Animal</th><th>Life Span</th><th>Animal</th><th>Life Span</th></tr>
+          <tr><td>turtle</td><td>123 years</td><td>horse</td><td>33 years</td></tr>
+          <tr><td>parrot</td><td>80 years</td><td>rabbit</td><td>9 years</td></tr>
+          <tr><td>elephant</td><td>70 years</td><td>mouse</td><td>4 years</td></tr>
+        </table>
+      </div>
+      <div>
+        <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">Human Years Chart (Cat)</div>
+        <table class="mini-tbl">
+          <tr><th>Cat Age</th><th>Human Years</th></tr>
+          <tr><td>1 year</td><td>15 years</td></tr>
+          <tr><td>5 years</td><td>36 years</td></tr>
+          <tr><td>15 years</td><td>74 years</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section style="margin-top:20px;">
+    <h2 class="rule-ar" style="color:var(--navy);font-size:1.25rem;margin-bottom:12px;">أسئلة الفهم والاستيعاب (١٠ أسئلة)</h2>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">1. How old is Flipper?</div>
+        <button type="button" class="audio-btn" data-speak="1. How old is Flipper?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) He is 5 years old. &nbsp;|&nbsp; b) He is 30 years old. &nbsp;|&nbsp; c) He is 95 years old. &nbsp;|&nbsp; d) He is 1 year old.</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_1', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_1" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) He is 5 years old.</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">يبلغ الدلفين فليبر من العمر 5 سنوات.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">2. Is Marla young or old for a turtle? How old is she?</div>
+        <button type="button" class="audio-btn" data-speak="2. Is Marla young or old for a turtle? How old is she?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) She is young; she is 5. &nbsp;|&nbsp; b) She is old; she is 95. &nbsp;|&nbsp; c) She is old; she is 30. &nbsp;|&nbsp; d) She is young; she is 1.</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_2', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_2" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) She is old; she is 95.</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">مارلا كبيرة في السن حتى بالنسبة للسلحفاة وعمرها 95 عامًا.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">3. How old is Cleo the cat?</div>
+        <button type="button" class="audio-btn" data-speak="3. How old is Cleo the cat?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) One year old. &nbsp;|&nbsp; b) Four years old. &nbsp;|&nbsp; c) Five years old. &nbsp;|&nbsp; d) Nine years old.</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_3', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_3" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) One year old.</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">القطة كليو عمرها سنة واحدة.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">4. How old is Cleo in human years?</div>
+        <button type="button" class="audio-btn" data-speak="4. How old is Cleo in human years?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) A 5-year-old child. &nbsp;|&nbsp; b) A 15-year-old adolescent. &nbsp;|&nbsp; c) An 18-year-old person. &nbsp;|&nbsp; d) A 30-year-old adult.</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_4', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_4" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) A 15-year-old adolescent.</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">عمر كليو بالسنوات البشرية يعادل مراهقًا عمره 15 عامًا.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">5. Flipper's age of 5 years is like the age of an ___ person.</div>
+        <button type="button" class="audio-btn" data-speak="5. Flipper's age of 5 years is like the age of an ___ person." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) 15-year-old &nbsp;|&nbsp; b) 18-year-old &nbsp;|&nbsp; c) 30-year-old &nbsp;|&nbsp; d) 95-year-old</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_5', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_5" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) 18-year-old</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">خمس سنوات للدلفين تعادل عمر شخص عمره 18 عامًا.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">6. Who is Ollie's father?</div>
+        <button type="button" class="audio-btn" data-speak="6. Who is Ollie's father?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) Flipper &nbsp;|&nbsp; b) Samson &nbsp;|&nbsp; c) Cleo &nbsp;|&nbsp; d) Marla</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_6', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_6" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) Samson</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">سامسون هو والد الفيل الصغير أولي وعمره 30 عامًا.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">7. According to the Life Span chart, what is the life span of a turtle?</div>
+        <button type="button" class="audio-btn" data-speak="7. According to the Life Span chart, what is the life span of a turtle?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) 123 years &nbsp;|&nbsp; b) 80 years &nbsp;|&nbsp; c) 33 years &nbsp;|&nbsp; d) 4 years</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_7', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_7" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) 123 years</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">متوسط عمر السلحفاة في الجدول هو 123 عامًا.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">8. According to the Life Span chart, which animal has a life span of 80 years?</div>
+        <button type="button" class="audio-btn" data-speak="8. According to the Life Span chart, which animal has a life span of 80 years?" data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) mouse &nbsp;|&nbsp; b) rabbit &nbsp;|&nbsp; c) parrot &nbsp;|&nbsp; d) horse</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_8', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_8" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">c) parrot</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">الببغاء (parrot) متوسط عمره 80 عامًا.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">9. True or False: Samson is 30 years old, which is still young for an elephant.</div>
+        <button type="button" class="audio-btn" data-speak="9. True or False: Samson is 30 years old, which is still young for an elephant." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) True &nbsp;|&nbsp; b) False</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_9', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_9" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">a) True</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">نعم، عمره 30 عامًا وما زال صغيرًا نسبيًا للفيل.</div>
+      </div>
+    </div>
+    
+    <div class="q-card" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="font-weight:700;color:var(--navy);font-size:0.98rem;">10. According to the Human Years chart, a 5-year-old cat is equal to ___ in human years.</div>
+        <button type="button" class="audio-btn" data-speak="10. According to the Human Years chart, a 5-year-old cat is equal to ___ in human years." data-rate="0.8" onclick="speakBtn(this)">🔊</button>
+      </div>
+      <div style="margin-top:8px;color:#334155;font-size:0.94rem;">a) 15 years &nbsp;|&nbsp; b) 36 years &nbsp;|&nbsp; c) 74 years &nbsp;|&nbsp; d) 95 years</div>
+      <button type="button" class="reveal-btn" onclick="toggleAnswer('r_ans_10', this)">إظهار الإجابة / Show Answer</button>
+      <div id="r_ans_10" class="answer-panel">
+        <div><strong>Correct Answer:</strong> <span style="color:var(--teal);font-weight:800;">b) 36 years</span></div>
+        <div class="ar-note expl-box" style="margin-top:4px;">القطة ذات الخمس سنوات تعادل 36 سنة بشرية في الجدول.</div>
+      </div>
+    </div>
+    
+  </section>
+
+
+    <footer class="brand-footer">
+      <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) | <strong>Title:</strong> Online English Teacher | <strong>Phone:</strong> 01090570624</div>
+      <div class="en-line">SuperGoal 1 — Unit 2: What Day Is Today? • Mrs. Kheffa El-Etriby • 01090570624</div>
+    </footer>
+  </div>
+
+<script>
+
+function speakText(text, btnEl, rate = 0.8) {
+  if (!('speechSynthesis' in window)) {
+    alert('المتصفح لا يدعم النطق الصوتي المباشر. يُفضل فتح الملف في متصفح Chrome.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.audio-btn.speaking').forEach(b => b.classList.remove('speaking'));
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  if (btnEl) btnEl.classList.add('speaking');
+  utter.onend = () => {
+    if (btnEl) btnEl.classList.remove('speaking');
+  };
+  utter.onerror = () => {
+    if (btnEl) btnEl.classList.remove('speaking');
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function speakBtn(btnEl) {
+  const txt = btnEl.getAttribute('data-speak') || '';
+  const r = parseFloat(btnEl.getAttribute('data-rate') || '0.8');
+  speakText(txt, btnEl, isNaN(r) ? 0.8 : r);
+}
+
+function toggleAnswer(panelId, btnEl) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  const isOpen = panel.classList.toggle('open');
+  if (btnEl) {
+    btnEl.textContent = isOpen ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+  }
+}
+
+
+function tapWord(el) {
+  const w = el.getAttribute('data-word') || '';
+  const ar = el.getAttribute('data-ar') || '';
+  document.getElementById('wordReadout').textContent = w + ' → ' + ar;
+  speakText(w, null, 0.78);
+}
+
+const sentences = ['Flipper is a dolphin, and he is 5 years old.', 'That is young for a dolphin.', 'It is the age of an 18-year-old person.', "Flipper is a baby in human years, but he's a teen in dolphin years.", 'Cleo the cat is one year old.', "In human years, she's a 15-year-old adolescent.", "Ollie the elephant is four years old, and he's only a baby.", 'Samson, his father, is 30.', "That's still young for an elephant.", 'Marla is old—even for a turtle.', "She's 95."];
+let currentIdx = 0;
+let isPausedManual = false;
+
+function highlightSentence(idx) {
+  document.querySelectorAll('.sent-span').forEach(s => s.classList.remove('active-sent'));
+  if (idx >= 0 && idx < sentences.length) {
+    const el = document.getElementById('sent_' + idx);
+    if (el) el.classList.add('active-sent');
+  }
+}
+
+function speakFromIndex(idx) {
+  if (!('speechSynthesis' in window)) return;
+  if (idx >= sentences.length) {
+    currentIdx = 0;
+    highlightSentence(-1);
+    return;
+  }
+  currentIdx = idx;
+  highlightSentence(idx);
+  const u = new SpeechSynthesisUtterance(sentences[idx]);
+  u.lang = 'en-US';
+  u.rate = 0.82;
+  u.onend = () => {
+    if (!isPausedManual) {
+      speakFromIndex(currentIdx + 1);
+    }
+  };
+  window.speechSynthesis.speak(u);
+}
+
+function playPassage() {
+  if (!('speechSynthesis' in window)) return;
+  isPausedManual = false;
+  window.speechSynthesis.cancel();
+  speakFromIndex(0);
+}
+
+function pausePassage() {
+  if (!('speechSynthesis' in window)) return;
+  isPausedManual = true;
+  if (window.speechSynthesis.pause) {
+    window.speechSynthesis.pause();
+  }
+  window.speechSynthesis.cancel();
+}
+
+function resumePassage() {
+  if (!('speechSynthesis' in window)) return;
+  isPausedManual = false;
+  if (window.speechSynthesis.paused && window.speechSynthesis.resume) {
+    window.speechSynthesis.resume();
+  } else {
+    speakFromIndex(currentIdx);
+  }
+}
+</script>
+</body>
+</html>

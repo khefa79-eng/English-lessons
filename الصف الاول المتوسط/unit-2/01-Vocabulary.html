@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Vocabulary — SuperGoal 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #0f294a;
+    --blue: #1d4ed8;
+    --sky: #eff6ff;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --rose: #be123c;
+    --rose-bg: #fff1f2;
+    --violet: #6d28d9;
+    --violet-bg: #f5f3ff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --card: #ffffff;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* Fixed full-viewport repeating diagonal watermark */
+  .watermark-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27220%27%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20fill%3D%27rgba%2815%2C%2023%2C%2042%2C%200.055%29%27%20font-family%3D%27Cairo%2C%20sans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20transform%3D%27rotate%28-24%20180%20110%29%27%3EMrs.%20Kheffa%20El-Etriby%20%E2%80%A2%20Online%20English%20Teacher%20%E2%80%A2%2001090570624%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  /* Brand Header */
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(15, 41, 74, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .teacher-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: right;
+    direction: rtl;
+  }
+  .teacher-badge .t-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fde68a;
+  }
+  .teacher-badge .t-meta {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+  .unit-hero {
+    direction: rtl;
+    text-align: right;
+  }
+  .unit-pill {
+    display: inline-block;
+    background: #fef08a;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .unit-hero h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .unit-hero .en-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #bfdbfe;
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* English LTR blocks & Questions */
+  .en-box, .q-card, .example-item, .vocab-card, .passage-box {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+  .ar-note, .expl-box, .rule-ar {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* Audio Button */
+  .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sky);
+    color: var(--blue);
+    border: 1.5px solid #93c5fd;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .audio-btn:hover {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .audio-btn.speaking {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  /* Answer Reveal */
+  .reveal-btn {
+    margin-top: 10px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 15px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .reveal-btn:hover {
+    background: var(--blue);
+  }
+  .answer-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--teal-bg);
+    border-left: 4px solid var(--teal);
+    color: #0f172a;
+    font-size: 0.92rem;
+  }
+  .answer-panel.open {
+    display: block;
+  }
+
+  /* Footer */
+  .brand-footer {
+    margin-top: 32px;
+    background: var(--navy);
+    color: #f1f5f9;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    direction: rtl;
+  }
+  .brand-footer .en-line {
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    color: #fde68a;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .unit-hero h1 { font-size: 1.25rem; }
+    .page-wrap { padding: 12px 10px 40px; }
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .search-bar {
+    width: 100%;
+    padding: 11px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    background: #fff;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="watermark-overlay" aria-hidden="true"></div>
+  <div class="page-wrap">
+    <header class="brand-header">
+      <div class="unit-hero">
+        <span class="unit-pill">SuperGoal 1 • Unit 2 • Vocabulary</span>
+        <h1>مفردات وتعبيرات الوحدة الثانية — سوبر جول 1</h1>
+        <div class="en-sub">Unit 2: What Day Is Today? — Vocabulary & Expressions</div>
+      </div>
+      <div class="teacher-badge">
+        <div class="t-name">Name: Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+        <div class="t-meta">Title: Online English Teacher • Phone: 01090570624</div>
+      </div>
+    </header>
+
+  <div class="ar-note" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;">
+    <strong>إرشادات المذاكرة السريعة:</strong> اضغط على زر <strong>🔊 Word</strong> لسماع نطق الكلمة أو التعبير بوضوح بالإنجليزية الأمريكية (ببطء مناسب للمبتدئين)، واضغط على <strong>🔊</strong> لسماع الجملة البسيطة.
+    <input type="text" id="vocabSearch" class="search-bar" placeholder="ابحث عن كلمة بالإنجليزية أو العربية... (Search word...)" onkeyup="filterVocab()">
+  </div>
+  <div class="vocab-grid" id="vocabGrid">
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#1 • noun (day)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Sunday</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Sunday" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الأحد</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Today is Sunday.</span>
+          <button type="button" class="audio-btn" data-speak="Today is Sunday." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">اليوم هو الأحد.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#2 • noun (day)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Monday</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Monday" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الإثنين</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">We go to school on Monday.</span>
+          <button type="button" class="audio-btn" data-speak="We go to school on Monday." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">نذهب إلى المدرسة يوم الإثنين.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#3 • noun (day)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Tuesday</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Tuesday" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الثلاثاء</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Tuesday is my favorite day.</span>
+          <button type="button" class="audio-btn" data-speak="Tuesday is my favorite day." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الثلاثاء هو يومي المفضل.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#4 • noun (day)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Wednesday</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Wednesday" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الأربعاء</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">We have English on Wednesday.</span>
+          <button type="button" class="audio-btn" data-speak="We have English on Wednesday." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">لدينا لغة إنجليزية يوم الأربعاء.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#5 • noun (day)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Thursday</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Thursday" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الخميس</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Our visit is on Thursday.</span>
+          <button type="button" class="audio-btn" data-speak="Our visit is on Thursday." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">زيارتنا يوم الخميس.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#6 • noun (day)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Friday</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Friday" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الجمعة</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Friday is a holiday.</span>
+          <button type="button" class="audio-btn" data-speak="Friday is a holiday." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الجمعة يوم عطلة.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#7 • noun (day)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Saturday</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Saturday" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">السبت</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Today is Saturday.</span>
+          <button type="button" class="audio-btn" data-speak="Today is Saturday." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">اليوم هو السبت.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#8 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">January</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="January" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">يناير</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">January is the first month.</span>
+          <button type="button" class="audio-btn" data-speak="January is the first month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">يناير هو الشهر الأول.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#9 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">February</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="February" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">فبراير</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">February is a cold month.</span>
+          <button type="button" class="audio-btn" data-speak="February is a cold month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">فبراير شهر بارد.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#10 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">March</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="March" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">مارس</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">March is the third month.</span>
+          <button type="button" class="audio-btn" data-speak="March is the third month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">مارس هو الشهر الثالث.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#11 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">April</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="April" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">أبريل</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">It is April now.</span>
+          <button type="button" class="audio-btn" data-speak="It is April now." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">إنه شهر أبريل الآن.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#12 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">May</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="May" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">مايو</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Our vacation is in May.</span>
+          <button type="button" class="audio-btn" data-speak="Our vacation is in May." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">إجازتنا في شهر مايو.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#13 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">June</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="June" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">يونيو</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">It is Saturday, June tenth.</span>
+          <button type="button" class="audio-btn" data-speak="It is Saturday, June tenth." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">إنه السبت العاشر من يونيو.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#14 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">July</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="July" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">يوليو</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">July is very hot.</span>
+          <button type="button" class="audio-btn" data-speak="July is very hot." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">يوليو حار جدًا.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#15 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">August</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="August" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">أغسطس</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">August is in summer.</span>
+          <button type="button" class="audio-btn" data-speak="August is in summer." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">أغسطس في الصيف.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#16 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">September</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="September" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">سبتمبر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">School starts in September.</span>
+          <button type="button" class="audio-btn" data-speak="School starts in September." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">تبدأ المدرسة في سبتمبر.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#17 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">October</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="October" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">أكتوبر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">October is the tenth month.</span>
+          <button type="button" class="audio-btn" data-speak="October is the tenth month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">أكتوبر هو الشهر العاشر.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#18 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">November</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="November" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">نوفمبر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">November is in autumn.</span>
+          <button type="button" class="audio-btn" data-speak="November is in autumn." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">نوفمبر في الخريف.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#19 • noun (month)</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">December</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="December" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">ديسمبر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">December is the twelfth month.</span>
+          <button type="button" class="audio-btn" data-speak="December is the twelfth month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">ديسمبر هو الشهر الثاني عشر.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#20 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">age</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="age" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">العمر / السن</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">What is your age?</span>
+          <button type="button" class="audio-btn" data-speak="What is your age?" data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">ما عمرك؟</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#21 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">date</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="date" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">التاريخ</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">What is the date today?</span>
+          <button type="button" class="audio-btn" data-speak="What is the date today?" data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">ما تاريخ اليوم؟</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#22 • noun phrase</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">first name</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="first name" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الاسم الأول</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">My first name is Ali.</span>
+          <button type="button" class="audio-btn" data-speak="My first name is Ali." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">اسمي الأول علي.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#23 • noun phrase</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">middle name</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="middle name" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الاسم الأوسط</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">What is your middle name?</span>
+          <button type="button" class="audio-btn" data-speak="What is your middle name?" data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">ما اسمك الأوسط؟</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#24 • noun phrase</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">last name</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="last name" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">اسم العائلة / الأخير</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">His last name is Parker.</span>
+          <button type="button" class="audio-btn" data-speak="His last name is Parker." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">اسم عائلته باركر.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#25 • noun phrase</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">birth date</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="birth date" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">تاريخ الميلاد</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">My birth date is June tenth.</span>
+          <button type="button" class="audio-btn" data-speak="My birth date is June tenth." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">تاريخ ميلادي هو العاشر من يونيو.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#26 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">vacation</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="vacation" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">إجازة / عطلة</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Their vacation is in June.</span>
+          <button type="button" class="audio-btn" data-speak="Their vacation is in June." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">إجازتهم في يونيو.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#27 • noun phrase</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">final test</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="final test" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">الاختبار النهائي</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">When is your final test?</span>
+          <button type="button" class="audio-btn" data-speak="When is your final test?" data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">متى اختبارك النهائي؟</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#28 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">meeting</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="meeting" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">اجتماع</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">I have a meeting today.</span>
+          <button type="button" class="audio-btn" data-speak="I have a meeting today." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">لدي اجتماع اليوم.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#29 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">surprise</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="surprise" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">مفاجأة</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">I have a surprise for you.</span>
+          <button type="button" class="audio-btn" data-speak="I have a surprise for you." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">لدي مفاجأة لك.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#30 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">ticket</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="ticket" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">تذكرة</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">We have tickets to the game.</span>
+          <button type="button" class="audio-btn" data-speak="We have tickets to the game." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">لدينا تذاكر للمباراة.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#31 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">turtle</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="turtle" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">سلحفاة</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The turtle is ninety-five years old.</span>
+          <button type="button" class="audio-btn" data-speak="The turtle is ninety-five years old." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">عمر السلحفاة خمسة وتسعون عامًا.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#32 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">parrot</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="parrot" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">ببغاء</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The parrot is a colorful bird.</span>
+          <button type="button" class="audio-btn" data-speak="The parrot is a colorful bird." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الببغاء طائر ملون.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#33 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">elephant</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="elephant" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">فيل</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The elephant is big.</span>
+          <button type="button" class="audio-btn" data-speak="The elephant is big." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الفيل كبير.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#34 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">horse</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="horse" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">حصان</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The horse can run fast.</span>
+          <button type="button" class="audio-btn" data-speak="The horse can run fast." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الحصان يستطيع الجري سريعًا.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#35 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">rabbit</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="rabbit" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">أرنب</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The rabbit is cute.</span>
+          <button type="button" class="audio-btn" data-speak="The rabbit is cute." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الأرنب لطيف.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#36 • noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">mouse</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="mouse" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">فأر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The mouse is very small.</span>
+          <button type="button" class="audio-btn" data-speak="The mouse is very small." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الفأر صغير جدًا.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#37 • noun phrase</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">life span</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="life span" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">متوسط العمر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The turtle has a long life span.</span>
+          <button type="button" class="audio-btn" data-speak="The turtle has a long life span." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">للسلحفاة متوسط عمر طويل.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#38 • adjective / noun</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">human</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="human" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">إنسان / بشري</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">We are human beings.</span>
+          <button type="button" class="audio-btn" data-speak="We are human beings." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">نحن بشر.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#39 • adjective</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">cute</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="cute" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">لطيف / جذاب</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The baby is so cute.</span>
+          <button type="button" class="audio-btn" data-speak="The baby is so cute." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الطفل لطيف جدًا.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#40 • adjective</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">favorite</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="favorite" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">مفضل</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Saturday is my favorite day.</span>
+          <button type="button" class="audio-btn" data-speak="Saturday is my favorite day." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">السبت هو يومي المفضل.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#41 • possessive adj.</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">our</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="our" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">لنا / خاصتنا</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Our vacation is in May.</span>
+          <button type="button" class="audio-btn" data-speak="Our vacation is in May." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">إجازتنا في مايو.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#42 • possessive adj.</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">their</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="their" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">لهم / خاصتهم</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Their names are Ali and Adel.</span>
+          <button type="button" class="audio-btn" data-speak="Their names are Ali and Adel." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">أسماؤهم علي وعادل.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#43 • possessive adj.</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">your</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="your" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">لكم / خاصتكم (جمع)</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">What are your names?</span>
+          <button type="button" class="audio-btn" data-speak="What are your names?" data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">ما أسماؤكم؟</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#44 • number / ordinal</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">one / first</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="one / first" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">واحد / الأول</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">January is the first month.</span>
+          <button type="button" class="audio-btn" data-speak="January is the first month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">يناير هو الشهر الأول.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#45 • number / ordinal</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">two / second</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="two / second" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">اثنان / الثاني</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Today is the second day.</span>
+          <button type="button" class="audio-btn" data-speak="Today is the second day." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">اليوم هو اليوم الثاني.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#46 • number / ordinal</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">three / third</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="three / third" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">ثلاثة / الثالث</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">March is the third month.</span>
+          <button type="button" class="audio-btn" data-speak="March is the third month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">مارس هو الشهر الثالث.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#47 • number / ordinal</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">ten / tenth</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="ten / tenth" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">عشرة / العاشر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">June tenth is Saturday.</span>
+          <button type="button" class="audio-btn" data-speak="June tenth is Saturday." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">العاشر من يونيو يوم السبت.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#48 • number / ordinal</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">twelve / twelfth</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="twelve / twelfth" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">اثنا عشر / الثاني عشر</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">December is the twelfth month.</span>
+          <button type="button" class="audio-btn" data-speak="December is the twelfth month." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">ديسمبر هو الشهر الثاني عشر.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#49 • number / ordinal</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">twenty / twentieth</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="twenty / twentieth" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">عشرون / العشرون</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">It is January twentieth.</span>
+          <button type="button" class="audio-btn" data-speak="It is January twentieth." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">إنه العشرون من يناير.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#50 • number</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">one hundred</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="one hundred" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">مائة (100)</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">There are one hundred students.</span>
+          <button type="button" class="audio-btn" data-speak="There are one hundred students." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">هناك مائة طالب.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#51 • number</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">one thousand</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="one thousand" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">ألف (1,000)</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">The book has one thousand words.</span>
+          <button type="button" class="audio-btn" data-speak="The book has one thousand words." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">الكتاب به ألف كلمة.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#52 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Please sit down.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Please sit down." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">من فضلك اجلس.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Please sit down and listen.</span>
+          <button type="button" class="audio-btn" data-speak="Please sit down and listen." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">من فضلك اجلس واستمع.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#53 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Take out your pencils.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Take out your pencils." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">أخرجوا أقلام الرصاص.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Take out your pencils now.</span>
+          <button type="button" class="audio-btn" data-speak="Take out your pencils now." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">أخرجوا أقلام الرصاص الآن.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#54 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Listen and repeat.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Listen and repeat." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">استمع وكرر.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Listen and repeat after me.</span>
+          <button type="button" class="audio-btn" data-speak="Listen and repeat after me." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">استمع وكرر بعدي.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#55 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Put your bags away.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Put your bags away." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">ضعوا حقائبكم بعيدًا.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Put your bags away, please.</span>
+          <button type="button" class="audio-btn" data-speak="Put your bags away, please." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">ضعوا حقائبكم بعيدًا من فضلكم.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#56 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Work with a partner.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Work with a partner." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">اعمل مع زميل.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Work with a partner today.</span>
+          <button type="button" class="audio-btn" data-speak="Work with a partner today." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">اعمل مع زميل اليوم.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#57 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Open your books.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Open your books." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">افتحوا كتبكم.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Open your books, please.</span>
+          <button type="button" class="audio-btn" data-speak="Open your books, please." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">افتحوا كتبكم من فضلكم.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#58 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Close your books.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Close your books." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">أغلقوا كتبكم.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Close your books now.</span>
+          <button type="button" class="audio-btn" data-speak="Close your books now." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">أغلقوا كتبكم الآن.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#59 • classroom instruction</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Look at page twelve.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Look at page twelve." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">انظروا إلى الصفحة الثانية عشرة.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Look at page twelve, please.</span>
+          <button type="button" class="audio-btn" data-speak="Look at page twelve, please." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">انظروا إلى الصفحة الثانية عشرة من فضلكم.</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#60 • expression</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">Guess what?</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="Guess what?" data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">احزر ماذا؟ / أتعلم ماذا؟</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">Guess what? Today is Friday!</span>
+          <button type="button" class="audio-btn" data-speak="Guess what? Today is Friday!" data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">أتعلم ماذا؟ اليوم الجمعة!</div>
+      </div>
+    </div>
+    
+    <div class="vocab-card" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <div>
+          <span style="font-size:0.76rem;color:var(--muted);font-weight:700;">#61 • expression</span>
+          <div style="font-size:1.22rem;font-weight:800;color:var(--navy);">You're welcome.</div>
+        </div>
+        <button type="button" class="audio-btn" data-speak="You're welcome." data-rate="0.78" onclick="speakBtn(this)">🔊 Word</button>
+      </div>
+      <div class="ar-note" style="font-size:1.02rem;font-weight:700;color:var(--teal);margin-bottom:10px;">على الرحب والسعة / عفوًا.</div>
+      <div style="background:#f8fafc;border-left:3px solid var(--blue);padding:9px 12px;border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.94rem;font-weight:600;color:#0f172a;">You're welcome, Ali.</span>
+          <button type="button" class="audio-btn" data-speak="You're welcome, Ali." data-rate="0.78" onclick="speakBtn(this)">🔊</button>
+        </div>
+        <div class="ar-note" style="font-size:0.86rem;color:var(--muted);margin-top:3px;">عفوًا يا علي.</div>
+      </div>
+    </div>
+    
+  </div>
+
+    <footer class="brand-footer">
+      <div><strong>Name:</strong> Mrs. Kheffa El-Etriby (أ. خفه الاتربي) | <strong>Title:</strong> Online English Teacher | <strong>Phone:</strong> 01090570624</div>
+      <div class="en-line">SuperGoal 1 — Unit 2: What Day Is Today? • Mrs. Kheffa El-Etriby • 01090570624</div>
+    </footer>
+  </div>
+
+<script>
+
+function speakText(text, btnEl, rate = 0.8) {
+  if (!('speechSynthesis' in window)) {
+    alert('المتصفح لا يدعم النطق الصوتي المباشر. يُفضل فتح الملف في متصفح Chrome.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.audio-btn.speaking').forEach(b => b.classList.remove('speaking'));
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  if (btnEl) btnEl.classList.add('speaking');
+  utter.onend = () => {
+    if (btnEl) btnEl.classList.remove('speaking');
+  };
+  utter.onerror = () => {
+    if (btnEl) btnEl.classList.remove('speaking');
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function speakBtn(btnEl) {
+  const txt = btnEl.getAttribute('data-speak') || '';
+  const r = parseFloat(btnEl.getAttribute('data-rate') || '0.8');
+  speakText(txt, btnEl, isNaN(r) ? 0.8 : r);
+}
+
+function toggleAnswer(panelId, btnEl) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  const isOpen = panel.classList.toggle('open');
+  if (btnEl) {
+    btnEl.textContent = isOpen ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+  }
+}
+
+function filterVocab() {
+  const q = document.getElementById('vocabSearch').value.trim().toLowerCase();
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const txt = card.textContent.toLowerCase();
+    card.style.display = txt.includes(q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

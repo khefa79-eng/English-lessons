@@ -6,14 +6,15 @@
 <title>فهرس كل الدروس - Mrs. Kheffa El-Etriby</title>
 <style>
   body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 15px; margin: 0; }
-  .box { max-width: 720px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-  h2 { text-align: center; color: #0f4c81; margin-top: 0; margin-bottom: 5px; }
+  .box { max-width: 750px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  h2 { text-align: center; color: #0f4c81; margin: 0 0 5px; }
   .sub { text-align: center; color: #666; font-size: 13px; margin-bottom: 12px; }
   .count { text-align: center; color: #0f4c81; font-weight: bold; margin-bottom: 15px; font-size: 14px; }
   details { margin-bottom: 10px; border: 1px solid #dbe4ee; border-radius: 10px; overflow: hidden; }
+  details details { margin: 8px 12px; border-color: #e2e8f0; }
   summary { background: #eef4fa; padding: 12px 15px; font-weight: bold; color: #0f4c81; cursor: pointer; font-size: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details details > summary { background: #f8fafc; font-size: 14px; color: #1e293b; padding: 9px 12px; }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { background: #e1ecf7; }
   .badge { background: #0f4c81; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 12px; }
   .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-top: 1px solid #eee; gap: 10px; flex-wrap: wrap; }
   .name { font-weight: bold; font-size: 14px; direction: ltr; text-align: left; flex: 1; word-break: break-all; }
@@ -48,17 +49,20 @@ fetch(api)
     count.textContent = "إجمالي كل الملفات: " + files.length;
     if (!files.length) { list.textContent = "لا توجد ملفات حالياً."; return; }
 
-    const groups = {};
+    // ترتيب على مستويين: فولدر رئيسي ← فولدر فرعي (وحدة)
+    const tree = {};
     files.forEach(f => {
       const parts = f.path.split("/");
-      const gName = parts.length > 1 ? parts[0] : "ملفات رئيسية";
-      if (!groups[gName]) groups[gName] = [];
-      groups[gName].push({ path: f.path, name: parts.slice(parts.length > 1 ? 1 : 0).join(" / ") });
+      const main = parts.length > 1 ? parts[0] : "ملفات رئيسية";
+      const sub = parts.length > 2 ? parts[1] : "_root";
+      const name = parts.length > 2 ? parts.slice(2).join(" / ") : (parts.length > 1 ? parts[1] : parts[0]);
+      if (!tree[main]) tree[main] = {};
+      if (!tree[main][sub]) tree[main][sub] = [];
+      tree[main][sub].push({ path: f.path, name });
     });
 
-    list.innerHTML = "";
-    Object.keys(groups).sort().forEach(g => {
-      const itemsHtml = groups[g].map(item => {
+    function makeRows(arr) {
+      return arr.map(item => {
         const url = base + item.path.split("/").map(encodeURIComponent).join("/");
         const clean = item.name.replace(/\.html$/i, "").replace(/_/g, " ");
         return `<div class="row">
@@ -69,10 +73,27 @@ fetch(api)
           </span>
         </div>`;
       }).join("");
+    }
 
+    list.innerHTML = "";
+    Object.keys(tree).sort().forEach(main => {
+      let total = 0;
+      let inner = "";
+      Object.keys(tree[main]).sort().forEach(sub => {
+        const arr = tree[main][sub];
+        total += arr.length;
+        if (sub === "_root") {
+          inner += makeRows(arr);
+        } else {
+          inner += `<details>
+            <summary><span>📂 ${sub}</span><span class="badge">${arr.length}</span></summary>
+            ${makeRows(arr)}
+          </details>`;
+        }
+      });
       list.innerHTML += `<details>
-        <summary><span>📁 ${g}</span><span class="badge">${groups[g].length} ملف</span></summary>
-        ${itemsHtml}
+        <summary><span>📁 ${main}</span><span class="badge">${total} ملف</span></summary>
+        ${inner}
       </details>`;
     });
   })

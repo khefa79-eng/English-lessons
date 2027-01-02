@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 5: Families, Families | Comprehensive Exam</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #152a45;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal));
+    color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: 0 10px 26px rgba(30,58,95,0.22);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .series-tag {
+    display: inline-block; background: var(--gold); color: #fff;
+    font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge {
+    background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55);
+    border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px;
+  }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+  .section-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+  }
+  .section-head {
+    border-bottom: 2px solid var(--teal-light); padding-bottom: 10px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .section-head h2 { color: var(--navy); font-size: 1.2rem; }
+  .section-count {
+    background: var(--gold-light); color: #92400e; border: 1px solid #fcd34d;
+    border-radius: 999px; padding: 2px 10px; font-size: 0.82rem; font-weight: 700;
+  }
+  .passage-box {
+    direction: ltr; text-align: left; background: #f0f9ff; border: 1.5px solid #bae6fd;
+    border-left: 5px solid var(--navy); border-radius: 12px; padding: 14px 16px;
+    margin-bottom: 16px; font-size: 1.02rem; line-height: 1.85;
+  }
+  .q-card { background: #fafcff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .q-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .q-text { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); font-size: 1rem; flex: 1; }
+  .q-num { display: inline-block; background: var(--navy); color: #fff; font-size: 0.78rem; padding: 1px 8px; border-radius: 6px; margin-right: 6px; }
+  .audio-mini { border: 1px solid #cbd5e1; background: #fff; color: var(--teal); border-radius: 8px; padding: 2px 8px; font-size: 0.8rem; cursor: pointer; }
+  .opts { direction: ltr; text-align: left; margin: 8px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-pill { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.9rem; }
+  .ans-btn { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: #ecfdf5; border-right: 4px solid var(--teal); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; color: #065f46; }
+  .ans-box.show { display: block; }
+  .en-ans { direction: ltr; text-align: left; display: inline-block; font-weight: 800; color: var(--navy); }
+  .brand-footer {
+    text-align: center; margin-top: 26px; padding: 18px;
+    background: var(--navy-dark); color: #e2e8f0; border-radius: 14px; font-size: 0.92rem;
+  }
+  .brand-footer strong { color: #fde68a; }
+  .brand-footer .phone { direction: ltr; display: inline-block; font-weight: 700; color: #fff; }
+  @media print {
+    body::before { opacity: 0.03; }
+    .toolbar, .ans-btn, .audio-mini { display: none !important; }
+    .section-card { break-inside: avoid-page; box-shadow: none; }
+    .q-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Unit 5</span>
+      <h1>Families, Families — الاختبار الشامل للوحدة</h1>
+      <p>36 سؤالاً شاملاً لكل مهارات الوحدة الخامسة مع إجابات نموذجية مخفية ونطق أمريكي وزر طباعة.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-role">Online English Teacher</div>
+      <div class="t-phone">01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="font-weight:700; color:var(--navy);">إجمالي الأسئلة: <span id="totalQ">36</span> سؤالاً (إجابات مخفية)</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button class="btn btn-teal" onclick="toggleAll(true)">Show All Answers</button>
+      <button class="btn btn-outline" onclick="toggleAll(false)">Hide All Answers</button>
+      <button class="btn btn-gold" onclick="window.print()">🖨 Print Exam</button>
+    </div>
+  </div>
+
+  <div id="examRoot"></div>
+
+  <footer class="brand-footer">
+    إعداد: <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher | واتساب / تواصل: <span class="phone">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 5: Families, Families
+  </footer>
+
+</div>
+
+<script>
+const sections = [
+  {
+    title: "Part 1: Family Vocabulary & Relationships",
+    arTitle: "القسم الأول: مفردات العائلة والعلاقات",
+    items: [
+      { q: "Your father's brother is your ______.", opts: ["uncle", "aunt", "cousin", "nephew"], ans: "uncle", note: "أخو الأب يُسمى uncle (العم)." },
+      { q: "Your mother's sister is your ______.", opts: ["niece", "aunt", "daughter", "wife"], ans: "aunt", note: "أخت الأم تُسمى aunt (الخالة)." },
+      { q: "Your uncle's son is your ______.", opts: ["brother", "nephew", "cousin", "husband"], ans: "cousin", note: "ابن العم يُسمى cousin." },
+      { q: "Your brother's son is your ______.", opts: ["nephew", "niece", "son", "uncle"], ans: "nephew", note: "ابن الأخ هو nephew." },
+      { q: "Your sister's daughter is your ______.", opts: ["nephew", "niece", "aunt", "cousin"], ans: "niece", note: "ابنة الأخت هي niece." },
+      { q: "Your mother and father are your ______.", opts: ["grandparents", "parents", "children", "cousins"], ans: "parents", note: "الأم والأب هما الوالدان (parents)." },
+      { q: "A child with no brothers or sisters is an ______.", opts: ["only child", "oldest", "uncle", "adult"], ans: "only child", note: "الطفل الوحيد يُسمى only child." },
+      { q: "My grandmother's husband is my ______.", opts: ["uncle", "father", "grandfather", "brother"], ans: "grandfather", note: "زوج الجدة هو الجد (grandfather)." },
+      { q: "Your father's wife is your ______.", opts: ["aunt", "mother", "sister", "niece"], ans: "mother", note: "زوجة الأب هي الأم." },
+      { q: "A very young child is a ______.", opts: ["baby", "grandparent", "parent", "man"], ans: "baby", note: "الطفل الصغير جداً هو baby." }
+    ]
+  },
+  {
+    title: "Part 2: Grammar — have/has, any/a lot of, 's, How many/Who & Plurals",
+    arTitle: "القسم الثاني: القواعد الشاملة للوحدة الخامسة",
+    items: [
+      { q: "Omar ______ three brothers.", opts: ["have", "has", "having", "is have"], ans: "has", note: "الفاعل المفرد Omar يأخذ has." },
+      { q: "We ______ a very nice family.", opts: ["has", "have", "doesn't have", "are have"], ans: "have", note: "الضمير we يأخذ have." },
+      { q: "______ she have any aunts?", opts: ["Do", "Does", "Is", "Has"], ans: "Does", note: "مع she نستخدم Does في السؤال." },
+      { q: "They don't have ______ pets.", opts: ["any", "a lot", "lots", "many of"], ans: "any", note: "في الجمل المنفية نستخدم any." },
+      { q: "Faisal has ______ cousins in Riyadh.", opts: ["any", "a lot of", "no any", "much"], ans: "a lot of", note: "في الجمل المثبتة نستخدم a lot of / lots of." },
+      { q: "______ sisters do you have? — Two.", opts: ["Who", "How many", "Where", "What"], ans: "How many", note: "للسؤال عن العدد نستخدم How many." },
+      { q: "______ is that lady? — She is my grandmother.", opts: ["How many", "Who", "When", "Where"], ans: "Who", note: "للسؤال عن الشخص نستخدم Who." },
+      { q: "This is ______ backpack.", opts: ["Sara", "Sara's", "Saras", "Saras'"], ans: "Sara's", note: "للملكية مع الاسم المفرد نضيف 's." },
+      { q: "My ______ car is white.", opts: ["parents'", "parent's", "parents", "parent"], ans: "parents'", note: "جمع منتهٍ بـ s يأخذ الفاصلة العليا فقط '." },
+      { q: "The plural of 'watch' is ______.", opts: ["watchs", "watches", "watchies", "watche"], ans: "watches", note: "الأسماء المنتهية بـ ch نضيف لها es." },
+      { q: "The plural of 'man' is ______.", opts: ["mans", "men", "mens", "manes"], ans: "men", note: "جمع man غير منتظم: men." },
+      { q: "Correct the mistake: He don't have a sister.", opts: ["He doesn't have a sister.", "He don't has a sister.", "He isn't have a sister."], ans: "He doesn't have a sister.", note: "مع he نستخدم doesn't have." }
+    ]
+  },
+  {
+    title: "Part 3: Reading Comprehension",
+    arTitle: "القسم الثالث: قطعة القراءة والفهم",
+    passage: "My name is Youssef, and I live in Dammam with my parents. I have two brothers and one sister. My older brother, Tariq, is married and has a baby son named Zaid. So Zaid is my nephew! My grandparents live near our house, and we have a lot of cousins. Every Friday, our whole family eats lunch together.",
+    items: [
+      { q: "Where does Youssef live?", opts: ["In Riyadh", "In Dammam", "In Jeddah", "In Cairo"], ans: "In Dammam", note: "يعيش يوسف في الدمام مع والديه." },
+      { q: "How many brothers does Youssef have?", opts: ["One", "Two", "Three", "Four"], ans: "Two", note: "لديه أخوان." },
+      { q: "Who is Tariq?", opts: ["Youssef's uncle", "Youssef's older brother", "Youssef's cousin"], ans: "Youssef's older brother", note: "طارق هو أخو يوسف الأكبر." },
+      { q: "Who is Zaid?", opts: ["Youssef's nephew", "Youssef's uncle", "Youssef's father"], ans: "Youssef's nephew", note: "زيد هو ابن أخيه (nephew)." },
+      { q: "True or False: Youssef's grandparents live far away.", opts: ["True", "False"], ans: "False", note: "خطأ؛ يعيش أجداده بالقرب من منزلهم." },
+      { q: "When does the whole family eat lunch together?", opts: ["Every Monday", "Every Friday", "Every Saturday"], ans: "Every Friday", note: "يجتمعون لتناول الغداء كل يوم جمعة." }
+    ]
+  },
+  {
+    title: "Part 4: Real Talk & Irregular Plurals Check",
+    arTitle: "القسم الرابع: تعبيرات المحادثة والجموع غير المنتظمة",
+    items: [
+      { q: "In conversation, 'I've got' means ______.", opts: ["I have", "I am", "I go", "I do"], ans: "I have", note: "I've got = I have." },
+      { q: "The plural of 'child' is ______.", opts: ["childs", "children", "childrens"], ans: "children", note: "child → children." },
+      { q: "The plural of 'woman' is ______.", opts: ["womans", "women", "womens"], ans: "women", note: "woman → women." },
+      { q: "The plural of 'foot' is ______.", opts: ["foots", "feet", "feets"], ans: "feet", note: "foot → feet." },
+      { q: "The plural of 'tooth' is ______.", opts: ["tooths", "teeth", "teethes"], ans: "teeth", note: "tooth → teeth." },
+      { q: "The plural of 'box' is ______.", opts: ["boxs", "boxes", "boxies"], ans: "boxes", note: "الأسماء المنتهية بـ x تأخذ es." },
+      { q: "How do you ask about a person in a family photo?", opts: ["Who is that?", "How many is that?", "Where is old?"], ans: "Who is that?", note: "نستخدم Who للسؤال عن هوية الشخص." },
+      { q: "If you are NOT married, you are ______.", opts: ["single", "oldest", "aunt", "only child"], ans: "single", note: "غير متزوج = single." }
+    ]
+  }
+];
+
+function stripHtml(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const preferred = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+  for (const name of preferred) {
+    const f = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us") && v.name.includes(name));
+    if (f) return f;
+  }
+  return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+         voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+
+function speak(text, rate = 0.95) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+let globalNum = 1;
+document.getElementById("examRoot").innerHTML = sections.map(sec => {
+  const passageHtml = sec.passage
+    ? `<div class="passage-box">${sec.passage} <button class="audio-mini" onclick='speak(${JSON.stringify(sec.passage)}, 0.95)'>🔊 Listen</button></div>`
+    : "";
+  const cards = sec.items.map(item => {
+    const n = globalNum++;
+    return `
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-text"><span class="q-num">${n}</span>${item.q}</div>
+          <button class="audio-mini" onclick='speak(${JSON.stringify(item.q)}, 0.95)'>🔊</button>
+        </div>
+        <div class="opts">${item.opts.map(o => `<span class="opt-pill">${o}</span>`).join("")}</div>
+        <button class="ans-btn" onclick="document.getElementById('a-${n}').classList.toggle('show')">إظهار الإجابة</button>
+        <div class="ans-box" id="a-${n}">الإجابة: <span class="en-ans">${item.ans}</span><br>${item.note}</div>
+      </div>
+    `;
+  }).join("");
+  return `
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <h2 style="direction:ltr; text-align:left;">${sec.title}</h2>
+          <div style="color:var(--muted); font-size:0.9rem;">${sec.arTitle}</div>
+        </div>
+        <span class="section-count">${sec.items.length} سؤال</span>
+      </div>
+      ${passageHtml}
+      ${cards}
+    </section>
+  `;
+}).join("");
+
+document.getElementById("totalQ").textContent = globalNum - 1;
+function toggleAll(show) {
+  document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show));
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

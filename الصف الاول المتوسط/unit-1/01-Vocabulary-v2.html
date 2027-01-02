@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 - Vocabulary | Unit 1: Good Morning! (SuperGoal 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    
+  :root {
+    --primary: #0f4c81;
+    --primary-dark: #093154;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --purple: #6d28d9;
+    --purple-light: #ede9fe;
+    --rose: #be123c;
+    --rose-light: #ffe4e6;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --highlight-yellow: #fde047;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Poppins', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Repeating diagonal watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+    opacity: 0.055;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    padding: 30px;
+    transform: rotate(-22deg) scale(1.25);
+  }
+
+  .watermark-item {
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    text-align: center;
+    user-select: none;
+  }
+
+  .en {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+
+  .ar {
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+  }
+
+  /* Header & Footer */
+  .brand-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--teal) 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    box-shadow: 0 4px 16px rgba(15, 76, 129, 0.2);
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .teacher-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    padding: 10px 16px;
+    backdrop-filter: blur(6px);
+  }
+
+  .teacher-badge .t-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: block;
+  }
+
+  .teacher-badge .t-sub {
+    font-size: 0.88rem;
+    opacity: 0.95;
+    display: block;
+  }
+
+  .unit-title-box {
+    text-align: right;
+  }
+
+  .unit-pill {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .unit-title-box h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .unit-title-box p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+
+  .audio-bar {
+    max-width: 1100px;
+    margin: 14px auto 0;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--primary-dark);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-audio {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-audio:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-audio-sm {
+    background: #e0f2fe;
+    color: var(--primary-dark);
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    border: 1px solid #bae6fd;
+  }
+
+  .btn-audio-sm:hover {
+    background: #bae6fd;
+  }
+
+  .btn-reveal {
+    background: var(--teal);
+    color: #fff;
+    margin-top: 10px;
+  }
+
+  .btn-reveal:hover {
+    background: #0f766e;
+  }
+
+  .speaking-now {
+    background-color: var(--highlight-yellow) !important;
+    color: #0f172a !important;
+    border-radius: 6px;
+    padding: 0 3px;
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.45);
+  }
+
+  .brand-footer {
+    background: var(--primary-dark);
+    color: #e2e8f0;
+    text-align: center;
+    padding: 20px 16px;
+    margin-top: 48px;
+    border-top: 4px solid var(--accent);
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand-footer p {
+    font-size: 0.92rem;
+    margin: 4px 0;
+  }
+
+  @media (max-width: 640px) {
+    .unit-title-box h1 {
+      font-size: 1.35rem;
+    }
+    .brand-header-inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .unit-title-box {
+      text-align: right;
+    }
+  }
+
+    .intro-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .vocab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vocab-num {
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .pos-tag {
+      background: var(--teal-light);
+      color: #0f766e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .vocab-en-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vocab-en-row h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .vocab-ar {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--rose);
+    }
+    .example-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ex-en {
+      font-size: 0.95rem;
+      color: #0f172a;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+</div>
+
+  
+<header class="brand-header">
+  <div class="brand-header-inner">
+    <div class="unit-title-box ar">
+      <span class="unit-pill">SuperGoal 1 • الصف الأول المتوسط • Unit 1: Good Morning!</span>
+      <h1>قاموس الوحدة الأولى: المفردات والتعبيرات</h1>
+      <p>جميع الكلمات والتحيات والوداع والأدوات المدرسية بنطق أمريكي واضح وجمل بسيطة للمبتدئين</p>
+    </div>
+    <div class="teacher-badge ar">
+      <span class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</span>
+      <span class="t-sub">Online English Teacher • 📱 01090570624</span>
+    </div>
+  </div>
+  <div class="audio-bar ar">
+    <span id="audioStatusMsg">🔊 النطق الصوتي جاهز (American English • en-US) — تأكد من رفع مستوى الصوت في جهازك.</span>
+    <button type="button" class="btn btn-audio-sm" onclick="testSpeechAudio()">🎧 تجربة الصوت</button>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="intro-banner ar">
+      <div>
+        <strong>💡 إرشاد للمذاكرة السريعة:</strong> اضغط على <em>«استمع للكلمة»</em> أو <em>«استمع للجملة»</em> لسماع النطق الإنجليزي الأمريكي بنطق أمريكي طبيعي وواضح.
+      </div>
+      <span class="pos-tag en">Total: 53 items</span>
+    </section>
+    <section class="vocab-grid">
+      
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#1</span>
+        <span class="pos-tag en">Greeting / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-1">Good morning</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good morning', { rate: 0.92, highlightEl: document.getElementById('vw-1') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">صباح الخير</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-1">Good morning, Mom and Dad.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good morning, Mom and Dad.', { rate: 0.95, highlightEl: document.getElementById('ve-1') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#2</span>
+        <span class="pos-tag en">Greeting / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-2">Good afternoon</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good afternoon', { rate: 0.92, highlightEl: document.getElementById('vw-2') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">مساء الخير (بعد الظهر)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-2">Good afternoon, Mr. Porter.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good afternoon, Mr. Porter.', { rate: 0.95, highlightEl: document.getElementById('ve-2') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#3</span>
+        <span class="pos-tag en">Greeting / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-3">Good evening</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good evening', { rate: 0.92, highlightEl: document.getElementById('vw-3') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">مساء الخير (مساءً)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-3">Good evening, Mr. Lang.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good evening, Mr. Lang.', { rate: 0.95, highlightEl: document.getElementById('ve-3') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#4</span>
+        <span class="pos-tag en">Farewell / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-4">Good night</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good night', { rate: 0.92, highlightEl: document.getElementById('vw-4') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">تصبح على خير / ليلة سعيدة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-4">Good night, Fatima.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good night, Fatima.', { rate: 0.95, highlightEl: document.getElementById('ve-4') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#5</span>
+        <span class="pos-tag en">Greeting / Interjection</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-5">Hello</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Hello', { rate: 0.92, highlightEl: document.getElementById('vw-5') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أهلاً / مرحباً</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-5">Hello, George.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Hello, George.', { rate: 0.95, highlightEl: document.getElementById('ve-5') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#6</span>
+        <span class="pos-tag en">Greeting / Interjection</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-6">Hi</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Hi', { rate: 0.92, highlightEl: document.getElementById('vw-6') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أهلاً (غير رسمي)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-6">Hi, Danny.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Hi, Danny.', { rate: 0.95, highlightEl: document.getElementById('ve-6') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#7</span>
+        <span class="pos-tag en">Farewell / Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-7">Goodbye</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Goodbye', { rate: 0.92, highlightEl: document.getElementById('vw-7') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">مع السلامة / وداعاً</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-7">Goodbye, see you later.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Goodbye, see you later.', { rate: 0.95, highlightEl: document.getElementById('ve-7') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#8</span>
+        <span class="pos-tag en">Farewell / Interjection</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-8">Bye</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Bye', { rate: 0.92, highlightEl: document.getElementById('vw-8') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">باي / مع السلامة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-8">Bye. Take care.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Bye. Take care.', { rate: 0.95, highlightEl: document.getElementById('ve-8') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#9</span>
+        <span class="pos-tag en">Farewell / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-9">See you later</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('See you later', { rate: 0.92, highlightEl: document.getElementById('vw-9') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أراك لاحقاً</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-9">See you later, Adnan.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('See you later, Adnan.', { rate: 0.95, highlightEl: document.getElementById('ve-9') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#10</span>
+        <span class="pos-tag en">Farewell / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-10">See you tomorrow</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('See you tomorrow', { rate: 0.92, highlightEl: document.getElementById('vw-10') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أراك غداً</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-10">See you tomorrow, Ali.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('See you tomorrow, Ali.', { rate: 0.95, highlightEl: document.getElementById('ve-10') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#11</span>
+        <span class="pos-tag en">Farewell / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-11">Take care</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Take care', { rate: 0.92, highlightEl: document.getElementById('vw-11') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">اعتنِ بنفسك / مع السلامة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-11">Bye. Take care.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Bye. Take care.', { rate: 0.95, highlightEl: document.getElementById('ve-11') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#12</span>
+        <span class="pos-tag en">Expression / Question</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-12">How are you?</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('How are you?', { rate: 0.92, highlightEl: document.getElementById('vw-12') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">كيف حالك؟</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-12">Hi, Sara. How are you?</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Hi, Sara. How are you?', { rate: 0.95, highlightEl: document.getElementById('ve-12') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#13</span>
+        <span class="pos-tag en">Expression / Question</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-13">How's it going?</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('How\'s it going?', { rate: 0.92, highlightEl: document.getElementById('vw-13') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">كيف الأمور / أخبارك؟</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-13">Hi, Danny. How's it going?</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Hi, Danny. How\'s it going?', { rate: 0.95, highlightEl: document.getElementById('ve-13') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#14</span>
+        <span class="pos-tag en">Expression / Response</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-14">I'm fine, thanks.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I\'m fine, thanks.', { rate: 0.92, highlightEl: document.getElementById('vw-14') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أنا بخير، شكراً.</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-14">I'm fine, thanks.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I\'m fine, thanks.', { rate: 0.95, highlightEl: document.getElementById('ve-14') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#15</span>
+        <span class="pos-tag en">Expression / Response</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-15">I'm OK.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I\'m OK.', { rate: 0.92, highlightEl: document.getElementById('vw-15') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أنا بخير / تمام.</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-15">I'm OK today.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I\'m OK today.', { rate: 0.95, highlightEl: document.getElementById('ve-15') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#16</span>
+        <span class="pos-tag en">Expression / Response</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-16">Not bad.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Not bad.', { rate: 0.92, highlightEl: document.getElementById('vw-16') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">ليس سيئاً / لا بأس.</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-16">Not bad, thank you.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Not bad, thank you.', { rate: 0.95, highlightEl: document.getElementById('ve-16') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#17</span>
+        <span class="pos-tag en">Expression / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-17">I'm sorry.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I\'m sorry.', { rate: 0.92, highlightEl: document.getElementById('vw-17') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أنا آسف / أعتذر.</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-17">I'm sorry I am late.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I\'m sorry I am late.', { rate: 0.95, highlightEl: document.getElementById('ve-17') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#18</span>
+        <span class="pos-tag en">Expression / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-18">Thank you</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Thank you', { rate: 0.92, highlightEl: document.getElementById('vw-18') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">شكراً لك</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-18">Thank you for your help.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Thank you for your help.', { rate: 0.95, highlightEl: document.getElementById('ve-18') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#19</span>
+        <span class="pos-tag en">Expression / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-19">You're welcome</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('You\'re welcome', { rate: 0.92, highlightEl: document.getElementById('vw-19') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">عفواً / على الرحب والسعة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-19">You're welcome, Ahmed.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('You\'re welcome, Ahmed.', { rate: 0.95, highlightEl: document.getElementById('ve-19') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#20</span>
+        <span class="pos-tag en">Expression / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-20">Nice to meet you</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Nice to meet you', { rate: 0.92, highlightEl: document.getElementById('vw-20') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">تشرفت بلقائك / سعيد بلقائك</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-20">Nice to meet you, Ahmed.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Nice to meet you, Ahmed.', { rate: 0.95, highlightEl: document.getElementById('ve-20') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#21</span>
+        <span class="pos-tag en">Expression / Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-21">Nice to meet you, too.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Nice to meet you, too.', { rate: 0.92, highlightEl: document.getElementById('vw-21') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">وأنا أيضاً سعيد بلقائك.</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-21">Nice to meet you, too.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Nice to meet you, too.', { rate: 0.95, highlightEl: document.getElementById('ve-21') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#22</span>
+        <span class="pos-tag en">Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-22">My name's</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('My name\'s', { rate: 0.92, highlightEl: document.getElementById('vw-22') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">اسمي (اختصار My name is)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-22">My name's Ali.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('My name\'s Ali.', { rate: 0.95, highlightEl: document.getElementById('ve-22') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#23</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-23">call</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('call', { rate: 0.92, highlightEl: document.getElementById('vw-23') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">ينادي / يُلقّب</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-23">My friends call me Mike.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('My friends call me Mike.', { rate: 0.95, highlightEl: document.getElementById('ve-23') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#24</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-24">friend</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('friend', { rate: 0.92, highlightEl: document.getElementById('vw-24') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">صديق / صديقة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-24">This is my friend, Hanan.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('This is my friend, Hanan.', { rate: 0.95, highlightEl: document.getElementById('ve-24') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#25</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-25">classmate</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('classmate', { rate: 0.92, highlightEl: document.getElementById('vw-25') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">زميل / زميلة في الفصل</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-25">Omar is my classmate.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Omar is my classmate.', { rate: 0.95, highlightEl: document.getElementById('ve-25') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#26</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-26">neighbor</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('neighbor', { rate: 0.92, highlightEl: document.getElementById('vw-26') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">جار / جارة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-26">Debbie is my neighbor.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Debbie is my neighbor.', { rate: 0.95, highlightEl: document.getElementById('ve-26') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#27</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-27">student</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('student', { rate: 0.92, highlightEl: document.getElementById('vw-27') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">طالب / طالبة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-27">I am a new student.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I am a new student.', { rate: 0.95, highlightEl: document.getElementById('ve-27') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#28</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-28">teacher</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('teacher', { rate: 0.92, highlightEl: document.getElementById('vw-28') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">معلم / معلمة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-28">Miss Amal is our teacher.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Miss Amal is our teacher.', { rate: 0.95, highlightEl: document.getElementById('ve-28') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#29</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-29">principal</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('principal', { rate: 0.92, highlightEl: document.getElementById('vw-29') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">مدير / مديرة المدرسة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-29">Mr. Albadri is the principal.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Mr. Albadri is the principal.', { rate: 0.95, highlightEl: document.getElementById('ve-29') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#30</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-30">director</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('director', { rate: 0.92, highlightEl: document.getElementById('vw-30') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">مدير / مسؤول</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-30">Mr. Hariri is the director.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Mr. Hariri is the director.', { rate: 0.95, highlightEl: document.getElementById('ve-30') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#31</span>
+        <span class="pos-tag en">Adjective</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-31">new</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('new', { rate: 0.92, highlightEl: document.getElementById('vw-31') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">جديد</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-31">Ahmed is a new student.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Ahmed is a new student.', { rate: 0.95, highlightEl: document.getElementById('ve-31') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#32</span>
+        <span class="pos-tag en">Adjective / Ordinal</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-32">first</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('first', { rate: 0.92, highlightEl: document.getElementById('vw-32') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">أول</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-32">Today is my first day.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Today is my first day.', { rate: 0.95, highlightEl: document.getElementById('ve-32') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#33</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-33">day</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('day', { rate: 0.92, highlightEl: document.getElementById('vw-33') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يوم</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-33">Today is a great day.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Today is a great day.', { rate: 0.95, highlightEl: document.getElementById('ve-33') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#34</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-34">spell</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('spell', { rate: 0.92, highlightEl: document.getElementById('vw-34') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يتهجّى (ينطق الحروف)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-34">How do you spell your name?</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('How do you spell your name?', { rate: 0.95, highlightEl: document.getElementById('ve-34') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#35</span>
+        <span class="pos-tag en">Title / Abbreviation</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-35">Mr.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Mr.', { rate: 0.92, highlightEl: document.getElementById('vw-35') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">السيد (للرجل)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-35">Good afternoon, Mr. Porter.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good afternoon, Mr. Porter.', { rate: 0.95, highlightEl: document.getElementById('ve-35') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#36</span>
+        <span class="pos-tag en">Title / Abbreviation</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-36">Mrs.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Mrs.', { rate: 0.92, highlightEl: document.getElementById('vw-36') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">السيدة (للمتزوجة)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-36">Welcome, Mrs. Nadia.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Welcome, Mrs. Nadia.', { rate: 0.95, highlightEl: document.getElementById('ve-36') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#37</span>
+        <span class="pos-tag en">Title / Abbreviation</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-37">Miss</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Miss', { rate: 0.92, highlightEl: document.getElementById('vw-37') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">الآنسة (لغير المتزوجة)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-37">Good morning, Miss Jones.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Good morning, Miss Jones.', { rate: 0.95, highlightEl: document.getElementById('ve-37') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#38</span>
+        <span class="pos-tag en">Title / Abbreviation</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-38">Ms.</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Ms.', { rate: 0.92, highlightEl: document.getElementById('vw-38') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">الأستاذة / السيدة (لقب عام)</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-38">Hello, Ms. Jones.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Hello, Ms. Jones.', { rate: 0.95, highlightEl: document.getElementById('ve-38') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#39</span>
+        <span class="pos-tag en">Noun Phrase</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-39">school supplies</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('school supplies', { rate: 0.92, highlightEl: document.getElementById('vw-39') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">الأدوات المدرسية</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-39">I have my school supplies.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I have my school supplies.', { rate: 0.95, highlightEl: document.getElementById('ve-39') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#40</span>
+        <span class="pos-tag en">Noun (Plural)</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-40">books</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('books', { rate: 0.92, highlightEl: document.getElementById('vw-40') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">كتب</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-40">We read books in class.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We read books in class.', { rate: 0.95, highlightEl: document.getElementById('ve-40') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#41</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-41">eraser</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('eraser', { rate: 0.92, highlightEl: document.getElementById('vw-41') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">ممحاة / أستيكة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-41">I have a white eraser.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('I have a white eraser.', { rate: 0.95, highlightEl: document.getElementById('ve-41') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#42</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-42">pen</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('pen', { rate: 0.92, highlightEl: document.getElementById('vw-42') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">قلم حبر</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-42">This is my blue pen.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('This is my blue pen.', { rate: 0.95, highlightEl: document.getElementById('ve-42') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#43</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-43">pencil</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('pencil', { rate: 0.92, highlightEl: document.getElementById('vw-43') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">قلم رصاص</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-43">Take out your pencil.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Take out your pencil.', { rate: 0.95, highlightEl: document.getElementById('ve-43') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#44</span>
+        <span class="pos-tag en">Noun (Plural)</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-44">scissors</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('scissors', { rate: 0.92, highlightEl: document.getElementById('vw-44') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">مقص</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-44">We cut paper with scissors.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We cut paper with scissors.', { rate: 0.95, highlightEl: document.getElementById('ve-44') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#45</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-45">notebook</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('notebook', { rate: 0.92, highlightEl: document.getElementById('vw-45') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">دفتر / كراسة</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-45">We write in our notebooks.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We write in our notebooks.', { rate: 0.95, highlightEl: document.getElementById('ve-45') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#46</span>
+        <span class="pos-tag en">Noun</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-46">crayon</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('crayon', { rate: 0.92, highlightEl: document.getElementById('vw-46') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">قلم شمعي للتلوين</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-46">We color with crayons.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We color with crayons.', { rate: 0.95, highlightEl: document.getElementById('ve-46') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#47</span>
+        <span class="pos-tag en">Noun (Plural)</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-47">paints</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('paints', { rate: 0.92, highlightEl: document.getElementById('vw-47') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">ألوان / دهانات رسم</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-47">We paint pictures with paints.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We paint pictures with paints.', { rate: 0.95, highlightEl: document.getElementById('ve-47') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#48</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-48">read</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('read', { rate: 0.92, highlightEl: document.getElementById('vw-48') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يقرأ</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-48">We read books every day.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We read books every day.', { rate: 0.95, highlightEl: document.getElementById('ve-48') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#49</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-49">cut</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('cut', { rate: 0.92, highlightEl: document.getElementById('vw-49') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يقص / يقطع</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-49">We cut with scissors.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We cut with scissors.', { rate: 0.95, highlightEl: document.getElementById('ve-49') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#50</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-50">write</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('write', { rate: 0.92, highlightEl: document.getElementById('vw-50') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يكتب</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-50">We write with a pen.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We write with a pen.', { rate: 0.95, highlightEl: document.getElementById('ve-50') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#51</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-51">color</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('color', { rate: 0.92, highlightEl: document.getElementById('vw-51') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يلوّن</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-51">We color with crayons.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We color with crayons.', { rate: 0.95, highlightEl: document.getElementById('ve-51') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#52</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-52">paint</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('paint', { rate: 0.92, highlightEl: document.getElementById('vw-52') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يرسم بالألوان</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-52">We paint in art class.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('We paint in art class.', { rate: 0.95, highlightEl: document.getElementById('ve-52') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    <article class="vocab-card">
+      <div class="vocab-top">
+        <span class="vocab-num">#53</span>
+        <span class="pos-tag en">Verb</span>
+      </div>
+      <div class="vocab-en-row">
+        <h2 class="en" id="vw-53">erase</h2>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('erase', { rate: 0.92, highlightEl: document.getElementById('vw-53') })">🔊 استمع للكلمة</button>
+      </div>
+      <p class="vocab-ar ar">يمحو / يمسح</p>
+      <div class="example-box">
+        <p class="ex-en en" id="ve-53">Use an eraser to erase.</p>
+        <button type="button" class="btn btn-audio-sm" onclick="SpeechEngine.speak('Use an eraser to erase.', { rate: 0.95, highlightEl: document.getElementById('ve-53') })">🔊 استمع للجملة</button>
+      </div>
+    </article>
+    
+    </section>
+  </main>
+  
+<footer class="brand-footer ar">
+  <p><strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher • 📱 01090570624</p>
+  <p>مراجعة سريعة للمنهج السعودي • سلسلة <strong>SuperGoal 1</strong> • الوحدة الأولى: Good Morning!</p>
+</footer>
+
+  <script>
+    
+const SpeechEngine = (() => {
+  const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  let cachedVoices = [];
+  let activeEl = null;
+
+  function loadVoices() {
+    if (!synth) return [];
+    cachedVoices = synth.getVoices() || [];
+    return cachedVoices;
+  }
+
+  if (synth) {
+    loadVoices();
+    if (synth.onvoiceschanged !== undefined) {
+      synth.onvoiceschanged = loadVoices;
+    }
+  }
+
+  function pickEnUsVoice() {
+    const voices = cachedVoices.length ? cachedVoices : loadVoices();
+    if (!voices || !voices.length) return null;
+    const exactUS = voices.find(v => /en[-_]?US/i.test(v.lang) && /natural|online|google us english|aria|jenny|guy|samantha|ava|andrew|michelle|eric/i.test(v.name))
+      || voices.find(v => /en[-_]?US/i.test(v.lang));
+    if (exactUS) return exactUS;
+    return voices.find(v => /^en/i.test(v.lang)) || voices[0];
+  }
+
+  function clearHighlight() {
+    if (activeEl) {
+      activeEl.classList.remove('speaking-now');
+      activeEl = null;
+    }
+    document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+  }
+
+  function setStatus(msg, isError = false) {
+    const el = document.getElementById('audioStatusMsg');
+    if (el) {
+      el.textContent = msg;
+      el.style.color = isError ? '#9f1239' : '#093154';
+    }
+  }
+
+  function speak(text, options = {}) {
+    if (!text || !text.trim()) return;
+    if (!synth) {
+      setStatus('⚠️ المتصفح لا يدعم النطق الصوتي التلقائي (Web Speech API).', true);
+      return;
+    }
+    try {
+      synth.cancel();
+    } catch (e) {}
+    clearHighlight();
+
+    const cleanText = text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = 'en-US';
+    const voice = pickEnUsVoice();
+    if (voice) utter.voice = voice;
+    const desiredRate = typeof options.rate === 'number' ? options.rate : 0.95;
+    utter.rate = Math.min(1.05, Math.max(0.88, desiredRate));
+    utter.pitch = 1.0;
+
+    if (options.highlightEl) {
+      activeEl = options.highlightEl;
+      activeEl.classList.add('speaking-now');
+    }
+
+    utter.onstart = () => {
+      setStatus(`🔊 يتم النطق الآن (en-US): "${cleanText}"`);
+      if (typeof options.onStart === 'function') options.onStart();
+    };
+
+    utter.onend = () => {
+      clearHighlight();
+      setStatus('🔊 النطق الصوتي جاهز (American English • en-US) — اضغط على أي زر استماع.');
+      if (typeof options.onEnd === 'function') options.onEnd();
+    };
+
+    utter.onerror = (ev) => {
+      clearHighlight();
+      if (ev && ev.error !== 'interrupted' && ev.error !== 'canceled') {
+        setStatus('⚠️ تعذر تشغيل الصوت — جرّب النقر مرة أخرى أو تحقق من إعدادات الصوت في الجهاز.', true);
+      }
+      if (typeof options.onError === 'function') options.onError(ev);
+    };
+
+    try {
+      synth.speak(utter);
+    } catch (err) {
+      setStatus('⚠️ حدث خطأ أثناء تشغيل النطق الصوتي.', true);
+    }
+  }
+
+  function stop() {
+    clearHighlight();
+    if (synth) {
+      try { synth.cancel(); } catch (e) {}
+    }
+  }
+
+  return { speak, stop, pickEnUsVoice };
+})();
+
+function testSpeechAudio() {
+  SpeechEngine.speak('Good morning! Welcome to English class.', { rate: 0.95 });
+}
+
+  </script>
+</body>
+</html>

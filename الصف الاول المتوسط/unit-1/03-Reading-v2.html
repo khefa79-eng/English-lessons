@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 - Reading | Unit 1: A New Student! (SuperGoal 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    
+  :root {
+    --primary: #0f4c81;
+    --primary-dark: #093154;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --purple: #6d28d9;
+    --purple-light: #ede9fe;
+    --rose: #be123c;
+    --rose-light: #ffe4e6;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --highlight-yellow: #fde047;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Poppins', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Repeating diagonal watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+    opacity: 0.055;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    padding: 30px;
+    transform: rotate(-22deg) scale(1.25);
+  }
+
+  .watermark-item {
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    text-align: center;
+    user-select: none;
+  }
+
+  .en {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+
+  .ar {
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+  }
+
+  /* Header & Footer */
+  .brand-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--teal) 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    box-shadow: 0 4px 16px rgba(15, 76, 129, 0.2);
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .teacher-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    padding: 10px 16px;
+    backdrop-filter: blur(6px);
+  }
+
+  .teacher-badge .t-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: block;
+  }
+
+  .teacher-badge .t-sub {
+    font-size: 0.88rem;
+    opacity: 0.95;
+    display: block;
+  }
+
+  .unit-title-box {
+    text-align: right;
+  }
+
+  .unit-pill {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .unit-title-box h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .unit-title-box p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+
+  .audio-bar {
+    max-width: 1100px;
+    margin: 14px auto 0;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--primary-dark);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-audio {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-audio:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-audio-sm {
+    background: #e0f2fe;
+    color: var(--primary-dark);
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    border: 1px solid #bae6fd;
+  }
+
+  .btn-audio-sm:hover {
+    background: #bae6fd;
+  }
+
+  .btn-reveal {
+    background: var(--teal);
+    color: #fff;
+    margin-top: 10px;
+  }
+
+  .btn-reveal:hover {
+    background: #0f766e;
+  }
+
+  .speaking-now {
+    background-color: var(--highlight-yellow) !important;
+    color: #0f172a !important;
+    border-radius: 6px;
+    padding: 0 3px;
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.45);
+  }
+
+  .brand-footer {
+    background: var(--primary-dark);
+    color: #e2e8f0;
+    text-align: center;
+    padding: 20px 16px;
+    margin-top: 48px;
+    border-top: 4px solid var(--accent);
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand-footer p {
+    font-size: 0.92rem;
+    margin: 4px 0;
+  }
+
+  @media (max-width: 640px) {
+    .unit-title-box h1 {
+      font-size: 1.35rem;
+    }
+    .brand-header-inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .unit-title-box {
+      text-align: right;
+    }
+  }
+
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .btn-play { background: #16a34a; color: #fff; }
+    .btn-pause { background: #d97706; color: #fff; }
+    .btn-resume { background: #2563eb; color: #fff; }
+    .btn-stop { background: #dc2626; color: #fff; }
+
+    .translation-box {
+      margin-top: 14px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-height: 52px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .passage-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 26px;
+      line-height: 2.3;
+      font-size: 1.15rem;
+    }
+    .r-word {
+      display: inline-block;
+      margin: 2px 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .r-word:hover {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+    }
+    .q-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .q-head { font-weight: 700; margin-bottom: 6px; }
+    .q-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .opt-chip {
+      background: #eef2ff;
+      color: #1e1b4b;
+      border: 1px solid #c7d2fe;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .answer-box {
+      margin-top: 10px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #064e3b;
+    }
+    .ans-highlight { font-weight: 700; color: #065f46; }
+    .exp-note { margin-top: 4px; font-size: 0.9rem; color: #047857; }
+  </style>
+</head>
+<body>
+  
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+</div>
+
+  
+<header class="brand-header">
+  <div class="brand-header-inner">
+    <div class="unit-title-box ar">
+      <span class="unit-pill">SuperGoal 1 • الصف الأول المتوسط • Unit 1: Good Morning!</span>
+      <h1>نص القراءة: A New Student! — طالب جديد</h1>
+      <p>انقر على أي كلمة لسماع نطقها ومعرفتها بالعربية، أو شغّل النص كاملاً مع إمكانية الإيقاف المؤقت والاستئناف</p>
+    </div>
+    <div class="teacher-badge ar">
+      <span class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</span>
+      <span class="t-sub">Online English Teacher • 📱 01090570624</span>
+    </div>
+  </div>
+  <div class="audio-bar ar">
+    <span id="audioStatusMsg">🔊 النطق الصوتي جاهز (American English • en-US) — تأكد من رفع مستوى الصوت في جهازك.</span>
+    <button type="button" class="btn btn-audio-sm" onclick="testSpeechAudio()">🎧 تجربة الصوت</button>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="player-card ar">
+      <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--primary-dark);">🎧 مشغّل صوت النص الكامل</h2>
+      <p style="font-size: 0.92rem; color: var(--muted);">يتتبع موضع الكلمة/الجملة الحالية ليعمل الإيقاف المؤقت والاستئناف بدقة على الكمبيوتر والجوال.</p>
+      <div class="player-controls">
+        <button type="button" class="btn btn-play" onclick="PassagePlayer.play()">▶ تشغيل (Play)</button>
+        <button type="button" class="btn btn-pause" onclick="PassagePlayer.pause()">⏸ إيقاف مؤقت (Pause)</button>
+        <button type="button" class="btn btn-resume" onclick="PassagePlayer.resume()">⏯ استئناف (Resume)</button>
+        <button type="button" class="btn btn-stop" onclick="PassagePlayer.stop()">⏹ إيقاف (Stop)</button>
+        <span id="playerStateBadge" class="ar" style="font-weight: 700; color: var(--primary);">الحالة: متوقف</span>
+      </div>
+      <div class="translation-box ar" id="wordLookupBox">
+        <span>👆 اضغط على أي كلمة في النص الإنجليزي لسماع نطقها وترجمتها هنا.</span>
+        <strong id="wordLookupResult" style="color: var(--rose);">—</strong>
+      </div>
+    </section>
+
+    <section class="passage-box" aria-label="Reading Passage: A New Student!">
+      <h2 class="en" style="color: var(--primary-dark); font-size: 1.5rem; margin-bottom: 12px; border-bottom: 2px solid var(--border); padding-bottom: 8px;">
+        A New Student!
+      </h2>
+      <div id="passageWords">
+        <span class="r-word en" data-idx="0" data-ar="علي:" onclick="onWordClick(this, 'Ali:')">Ali:</span><span class="r-word en" data-idx="1" data-ar="أهلاً." onclick="onWordClick(this, 'Hi.')">Hi.</span><span class="r-word en" data-idx="2" data-ar="اسمي" onclick="onWordClick(this, 'My')">My</span><span class="r-word en" data-idx="3" data-ar="يكون" onclick="onWordClick(this, 'name\'s')">name's</span><span class="r-word en" data-idx="4" data-ar="علي." onclick="onWordClick(this, 'Ali.')">Ali.</span><span class="r-word en" data-idx="5" data-ar="ما" onclick="onWordClick(this, 'What\'s')">What's</span><span class="r-word en" data-idx="6" data-ar="اسمك" onclick="onWordClick(this, 'your')">your</span><span class="r-word en" data-idx="7" data-ar="اسمك؟" onclick="onWordClick(this, 'name?')">name?</span><span class="r-word en" data-idx="8" data-ar="أحمد:" onclick="onWordClick(this, 'Ahmed:')">Ahmed:</span><span class="r-word en" data-idx="9" data-ar="لطيف / جميل" onclick="onWordClick(this, 'Nice')">Nice</span><span class="r-word en" data-idx="10" data-ar="أن" onclick="onWordClick(this, 'to')">to</span><span class="r-word en" data-idx="11" data-ar="ألتقي / أتعرف" onclick="onWordClick(this, 'meet')">meet</span><span class="r-word en" data-idx="12" data-ar="بك،" onclick="onWordClick(this, 'you,')">you,</span><span class="r-word en" data-idx="13" data-ar="علي." onclick="onWordClick(this, 'Ali.')">Ali.</span><span class="r-word en" data-idx="14" data-ar="اسمي" onclick="onWordClick(this, 'My')">My</span><span class="r-word en" data-idx="15" data-ar="يكون" onclick="onWordClick(this, 'name\'s')">name's</span><span class="r-word en" data-idx="16" data-ar="أحمد." onclick="onWordClick(this, 'Ahmed.')">Ahmed.</span><span class="r-word en" data-idx="17" data-ar="علي:" onclick="onWordClick(this, 'Ali:')">Ali:</span><span class="r-word en" data-idx="18" data-ar="هل" onclick="onWordClick(this, 'Are')">Are</span><span class="r-word en" data-idx="19" data-ar="أنت" onclick="onWordClick(this, 'you')">you</span><span class="r-word en" data-idx="20" data-ar="طالب" onclick="onWordClick(this, 'a')">a</span><span class="r-word en" data-idx="21" data-ar="جديد" onclick="onWordClick(this, 'new')">new</span><span class="r-word en" data-idx="22" data-ar="طالب؟" onclick="onWordClick(this, 'student?')">student?</span><span class="r-word en" data-idx="23" data-ar="أحمد:" onclick="onWordClick(this, 'Ahmed:')">Ahmed:</span><span class="r-word en" data-idx="24" data-ar="نعم،" onclick="onWordClick(this, 'Yes,')">Yes,</span><span class="r-word en" data-idx="25" data-ar="اليوم" onclick="onWordClick(this, 'today')">today</span><span class="r-word en" data-idx="26" data-ar="هو" onclick="onWordClick(this, 'is')">is</span><span class="r-word en" data-idx="27" data-ar="أولي" onclick="onWordClick(this, 'my')">my</span><span class="r-word en" data-idx="28" data-ar="الأول" onclick="onWordClick(this, 'first')">first</span><span class="r-word en" data-idx="29" data-ar="يوم" onclick="onWordClick(this, 'day')">day</span><span class="r-word en" data-idx="30" data-ar="هنا." onclick="onWordClick(this, 'here.')">here.</span><span class="r-word en" data-idx="31" data-ar="علي:" onclick="onWordClick(this, 'Ali:')">Ali:</span><span class="r-word en" data-idx="32" data-ar="مرحباً" onclick="onWordClick(this, 'Welcome')">Welcome</span><span class="r-word en" data-idx="33" data-ar="إلى" onclick="onWordClick(this, 'to')">to</span><span class="r-word en" data-idx="34" data-ar="الـ" onclick="onWordClick(this, 'the')">the</span><span class="r-word en" data-idx="35" data-ar="الفصل،" onclick="onWordClick(this, 'class,')">class,</span><span class="r-word en" data-idx="36" data-ar="أحمد." onclick="onWordClick(this, 'Ahmed.')">Ahmed.</span><span class="r-word en" data-idx="37" data-ar="من أين" onclick="onWordClick(this, 'Where')">Where</span><span class="r-word en" data-idx="38" data-ar="تكون" onclick="onWordClick(this, 'are')">are</span><span class="r-word en" data-idx="39" data-ar="أنت" onclick="onWordClick(this, 'you')">you</span><span class="r-word en" data-idx="40" data-ar="من؟" onclick="onWordClick(this, 'from?')">from?</span><span class="r-word en" data-idx="41" data-ar="أحمد:" onclick="onWordClick(this, 'Ahmed:')">Ahmed:</span><span class="r-word en" data-idx="42" data-ar="أنا" onclick="onWordClick(this, 'I\'m')">I'm</span><span class="r-word en" data-idx="43" data-ar="من" onclick="onWordClick(this, 'from')">from</span><span class="r-word en" data-idx="44" data-ar="أبها." onclick="onWordClick(this, 'Abha.')">Abha.</span><span class="r-word en" data-idx="45" data-ar="علي:" onclick="onWordClick(this, 'Ali:')">Ali:</span><span class="r-word en" data-idx="46" data-ar="مرحباً" onclick="onWordClick(this, 'Welcome')">Welcome</span><span class="r-word en" data-idx="47" data-ar="إلى" onclick="onWordClick(this, 'to')">to</span><span class="r-word en" data-idx="48" data-ar="الرياض." onclick="onWordClick(this, 'Riyadh.')">Riyadh.</span><span class="r-word en" data-idx="49" data-ar="أحمد:" onclick="onWordClick(this, 'Ahmed:')">Ahmed:</span><span class="r-word en" data-idx="50" data-ar="شكراً" onclick="onWordClick(this, 'Thank')">Thank</span><span class="r-word en" data-idx="51" data-ar="لك." onclick="onWordClick(this, 'you.')">you.</span><span class="r-word en" data-idx="52" data-ar="إنها" onclick="onWordClick(this, 'It\'s')">It's</span><span class="r-word en" data-idx="53" data-ar="مدينة" onclick="onWordClick(this, 'a')">a</span><span class="r-word en" data-idx="54" data-ar="رائعة" onclick="onWordClick(this, 'wonderful')">wonderful</span><span class="r-word en" data-idx="55" data-ar="مكان." onclick="onWordClick(this, 'place.')">place.</span>
+      </div>
+    </section>
+
+    <section aria-label="Comprehension Questions">
+      <h2 class="ar" style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 14px;">
+        📝 أسئلة الفهم والاستيعاب (10 أسئلة)
+      </h2>
+      
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 1</span> Who is the new student?</div>
+      <div class="opt-row"><span class='opt-chip en'>Ahmed</span><span class='opt-chip en'>Ali</span><span class='opt-chip en'>Omar</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-1', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-1" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">Ahmed</span></div>
+        <div class="exp-note">أحمد هو الطالب الجديد في الفصل.</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 2</span> Answer Yes or No: Ali is a new student.</div>
+      <div class="opt-row"><span class='opt-chip en'>Yes</span><span class='opt-chip en'>No</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-2', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-2" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">No</span></div>
+        <div class="exp-note">علي ليس طالباً جديداً؛ أحمد هو الطالب الجديد.</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 3</span> Where is Ahmed from?</div>
+      <div class="opt-row"><span class='opt-chip en'>Abha</span><span class='opt-chip en'>Riyadh</span><span class='opt-chip en'>Jeddah</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-3', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-3" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">Abha</span></div>
+        <div class="exp-note">قال أحمد: أنا من أبها (I'm from Abha).</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 4</span> Where is the class / school located?</div>
+      <div class="opt-row"><span class='opt-chip en'>Riyadh</span><span class='opt-chip en'>Abha</span><span class='opt-chip en'>Dammam</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-4', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-4" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">Riyadh</span></div>
+        <div class="exp-note">قال علي: مرحباً بك في الرياض (Welcome to Riyadh).</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 5</span> Is today Ahmed's first day at school?</div>
+      <div class="opt-row"><span class='opt-chip en'>Yes</span><span class='opt-chip en'>No</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-5', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-5" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">Yes</span></div>
+        <div class="exp-note">قال أحمد: نعم، اليوم أول يوم لي هنا.</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 6</span> What does Ahmed say about Riyadh?</div>
+      <div class="opt-row"><span class='opt-chip en'>It's a wonderful place.</span><span class='opt-chip en'>It's a small house.</span><span class='opt-chip en'>It's a big car.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-6', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-6" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">It's a wonderful place.</span></div>
+        <div class="exp-note">وصف أحمد الرياض بأنها مكان رائع (a wonderful place).</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 7</span> Answer Yes or No: Ali and Ahmed are in Jeddah.</div>
+      <div class="opt-row"><span class='opt-chip en'>Yes</span><span class='opt-chip en'>No</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-7', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-7" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">No</span></div>
+        <div class="exp-note">هما في الرياض وليس في جدة.</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 8</span> Complete: Welcome to the _____, Ahmed.</div>
+      <div class="opt-row"><span class='opt-chip en'>class</span><span class='opt-chip en'>car</span><span class='opt-chip en'>park</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-8', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-8" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">class</span></div>
+        <div class="exp-note">قال علي: مرحباً بك في الفصل يا أحمد (Welcome to the class).</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 9</span> Complete: My name's _____. What's your name?</div>
+      <div class="opt-row"><span class='opt-chip en'>Ali</span><span class='opt-chip en'>Abha</span><span class='opt-chip en'>Today</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-9', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-9" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">Ali</span></div>
+        <div class="exp-note">بدأ علي الحديث بقول: Hi. My name's Ali.</div>
+      </div>
+    </div>
+    
+    <div class="q-item">
+      <div class="q-head en"><span class="q-badge ar">سؤال 10</span> What does Ahmed say after Ali welcomes him to Riyadh?</div>
+      <div class="opt-row"><span class='opt-chip en'>Thank you.</span><span class='opt-chip en'>Goodbye.</span><span class='opt-chip en'>I'm sorry.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('rq-10', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="rq-10" hidden>
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en ans-highlight">Thank you.</span></div>
+        <div class="exp-note">رد أحمد بالشكر قائلاً: Thank you.</div>
+      </div>
+    </div>
+    
+    </section>
+  </main>
+  
+<footer class="brand-footer ar">
+  <p><strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher • 📱 01090570624</p>
+  <p>مراجعة سريعة للمنهج السعودي • سلسلة <strong>SuperGoal 1</strong> • الوحدة الأولى: Good Morning!</p>
+</footer>
+
+  <script>
+    
+const SpeechEngine = (() => {
+  const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  let cachedVoices = [];
+  let activeEl = null;
+
+  function loadVoices() {
+    if (!synth) return [];
+    cachedVoices = synth.getVoices() || [];
+    return cachedVoices;
+  }
+
+  if (synth) {
+    loadVoices();
+    if (synth.onvoiceschanged !== undefined) {
+      synth.onvoiceschanged = loadVoices;
+    }
+  }
+
+  function pickEnUsVoice() {
+    const voices = cachedVoices.length ? cachedVoices : loadVoices();
+    if (!voices || !voices.length) return null;
+    const exactUS = voices.find(v => /en[-_]?US/i.test(v.lang) && /natural|online|google us english|aria|jenny|guy|samantha|ava|andrew|michelle|eric/i.test(v.name))
+      || voices.find(v => /en[-_]?US/i.test(v.lang));
+    if (exactUS) return exactUS;
+    return voices.find(v => /^en/i.test(v.lang)) || voices[0];
+  }
+
+  function clearHighlight() {
+    if (activeEl) {
+      activeEl.classList.remove('speaking-now');
+      activeEl = null;
+    }
+    document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+  }
+
+  function setStatus(msg, isError = false) {
+    const el = document.getElementById('audioStatusMsg');
+    if (el) {
+      el.textContent = msg;
+      el.style.color = isError ? '#9f1239' : '#093154';
+    }
+  }
+
+  function speak(text, options = {}) {
+    if (!text || !text.trim()) return;
+    if (!synth) {
+      setStatus('⚠️ المتصفح لا يدعم النطق الصوتي التلقائي (Web Speech API).', true);
+      return;
+    }
+    try {
+      synth.cancel();
+    } catch (e) {}
+    clearHighlight();
+
+    const cleanText = text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = 'en-US';
+    const voice = pickEnUsVoice();
+    if (voice) utter.voice = voice;
+    const desiredRate = typeof options.rate === 'number' ? options.rate : 0.95;
+    utter.rate = Math.min(1.05, Math.max(0.88, desiredRate));
+    utter.pitch = 1.0;
+
+    if (options.highlightEl) {
+      activeEl = options.highlightEl;
+      activeEl.classList.add('speaking-now');
+    }
+
+    utter.onstart = () => {
+      setStatus(`🔊 يتم النطق الآن (en-US): "${cleanText}"`);
+      if (typeof options.onStart === 'function') options.onStart();
+    };
+
+    utter.onend = () => {
+      clearHighlight();
+      setStatus('🔊 النطق الصوتي جاهز (American English • en-US) — اضغط على أي زر استماع.');
+      if (typeof options.onEnd === 'function') options.onEnd();
+    };
+
+    utter.onerror = (ev) => {
+      clearHighlight();
+      if (ev && ev.error !== 'interrupted' && ev.error !== 'canceled') {
+        setStatus('⚠️ تعذر تشغيل الصوت — جرّب النقر مرة أخرى أو تحقق من إعدادات الصوت في الجهاز.', true);
+      }
+      if (typeof options.onError === 'function') options.onError(ev);
+    };
+
+    try {
+      synth.speak(utter);
+    } catch (err) {
+      setStatus('⚠️ حدث خطأ أثناء تشغيل النطق الصوتي.', true);
+    }
+  }
+
+  function stop() {
+    clearHighlight();
+    if (synth) {
+      try { synth.cancel(); } catch (e) {}
+    }
+  }
+
+  return { speak, stop, pickEnUsVoice };
+})();
+
+function testSpeechAudio() {
+  SpeechEngine.speak('Good morning! Welcome to English class.', { rate: 0.95 });
+}
+
+
+    function onWordClick(el, wordText) {
+      const arMeaning = el.getAttribute('data-ar') || '';
+      const resEl = document.getElementById('wordLookupResult');
+      if (resEl) {
+        resEl.innerHTML = `<span class="en" style="color:#0f4c81;">${wordText}</span> ← <span>${arMeaning}</span>`;
+      }
+      SpeechEngine.speak(wordText, { rate: 0.92, highlightEl: el });
+    }
+
+    const PassagePlayer = (() => {
+      const wordEls = Array.from(document.querySelectorAll('#passageWords .r-word'));
+      const sentences = [];
+      let currentGroup = [];
+      wordEls.forEach((el, idx) => {
+        currentGroup.push(el);
+        const t = el.textContent.trim();
+        if (/[.?!]$/.test(t) || idx === wordEls.length - 1) {
+          sentences.push(currentGroup);
+          currentGroup = [];
+        }
+      });
+
+      let currentSentIdx = 0;
+      let isPlaying = false;
+      let isPaused = false;
+      let timerId = null;
+
+      function updateBadge(text) {
+        const b = document.getElementById('playerStateBadge');
+        if (b) b.textContent = 'الحالة: ' + text;
+      }
+
+      function clearTimers() {
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+      }
+
+      function highlightSentence(els) {
+        document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+        els.forEach(el => el.classList.add('speaking-now'));
+      }
+
+      function speakFromSentence(index) {
+        if (!isPlaying || isPaused) return;
+        if (index >= sentences.length) {
+          stop();
+          updateBadge('اكتملت القراءة');
+          return;
+        }
+        currentSentIdx = index;
+        const group = sentences[currentSentIdx];
+        const sentenceText = group.map(el => el.textContent.trim()).join(' ');
+        const spokenSentence = sentenceText.replace(/:/g, '. ');
+        highlightSentence(group);
+        updateBadge(`يقرأ الجملة ${currentSentIdx + 1} من ${sentences.length}`);
+
+        const resEl = document.getElementById('wordLookupResult');
+        if (resEl) {
+          resEl.innerHTML = `<span class="en" style="color:#0f4c81;">${sentenceText}</span>`;
+        }
+
+        SpeechEngine.speak(spokenSentence, {
+          rate: 0.95,
+          onEnd: () => {
+            if (isPlaying && !isPaused) {
+              timerId = setTimeout(() => speakFromSentence(currentSentIdx + 1), 220);
+            }
+          },
+          onError: () => {
+            if (isPlaying && !isPaused) {
+              timerId = setTimeout(() => speakFromSentence(currentSentIdx + 1), 350);
+            }
+          }
+        });
+      }
+
+      function play() {
+        clearTimers();
+        isPlaying = true;
+        isPaused = false;
+        speakFromSentence(0);
+      }
+
+      function pause() {
+        if (!isPlaying) return;
+        isPaused = true;
+        clearTimers();
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        updateBadge('متوقف مؤقتاً عند الجملة #' + (currentSentIdx + 1));
+      }
+
+      function resume() {
+        if (!isPlaying || !isPaused) return;
+        isPaused = false;
+        speakFromSentence(currentSentIdx);
+      }
+
+      function stop() {
+        isPlaying = false;
+        isPaused = false;
+        currentSentIdx = 0;
+        clearTimers();
+        SpeechEngine.stop();
+        updateBadge('متوقف');
+      }
+
+      return { play, pause, resume, stop };
+    })();
+
+    function toggleReveal(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const isHidden = box.hasAttribute('hidden');
+      if (isHidden) {
+        box.removeAttribute('hidden');
+        btn.textContent = 'إخفاء الإجابة / Hide Answer';
+      } else {
+        box.setAttribute('hidden', '');
+        btn.textContent = 'إظهار الإجابة / Show Answer';
+      }
+    }
+  </script>
+</body>
+</html>

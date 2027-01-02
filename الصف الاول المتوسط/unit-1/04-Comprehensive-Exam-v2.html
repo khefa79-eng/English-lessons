@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 - Comprehensive Unit Exam | Unit 1: Good Morning! (SuperGoal 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    
+  :root {
+    --primary: #0f4c81;
+    --primary-dark: #093154;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --purple: #6d28d9;
+    --purple-light: #ede9fe;
+    --rose: #be123c;
+    --rose-light: #ffe4e6;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --highlight-yellow: #fde047;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Poppins', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Repeating diagonal watermark */
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+    opacity: 0.055;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    padding: 30px;
+    transform: rotate(-22deg) scale(1.25);
+  }
+
+  .watermark-item {
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    text-align: center;
+    user-select: none;
+  }
+
+  .en {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: 'Poppins', 'Cairo', sans-serif;
+  }
+
+  .ar {
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+  }
+
+  /* Header & Footer */
+  .brand-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--teal) 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    box-shadow: 0 4px 16px rgba(15, 76, 129, 0.2);
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .teacher-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    padding: 10px 16px;
+    backdrop-filter: blur(6px);
+  }
+
+  .teacher-badge .t-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: block;
+  }
+
+  .teacher-badge .t-sub {
+    font-size: 0.88rem;
+    opacity: 0.95;
+    display: block;
+  }
+
+  .unit-title-box {
+    text-align: right;
+  }
+
+  .unit-pill {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .unit-title-box h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .unit-title-box p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+
+  .audio-bar {
+    max-width: 1100px;
+    margin: 14px auto 0;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--primary-dark);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-audio {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-audio:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-audio-sm {
+    background: #e0f2fe;
+    color: var(--primary-dark);
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    border: 1px solid #bae6fd;
+  }
+
+  .btn-audio-sm:hover {
+    background: #bae6fd;
+  }
+
+  .btn-reveal {
+    background: var(--teal);
+    color: #fff;
+    margin-top: 10px;
+  }
+
+  .btn-reveal:hover {
+    background: #0f766e;
+  }
+
+  .speaking-now {
+    background-color: var(--highlight-yellow) !important;
+    color: #0f172a !important;
+    border-radius: 6px;
+    padding: 0 3px;
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.45);
+  }
+
+  .brand-footer {
+    background: var(--primary-dark);
+    color: #e2e8f0;
+    text-align: center;
+    padding: 20px 16px;
+    margin-top: 48px;
+    border-top: 4px solid var(--accent);
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand-footer p {
+    font-size: 0.92rem;
+    margin: 4px 0;
+  }
+
+  @media (max-width: 640px) {
+    .unit-title-box h1 {
+      font-size: 1.35rem;
+    }
+    .brand-header-inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .unit-title-box {
+      text-align: right;
+    }
+  }
+
+    .exam-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .exam-q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .exam-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .q-num-pill {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 2px 11px;
+      border-radius: 999px;
+    }
+    .sec-tag {
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #fde68a;
+    }
+    .exam-q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .opt-chip {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .answer-box {
+      margin-top: 10px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #064e3b;
+    }
+    .ans-highlight { font-weight: 700; color: #065f46; }
+    .exp-note { margin-top: 4px; font-size: 0.9rem; color: #047857; }
+  </style>
+</head>
+<body>
+  
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+  <div class="watermark-item">Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</div>
+</div>
+
+  
+<header class="brand-header">
+  <div class="brand-header-inner">
+    <div class="unit-title-box ar">
+      <span class="unit-pill">SuperGoal 1 • الصف الأول المتوسط • Unit 1: Good Morning!</span>
+      <h1>الاختبار الشامل للوحدة الأولى: Good Morning!</h1>
+      <p>34 سؤالاً شاملاً للمفردات والقواعد والقراءة والمحادثات وفق نمط اختبارات المرحلة المتوسطة</p>
+    </div>
+    <div class="teacher-badge ar">
+      <span class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</span>
+      <span class="t-sub">Online English Teacher • 📱 01090570624</span>
+    </div>
+  </div>
+  <div class="audio-bar ar">
+    <span id="audioStatusMsg">🔊 النطق الصوتي جاهز (American English • en-US) — تأكد من رفع مستوى الصوت في جهازك.</span>
+    <button type="button" class="btn btn-audio-sm" onclick="testSpeechAudio()">🎧 تجربة الصوت</button>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="exam-banner ar">
+      <div>
+        <strong>🎯 تعليمات الاختبار:</strong> حاول حل كل سؤال أولاً، ثم اضغط على <em>«إظهار الإجابة / Show Answer»</em> للتحقق من إجابتك وفهم السبب.
+      </div>
+      <span class="q-num-pill">34 سؤالاً</span>
+    </section>
+    <section aria-label="Comprehensive Exam Questions">
+      
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 1</span>
+        <span class="sec-tag en">Vocabulary</span>
+      </div>
+      <p class="exam-q-text en">Choose the correct greeting at 7:00 am:</p>
+      <div class='opt-row'><span class='opt-chip en'>Good morning.</span><span class='opt-chip en'>Good evening.</span><span class='opt-chip en'>Good night.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-1', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-1" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Good morning.</span></div>
+        <div class="exp-note">نقول Good morning في الصباح (7:00 am).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 2</span>
+        <span class="sec-tag en">Vocabulary</span>
+      </div>
+      <p class="exam-q-text en">Choose the correct greeting at 7:00 pm:</p>
+      <div class='opt-row'><span class='opt-chip en'>Good morning.</span><span class='opt-chip en'>Good evening.</span><span class='opt-chip en'>Good afternoon.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-2', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-2" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Good evening.</span></div>
+        <div class="exp-note">نقول Good evening في المساء (7:00 pm).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 3</span>
+        <span class="sec-tag en">Expressions</span>
+      </div>
+      <p class="exam-q-text en">Choose the best response to: "How's it going?"</p>
+      <div class='opt-row'><span class='opt-chip en'>Not bad.</span><span class='opt-chip en'>My name's Ali.</span><span class='opt-chip en'>I'm from Abha.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-3', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-3" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Not bad.</span></div>
+        <div class="exp-note">الرد المناسب على How's it going? هو Not bad. أو Fine, thanks.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 4</span>
+        <span class="sec-tag en">Expressions</span>
+      </div>
+      <p class="exam-q-text en">Choose the polite response to: "Thank you."</p>
+      <div class='opt-row'><span class='opt-chip en'>You're welcome.</span><span class='opt-chip en'>I'm sorry.</span><span class='opt-chip en'>Hi, Danny.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-4', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-4" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">You're welcome.</span></div>
+        <div class="exp-note">الرد المؤدب على الشكر Thank you هو You're welcome.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 5</span>
+        <span class="sec-tag en">Vocabulary</span>
+      </div>
+      <p class="exam-q-text en">Which title is used for a married woman?</p>
+      <div class='opt-row'><span class='opt-chip en'>Mr.</span><span class='opt-chip en'>Mrs.</span><span class='opt-chip en'>Miss</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-5', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-5" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Mrs.</span></div>
+        <div class="exp-note">نستخدم Mrs. للسيدة المتزوجة.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 6</span>
+        <span class="sec-tag en">Vocabulary</span>
+      </div>
+      <p class="exam-q-text en">Which word means "a person in your class"?</p>
+      <div class='opt-row'><span class='opt-chip en'>classmate</span><span class='opt-chip en'>principal</span><span class='opt-chip en'>eraser</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-6', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-6" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">classmate</span></div>
+        <div class="exp-note">classmate تعني زميل أو زميلة في الفصل.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 7</span>
+        <span class="sec-tag en">School Supplies</span>
+      </div>
+      <p class="exam-q-text en">We read _____ in class.</p>
+      <div class='opt-row'><span class='opt-chip en'>books</span><span class='opt-chip en'>scissors</span><span class='opt-chip en'>paints</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-7', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-7" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">books</span></div>
+        <div class="exp-note">نقرأ الكتب (books).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 8</span>
+        <span class="sec-tag en">School Supplies</span>
+      </div>
+      <p class="exam-q-text en">We cut with _____.</p>
+      <div class='opt-row'><span class='opt-chip en'>scissors</span><span class='opt-chip en'>eraser</span><span class='opt-chip en'>notebook</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-8', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-8" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">scissors</span></div>
+        <div class="exp-note">نستخدم المقص (scissors) للقص.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 9</span>
+        <span class="sec-tag en">School Supplies</span>
+      </div>
+      <p class="exam-q-text en">We write in our _____.</p>
+      <div class='opt-row'><span class='opt-chip en'>notebooks</span><span class='opt-chip en'>paints</span><span class='opt-chip en'>scissors</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-9', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-9" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">notebooks</span></div>
+        <div class="exp-note">نكتب في الدفاتر (notebooks).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 10</span>
+        <span class="sec-tag en">School Supplies</span>
+      </div>
+      <p class="exam-q-text en">We color with _____.</p>
+      <div class='opt-row'><span class='opt-chip en'>crayons</span><span class='opt-chip en'>books</span><span class='opt-chip en'>principal</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-10', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-10" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">crayons</span></div>
+        <div class="exp-note">نلوّن بأقلام الشمع (crayons).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 11</span>
+        <span class="sec-tag en">Vocabulary</span>
+      </div>
+      <p class="exam-q-text en">Which verb means "to say letters of a word"?</p>
+      <div class='opt-row'><span class='opt-chip en'>spell</span><span class='opt-chip en'>paint</span><span class='opt-chip en'>erase</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-11', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-11" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">spell</span></div>
+        <div class="exp-note">spell تعني يتهجّى الحروف.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 12</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: I _____ a new student.</p>
+      <div class='opt-row'><span class='opt-chip en'>am</span><span class='opt-chip en'>is</span><span class='opt-chip en'>are</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-12', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-12" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">am</span></div>
+        <div class="exp-note">مع الضمير I نستخدم am.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 13</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: He _____ my friend.</p>
+      <div class='opt-row'><span class='opt-chip en'>'m</span><span class='opt-chip en'>'s</span><span class='opt-chip en'>'re</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-13', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-13" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">'s</span></div>
+        <div class="exp-note">اختصار he is هو he's.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 14</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: We _____ classmates.</p>
+      <div class='opt-row'><span class='opt-chip en'>am</span><span class='opt-chip en'>is</span><span class='opt-chip en'>are</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-14', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-14" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">are</span></div>
+        <div class="exp-note">مع We نستخدم are.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 15</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: They _____ from Abha.</p>
+      <div class='opt-row'><span class='opt-chip en'>am</span><span class='opt-chip en'>is</span><span class='opt-chip en'>are</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-15', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-15" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">are</span></div>
+        <div class="exp-note">مع They نستخدم are.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 16</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: My name is Omar. _____ friends call me Omi.</p>
+      <div class='opt-row'><span class='opt-chip en'>My</span><span class='opt-chip en'>His</span><span class='opt-chip en'>Her</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-16', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-16" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">My</span></div>
+        <div class="exp-note">المتحدث يقول أصدقائي ينادونني (My friends).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 17</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: This is Sara. _____ name is Sara.</p>
+      <div class='opt-row'><span class='opt-chip en'>His</span><span class='opt-chip en'>Her</span><span class='opt-chip en'>Your</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-17', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-17" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Her</span></div>
+        <div class="exp-note">الاسم مؤنث (Sara)، فنستخدم صفة الملكية Her.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 18</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: This is Mr. Hariri. _____ name is Mr. Hariri.</p>
+      <div class='opt-row'><span class='opt-chip en'>His</span><span class='opt-chip en'>Her</span><span class='opt-chip en'>My</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-18', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-18" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">His</span></div>
+        <div class="exp-note">الاسم مذكر (Mr. Hariri)، فنستخدم His.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 19</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Complete: Hi. My name's Tom. What's _____ name?</p>
+      <div class='opt-row'><span class='opt-chip en'>your</span><span class='opt-chip en'>his</span><span class='opt-chip en'>her</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-19', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-19" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">your</span></div>
+        <div class="exp-note">نسأل المقابل عن اسمه باستخدام your.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 20</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Do as shown between brackets: (Make a question) — You are a teacher.</p>
+      
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-20', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-20" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Are you a teacher?</span></div>
+        <div class="exp-note">نُقدّم الفعل Are على الفاعل you ونضع علامة استفهام.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 21</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Do as shown between brackets: (Make a question) — Rana Atwan is a teacher.</p>
+      
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-21', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-21" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Is Rana Atwan a teacher?</span></div>
+        <div class="exp-note">نبدأ السؤال بـ Is ثم الفاعل Rana Atwan.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 22</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Do as shown between brackets: (Use contraction) — She is my neighbor.</p>
+      
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-22', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-22" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">She's my neighbor.</span></div>
+        <div class="exp-note">نختصر She is إلى She's.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 23</span>
+        <span class="sec-tag en">Grammar</span>
+      </div>
+      <p class="exam-q-text en">Do as shown between brackets: (Use contraction) — They are in my class.</p>
+      
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-23', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-23" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">They're in my class.</span></div>
+        <div class="exp-note">نختصر They are إلى They're.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 24</span>
+        <span class="sec-tag en">Reading</span>
+      </div>
+      <p class="exam-q-text en">True or False: Ahmed is from Abha.</p>
+      <div class='opt-row'><span class='opt-chip en'>True</span><span class='opt-chip en'>False</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-24', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-24" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">True</span></div>
+        <div class="exp-note">صحيح؛ ذكر أحمد أنه من أبها.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 25</span>
+        <span class="sec-tag en">Reading</span>
+      </div>
+      <p class="exam-q-text en">True or False: Ali is the new student in the class.</p>
+      <div class='opt-row'><span class='opt-chip en'>True</span><span class='opt-chip en'>False</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-25', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-25" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">False</span></div>
+        <div class="exp-note">خطأ؛ أحمد هو الطالب الجديد وليس علي.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 26</span>
+        <span class="sec-tag en">Reading</span>
+      </div>
+      <p class="exam-q-text en">Where does the conversation in "A New Student!" take place?</p>
+      <div class='opt-row'><span class='opt-chip en'>In Riyadh</span><span class='opt-chip en'>In Jeddah</span><span class='opt-chip en'>In Dammam</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-26', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-26" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">In Riyadh</span></div>
+        <div class="exp-note">رحّب علي بأحمد في الرياض (Welcome to Riyadh).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 27</span>
+        <span class="sec-tag en">Reading</span>
+      </div>
+      <p class="exam-q-text en">Complete from the passage: Today is my _____ day here.</p>
+      <div class='opt-row'><span class='opt-chip en'>first</span><span class='opt-chip en'>last</span><span class='opt-chip en'>second</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-27', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-27" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">first</span></div>
+        <div class="exp-note">قال أحمد: today is my first day here.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 28</span>
+        <span class="sec-tag en">Reading</span>
+      </div>
+      <p class="exam-q-text en">Complete from the passage: Welcome to the _____, Ahmed.</p>
+      <div class='opt-row'><span class='opt-chip en'>class</span><span class='opt-chip en'>hotel</span><span class='opt-chip en'>market</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-28', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-28" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">class</span></div>
+        <div class="exp-note">قال علي: Welcome to the class, Ahmed.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 29</span>
+        <span class="sec-tag en">Reading</span>
+      </div>
+      <p class="exam-q-text en">How does Ahmed describe Riyadh?</p>
+      <div class='opt-row'><span class='opt-chip en'>It's a wonderful place.</span><span class='opt-chip en'>It's a small room.</span><span class='opt-chip en'>It's a cold day.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-29', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-29" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">It's a wonderful place.</span></div>
+        <div class="exp-note">قال أحمد إنها مكان رائع (a wonderful place).</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 30</span>
+        <span class="sec-tag en">Conversation</span>
+      </div>
+      <p class="exam-q-text en">Complete the dialogue: A: Nice to meet you, Ali. — B: _____</p>
+      <div class='opt-row'><span class='opt-chip en'>Nice to meet you, too.</span><span class='opt-chip en'>Good night, Mona.</span><span class='opt-chip en'>It's a book.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-30', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-30" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Nice to meet you, too.</span></div>
+        <div class="exp-note">الرد الطبيعي على Nice to meet you هو Nice to meet you, too.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 31</span>
+        <span class="sec-tag en">Conversation</span>
+      </div>
+      <p class="exam-q-text en">Complete the dialogue: A: How are you? — B: _____</p>
+      <div class='opt-row'><span class='opt-chip en'>I'm fine, thanks.</span><span class='opt-chip en'>I'm from Abha.</span><span class='opt-chip en'>See you later.</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-31', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-31" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">I'm fine, thanks.</span></div>
+        <div class="exp-note">إجابة السؤال عن الحال How are you? هي I'm fine, thanks.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 32</span>
+        <span class="sec-tag en">Conversation</span>
+      </div>
+      <p class="exam-q-text en">Complete the dialogue: A: _____ — B: My name's Tom.</p>
+      <div class='opt-row'><span class='opt-chip en'>What's your name?</span><span class='opt-chip en'>Where are you from?</span><span class='opt-chip en'>How old are you?</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-32', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-32" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">What's your name?</span></div>
+        <div class="exp-note">السؤال عن الاسم هو What's your name?</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 33</span>
+        <span class="sec-tag en">Saudi Exam Style</span>
+      </div>
+      <p class="exam-q-text en">Choose the odd word out (الكلمة المختلفة):</p>
+      <div class='opt-row'><span class='opt-chip en'>pencil</span><span class='opt-chip en'>eraser</span><span class='opt-chip en'>Riyadh</span><span class='opt-chip en'>notebook</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-33', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-33" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">Riyadh</span></div>
+        <div class="exp-note">pencil و eraser و notebook من الأدوات المدرسية، بينما Riyadh اسم مدينة.</div>
+      </div>
+    </article>
+    
+    <article class="exam-q-card">
+      <div class="exam-q-top">
+        <span class="q-num-pill ar">سؤال 34</span>
+        <span class="sec-tag en">Saudi Exam Style</span>
+      </div>
+      <p class="exam-q-text en">Choose the correct punctuation for a question:</p>
+      <div class='opt-row'><span class='opt-chip en'>What's your name?</span><span class='opt-chip en'>What's your name.</span><span class='opt-chip en'>What's your name!</span></div>
+      <button type="button" class="btn btn-reveal ar" onclick="toggleReveal('eq-34', this)">إظهار الإجابة / Show Answer</button>
+      <div class="answer-box ar" id="eq-34" hidden>
+        <div><strong>الإجابة النموذجية:</strong> <span class="en ans-highlight">What's your name?</span></div>
+        <div class="exp-note">تنتهي الجملة الاستفهامية بعلامة استفهام (?).</div>
+      </div>
+    </article>
+    
+    </section>
+  </main>
+  
+<footer class="brand-footer ar">
+  <p><strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher • 📱 01090570624</p>
+  <p>مراجعة سريعة للمنهج السعودي • سلسلة <strong>SuperGoal 1</strong> • الوحدة الأولى: Good Morning!</p>
+</footer>
+
+  <script>
+    
+const SpeechEngine = (() => {
+  const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  let cachedVoices = [];
+  let activeEl = null;
+
+  function loadVoices() {
+    if (!synth) return [];
+    cachedVoices = synth.getVoices() || [];
+    return cachedVoices;
+  }
+
+  if (synth) {
+    loadVoices();
+    if (synth.onvoiceschanged !== undefined) {
+      synth.onvoiceschanged = loadVoices;
+    }
+  }
+
+  function pickEnUsVoice() {
+    const voices = cachedVoices.length ? cachedVoices : loadVoices();
+    if (!voices || !voices.length) return null;
+    const exactUS = voices.find(v => /en[-_]?US/i.test(v.lang) && /natural|online|google us english|aria|jenny|guy|samantha|ava|andrew|michelle|eric/i.test(v.name))
+      || voices.find(v => /en[-_]?US/i.test(v.lang));
+    if (exactUS) return exactUS;
+    return voices.find(v => /^en/i.test(v.lang)) || voices[0];
+  }
+
+  function clearHighlight() {
+    if (activeEl) {
+      activeEl.classList.remove('speaking-now');
+      activeEl = null;
+    }
+    document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+  }
+
+  function setStatus(msg, isError = false) {
+    const el = document.getElementById('audioStatusMsg');
+    if (el) {
+      el.textContent = msg;
+      el.style.color = isError ? '#9f1239' : '#093154';
+    }
+  }
+
+  function speak(text, options = {}) {
+    if (!text || !text.trim()) return;
+    if (!synth) {
+      setStatus('⚠️ المتصفح لا يدعم النطق الصوتي التلقائي (Web Speech API).', true);
+      return;
+    }
+    try {
+      synth.cancel();
+    } catch (e) {}
+    clearHighlight();
+
+    const cleanText = text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = 'en-US';
+    const voice = pickEnUsVoice();
+    if (voice) utter.voice = voice;
+    const desiredRate = typeof options.rate === 'number' ? options.rate : 0.95;
+    utter.rate = Math.min(1.05, Math.max(0.88, desiredRate));
+    utter.pitch = 1.0;
+
+    if (options.highlightEl) {
+      activeEl = options.highlightEl;
+      activeEl.classList.add('speaking-now');
+    }
+
+    utter.onstart = () => {
+      setStatus(`🔊 يتم النطق الآن (en-US): "${cleanText}"`);
+      if (typeof options.onStart === 'function') options.onStart();
+    };
+
+    utter.onend = () => {
+      clearHighlight();
+      setStatus('🔊 النطق الصوتي جاهز (American English • en-US) — اضغط على أي زر استماع.');
+      if (typeof options.onEnd === 'function') options.onEnd();
+    };
+
+    utter.onerror = (ev) => {
+      clearHighlight();
+      if (ev && ev.error !== 'interrupted' && ev.error !== 'canceled') {
+        setStatus('⚠️ تعذر تشغيل الصوت — جرّب النقر مرة أخرى أو تحقق من إعدادات الصوت في الجهاز.', true);
+      }
+      if (typeof options.onError === 'function') options.onError(ev);
+    };
+
+    try {
+      synth.speak(utter);
+    } catch (err) {
+      setStatus('⚠️ حدث خطأ أثناء تشغيل النطق الصوتي.', true);
+    }
+  }
+
+  function stop() {
+    clearHighlight();
+    if (synth) {
+      try { synth.cancel(); } catch (e) {}
+    }
+  }
+
+  return { speak, stop, pickEnUsVoice };
+})();
+
+function testSpeechAudio() {
+  SpeechEngine.speak('Good morning! Welcome to English class.', { rate: 0.95 });
+}
+
+    function toggleReveal(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const isHidden = box.hasAttribute('hidden');
+      if (isHidden) {
+        box.removeAttribute('hidden');
+        btn.textContent = 'إخفاء الإجابة / Hide Answer';
+      } else {
+        box.setAttribute('hidden', '');
+        btn.textContent = 'إظهار الإجابة / Show Answer';
+      }
+    }
+  </script>
+</body>
+</html>

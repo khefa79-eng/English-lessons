@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1: Good Morning! — Grammar Guide & Practice | Mrs. Kheffa El-Etriby</title>
+<style>
+  :root {
+    --primary: #1a5276;
+    --primary-light: #2980b9;
+    --accent: #e67e22;
+    --accent-bg: #fef5e7;
+    --success: #1e8449;
+    --success-bg: #eafaf1;
+    --purple: #6c3483;
+    --purple-bg: #f5eef8;
+    --danger: #b03a2e;
+    --danger-bg: #fdedec;
+    --text: #1f2937;
+    --muted: #4b5563;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --border: #d5dce6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Cairo", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* Subtle Repeating Background Watermark */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Ctext x='15' y='95' transform='rotate(-24 150 90)' fill='%231a5276' fill-opacity='0.055' font-family='Segoe UI, Tahoma, sans-serif' font-size='16' font-weight='700'%3EMrs. Kheffa El-Etriby - 01090570624%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 14px 50px;
+  }
+  /* Header & Branding */
+  .brand-header {
+    background: linear-gradient(135deg, #1a5276 0%, #2471a3 60%, #1f618d 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(26,82,118,0.18);
+    margin-bottom: 18px;
+    border-bottom: 5px solid var(--accent);
+  }
+  .brand-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .brand-header h1 {
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .brand-header .sub {
+    font-size: 1.02rem;
+    opacity: 0.95;
+  }
+  .contact-row {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.95rem;
+  }
+  .contact-pill {
+    background: #fff;
+    color: var(--primary);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .preamble {
+    background: var(--accent-bg);
+    border-right: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+  }
+  .preamble strong { color: #9c4221; }
+  /* TOC */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .toc-btn {
+    display: block;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: transform .15s, border-color .15s;
+    min-height: 44px;
+  }
+  .toc-btn:hover { transform: translateY(-2px); border-color: var(--primary-light); }
+  /* Cards */
+  .rule-card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .rule-header {
+    background: linear-gradient(90deg, #1a5276, #2980b9);
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .rule-header h2 { font-size: 1.22rem; }
+  .rule-header .ar-title {
+    background: rgba(255,255,255,0.18);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .rule-body { padding: 18px; }
+  .sub-section {
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    background: #fbfcfe;
+  }
+  .sub-section:last-child { margin-bottom: 0; }
+  .sub-title {
+    color: var(--primary);
+    font-size: 1.06rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .formula-box {
+    background: #eaf2f8;
+    border: 1.5px solid #aed6f1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 10px 0 12px;
+    font-weight: 700;
+    color: #154360;
+    direction: ltr;
+    text-align: left;
+    font-size: 0.98rem;
+  }
+  .formula-box.purple { background: var(--purple-bg); border-color: #d7bde2; color: var(--purple); }
+  .formula-box.green { background: var(--success-bg); border-color: #a9dfbf; color: var(--success); }
+  .formula-box.orange { background: var(--accent-bg); border-color: #f5cba7; color: #935116; }
+  .note-ar {
+    background: #fff9db;
+    border-right: 4px solid #f1c40f;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 8px 0 12px;
+    font-size: 0.94rem;
+    color: #4a3b00;
+  }
+  /* Grammar Table */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table.g-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.g-table th, table.g-table td {
+    border: 1px solid #d6e0ea;
+    padding: 9px 12px;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  table.g-table th {
+    background: #1a5276;
+    color: #fff;
+    font-weight: 700;
+  }
+  table.g-table tr:nth-child(even) { background: #f4f8fc; }
+  /* Examples */
+  .ex-list { list-style: none; display: grid; gap: 8px; margin-top: 8px; }
+  .ex-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .ex-en {
+    direction: ltr;
+    text-align: left;
+    font-weight: 600;
+    color: #0f172a;
+    flex: 1 1 260px;
+  }
+  .ex-en u, .ex-en .hl { color: #b03a2e; font-weight: 800; text-decoration: none; border-bottom: 2px solid #f5b7b1; }
+  .ex-ar {
+    color: var(--muted);
+    font-size: 0.92rem;
+    flex: 1 1 180px;
+    text-align: right;
+  }
+  .audio-btn {
+    background: #ebf5fb;
+    color: var(--primary);
+    border: 1px solid #aed6f1;
+    border-radius: 8px;
+    padding: 6px 11px;
+    cursor: pointer;
+    font-size: 1rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s;
+  }
+  .audio-btn:hover, .audio-btn:active { background: #d4e6f1; }
+  /* Practice Questions */
+  .practice-section {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .practice-banner {
+    background: linear-gradient(90deg, #6c3483, #8e44ad);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .q-card {
+    border: 1px solid #dde4ed;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fdfefe;
+  }
+  .q-text {
+    direction: ltr;
+    text-align: left;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: #111827;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    padding: 1px 8px;
+    margin-right: 6px;
+    font-size: 0.9rem;
+  }
+  .options-grid {
+    direction: ltr;
+    text-align: left;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .opt-pill {
+    background: #f4f7fb;
+    border: 1px solid #d5dce6;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 0.95rem;
+  }
+  .reveal-btn {
+    background: #1a5276;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+    transition: background .15s;
+  }
+  .reveal-btn:hover { background: #2471a3; }
+  .answer-box {
+    display: none;
+    margin-top: 10px;
+    background: var(--success-bg);
+    border: 1.5px solid #a9dfbf;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.96rem;
+    color: #145a32;
+  }
+  .answer-box.show { display: block; }
+  .ans-en { direction: ltr; text-align: left; font-weight: 800; color: #0e6251; display: inline-block; }
+  footer {
+    text-align: center;
+    margin-top: 28px;
+    padding: 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    .brand-header h1 { font-size: 1.32rem; }
+    .rule-body, .practice-section { padding: 12px; }
+    .ex-ar { text-align: right; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="brand-header">
+    <div class="brand-badge">First Intermediate • Unit 1 • Good Morning!</div>
+    <h1>Grammar Explanation &amp; Practice Sheet</h1>
+    <div class="sub">شرح شامل ومبسّط لكل قواعد الوحدة الأولى مع أمثلة صوتية وتدريبات متدرّجة</div>
+    <div class="contact-row">
+      <span class="contact-pill">👩‍🏫 Mrs. Kheffa El-Etriby</span>
+      <span class="contact-pill">Online English Teacher</span>
+      <a class="contact-pill" href="https://wa.me/201090570624" target="_blank" rel="noopener">📱 WhatsApp: 01090570624</a>
+    </div>
+  </header>
+
+  <div class="preamble">
+    <strong>أهلاً وسهلاً بطلاب وطالبات الصف الأول المتوسط!</strong>
+    هذا الملف من إعداد <strong>Mrs. Kheffa El-Etriby</strong> ليكون دليلك المتكامل لقواعد الوحدة الأولى (<em>Good Morning!</em>).
+    اقرأ كل قاعدة واستمع للنطق الصحيح بالضغط على زر 🔊، ثم تدرّب على الأسئلة الـ 35 المتنوعة واضغط على زر <strong>"إظهار الإجابة"</strong> أسفل كل سؤال للتأكد من حلك وفهم السبب.
+  </div>
+
+  <nav class="toc-grid" aria-label="أقسام القواعد">
+    <a class="toc-btn" href="#rule1">1. Verb: be (am / is / are)</a>
+    <a class="toc-btn" href="#rule2">2. Contractions (الاختصارات)</a>
+    <a class="toc-btn" href="#rule3">3. Possessive Adjectives (my, your, his, her)</a>
+    <a class="toc-btn" href="#rule4">4. Questions with be &amp; Punctuation</a>
+    <a class="toc-btn" href="#rule5">5. Titles (Mr. / Mrs. / Miss / Ms.)</a>
+    <a class="toc-btn" href="#practice">📝 Practice Questions (35 سؤال)</a>
+  </nav>
+
+  <!-- RULE 1 -->
+  <section class="rule-card" id="rule1">
+    <div class="rule-header">
+      <h2>1. Verb: be (am / is / are)</h2>
+      <span class="ar-title">فعل الكينونة في المضارع</span>
+    </div>
+    <div class="rule-body">
+      <div class="sub-section">
+        <div class="sub-title">أولاً: التكوين الأساسي (Singular &amp; Plural)</div>
+        <p>نستخدم الفعل <strong>be</strong> للتعريف بالنفس أو بالآخرين أو لوصف الشخص (طالب، معلم، مدير، صديق، متزوج...). ويتغير شكله حسب الفاعل:</p>
+        <div class="formula-box">
+          I → am &nbsp;|&nbsp; He / She / It / Singular Noun → is &nbsp;|&nbsp; You / We / They / Plural Noun → are
+        </div>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead>
+              <tr><th>Subject (الفاعل)</th><th>Verb (be)</th><th>Full Form</th><th>Contraction (الاختصار)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td dir="ltr">I (أنا)</td><td dir="ltr">am</td><td dir="ltr">I am</td><td dir="ltr">I'm</td></tr>
+              <tr><td dir="ltr">You (أنتَ / أنتِ / أنتم)</td><td dir="ltr">are</td><td dir="ltr">You are</td><td dir="ltr">You're</td></tr>
+              <tr><td dir="ltr">He (هو)</td><td dir="ltr">is</td><td dir="ltr">He is</td><td dir="ltr">He's</td></tr>
+              <tr><td dir="ltr">She (هي)</td><td dir="ltr">is</td><td dir="ltr">She is</td><td dir="ltr">She's</td></tr>
+              <tr><td dir="ltr">We (نحن)</td><td dir="ltr">are</td><td dir="ltr">We are</td><td dir="ltr">We're</td></tr>
+              <tr><td dir="ltr">They (هم / هنّ)</td><td dir="ltr">are</td><td dir="ltr">They are</td><td dir="ltr">They're</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-ar">💡 <strong>ملاحظة مهمة:</strong> إذا جاء اسمان معطوفان بـ (and) مثل <em>Matt and Ben</em> أو <em>Mr. and Mrs. Johnson</em>، يُعاملان كجمع فنستخدم <strong>are</strong>.</div>
+        <ul class="ex-list">
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">I am</span> a new student.</span>
+            <span class="ex-ar">أنا طالب جديد.</span>
+            <button class="audio-btn" onclick="speakText('I am a new student.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Mr. Albadri <span class="hl">is</span> the principal.</span>
+            <span class="ex-ar">الأستاذ البدري هو المدير.</span>
+            <button class="audio-btn" onclick="speakText('Mr. Albadri is the principal.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">She <span class="hl">is</span> my neighbor.</span>
+            <span class="ex-ar">هي جارتي.</span>
+            <button class="audio-btn" onclick="speakText('She is my neighbor.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">You <span class="hl">are</span> my best friend.</span>
+            <span class="ex-ar">أنت أفضل صديق لي.</span>
+            <button class="audio-btn" onclick="speakText('You are my best friend.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Matt and Ben <span class="hl">are</span> classmates.</span>
+            <span class="ex-ar">مات وبن زميلان في الفصل.</span>
+            <button class="audio-btn" onclick="speakText('Matt and Ben are classmates.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Mr. and Mrs. Johnson <span class="hl">are</span> married.</span>
+            <span class="ex-ar">السيد والسيدة جونسون متزوجان.</span>
+            <button class="audio-btn" onclick="speakText('Mr. and Mrs. Johnson are married.')" aria-label="Listen">🔊</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULE 2 -->
+  <section class="rule-card" id="rule2">
+    <div class="rule-header">
+      <h2>2. Contractions with Verb be</h2>
+      <span class="ar-title">الاختصارات باستخدام الفاصلة العليا (')</span>
+    </div>
+    <div class="rule-body">
+      <div class="sub-section">
+        <div class="sub-title">دمج الضمير مع الفعل be</div>
+        <p>الاختصارات (Contractions) هي الصيغ القصيرة التي نستخدم فيها الفاصلة العليا <strong>( ' )</strong> لتحذف حرفاً وتجعل الكلام والكتابة أسرع وأكثر طبيعية.</p>
+        <div class="formula-box purple">
+          I + am = I'm &nbsp;|&nbsp; You + are = You're &nbsp;|&nbsp; He + is = He's &nbsp;|&nbsp; She + is = She's &nbsp;|&nbsp; We + are = We're &nbsp;|&nbsp; They + are = They're
+        </div>
+        <div class="note-ar">💡 كما يمكننا اختصار <strong>name is → name's</strong> و <strong>what is → what's</strong> و <strong>it is → it's</strong>.</div>
+        <ul class="ex-list">
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">I'm</span> fine, thanks.</span>
+            <span class="ex-ar">أنا بخير، شكراً لك.</span>
+            <button class="audio-btn" onclick="speakText('I am fine, thanks.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">He's</span> Bill. He's a teacher.</span>
+            <span class="ex-ar">هو بيل. إنه معلم.</span>
+            <button class="audio-btn" onclick="speakText('He is Bill. He is a teacher.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">She's</span> Mary. She's a student.</span>
+            <span class="ex-ar">هي ماري. إنها طالبة.</span>
+            <button class="audio-btn" onclick="speakText('She is Mary. She is a student.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">We're</span> best friends.</span>
+            <span class="ex-ar">نحن أفضل أصدقاء.</span>
+            <button class="audio-btn" onclick="speakText('We are best friends.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">They're</span> classmates in my school.</span>
+            <span class="ex-ar">هم زملاء في مدرستي.</span>
+            <button class="audio-btn" onclick="speakText('They are classmates in my school.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">My <span class="hl">name's</span> Tom. <span class="hl">What's</span> your name?</span>
+            <span class="ex-ar">اسمي توم. ما اسمك؟</span>
+            <button class="audio-btn" onclick="speakText('My name is Tom. What is your name?')" aria-label="Listen">🔊</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULE 3 -->
+  <section class="rule-card" id="rule3">
+    <div class="rule-header">
+      <h2>3. Possessive Adjectives: my, your, his, her</h2>
+      <span class="ar-title">صفات الملكية للمفرد</span>
+    </div>
+    <div class="rule-body">
+      <div class="sub-section">
+        <div class="sub-title">كيف نختار صفة الملكية الصحيحة؟</div>
+        <p>تأتي صفة الملكية <strong>قبل الاسم مباشرة</strong> (مثل: name / friend / teacher) لتبيّن لمن يعود هذا الاسم.</p>
+        <div class="formula-box green">
+          I → my (لي) &nbsp;|&nbsp; You → your (لكَ/لكِ) &nbsp;|&nbsp; He → his (له) &nbsp;|&nbsp; She → her (لها)
+        </div>
+        <div class="note-ar">💡 انتبه جيداً: نختار <strong>his</strong> للمذكر (boy / man / Mr. / father)، ونختار <strong>her</strong> للمؤنث (girl / woman / Mrs. / Miss / sister).</div>
+        <ul class="ex-list">
+          <li class="ex-item">
+            <span class="ex-en">I'm a student. <span class="hl">My</span> name is Aisha.</span>
+            <span class="ex-ar">أنا طالبة. اسمي عائشة.</span>
+            <button class="audio-btn" onclick="speakText('I am a student. My name is Aisha.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Is <span class="hl">your</span> name Mona?</span>
+            <span class="ex-ar">هل اسمكِ منى؟</span>
+            <button class="audio-btn" onclick="speakText('Is your name Mona?')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">He's a teacher. <span class="hl">His</span> name is Mr. Farhat.</span>
+            <span class="ex-ar">هو معلم. اسمه الأستاذ فرحات.</span>
+            <button class="audio-btn" onclick="speakText('He is a teacher. His name is Mr. Farhat.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">This is Henry. <span class="hl">His</span> last name is Parker.</span>
+            <span class="ex-ar">هذا هنري. اسمه الأخير باركر.</span>
+            <button class="audio-btn" onclick="speakText('This is Henry. His last name is Parker.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">This is my sister. <span class="hl">Her</span> name is Amira.</span>
+            <span class="ex-ar">هذه أختي. اسمها أميرة.</span>
+            <button class="audio-btn" onclick="speakText('This is my sister. Her name is Amira.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">She's my neighbor. <span class="hl">Her</span> name is Debbie.</span>
+            <span class="ex-ar">هي جارتي. اسمها ديبي.</span>
+            <button class="audio-btn" onclick="speakText('She is my neighbor. Her name is Debbie.')" aria-label="Listen">🔊</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULE 4 -->
+  <section class="rule-card" id="rule4">
+    <div class="rule-header">
+      <h2>4. Questions with Verb be &amp; Punctuation</h2>
+      <span class="ar-title">تكوين السؤال مع فعل be وعلامات الترقيم</span>
+    </div>
+    <div class="rule-body">
+      <div class="sub-section">
+        <div class="sub-title">أولاً: عكس الفاعل والفعل عند تكوين السؤال</div>
+        <p>في السؤال باستخدام الفعل <strong>be</strong>، نبدّل مكان الفاعل والفعل (Inversion): يبدأ السؤال بـ <strong>Am / Is / Are</strong> أو بأداة استفهام مثل <strong>What / Where</strong> يليها <strong>is / are</strong>.</p>
+        <div class="formula-box orange">
+          Statement: She is a new student. &nbsp;→&nbsp; Question: Is she a new student?<br>
+          Statement: Her name is Farah. &nbsp;→&nbsp; Question: What is her name?
+        </div>
+        <ul class="ex-list">
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">Is</span> Rana Atwan a teacher?</span>
+            <span class="ex-ar">هل رنا عطوان معلمة؟</span>
+            <button class="audio-btn" onclick="speakText('Is Rana Atwan a teacher?')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">Are</span> you a new student? — Yes, I'm a new student.</span>
+            <span class="ex-ar">هل أنت طالب جديد؟ — نعم، أنا طالب جديد.</span>
+            <button class="audio-btn" onclick="speakText('Are you a new student? Yes, I am a new student.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">Are</span> you Rick Morgan? — Yes.</span>
+            <span class="ex-ar">هل أنت ريك مورغان؟ — نعم.</span>
+            <button class="audio-btn" onclick="speakText('Are you Rick Morgan? Yes.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">What is</span> her name? — Her name is Farah.</span>
+            <span class="ex-ar">ما اسمها؟ — اسمها فرح.</span>
+            <button class="audio-btn" onclick="speakText('What is her name? Her name is Farah.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">Where is</span> Farah from? — Farah is from Dammam.</span>
+            <span class="ex-ar">من أين فرح؟ — فرح من الدمام.</span>
+            <button class="audio-btn" onclick="speakText('Where is Farah from? Farah is from Dammam.')" aria-label="Listen">🔊</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-title">ثانياً: علامات الترقيم الأساسية (Writing Corner)</div>
+        <div class="formula-box">
+          1. Capital letter at the start + Period (.) at the end of sentences.<br>
+          2. Question mark (?) at the end of questions.
+        </div>
+        <ul class="ex-list">
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">S</span>he is a new student<span class="hl">.</span></span>
+            <span class="ex-ar">جملة خبرية تبدأ بحرف كبير وتنتهي بنقطة.</span>
+            <button class="audio-btn" onclick="speakText('She is a new student.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">H</span>er name is Farah<span class="hl">.</span></span>
+            <span class="ex-ar">جملة خبرية تبدأ بحرف كبير وتنتهي بنقطة.</span>
+            <button class="audio-btn" onclick="speakText('Her name is Farah.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">I</span>s she a new student<span class="hl">?</span></span>
+            <span class="ex-ar">سؤال ينتهي بعلامة استفهام.</span>
+            <button class="audio-btn" onclick="speakText('Is she a new student?')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">W</span>hat is her name<span class="hl">?</span></span>
+            <span class="ex-ar">سؤال يبدأ بحرف كبير وينتهي بعلامة استفهام.</span>
+            <button class="audio-btn" onclick="speakText('What is her name?')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en"><span class="hl">W</span>elcome to Riyadh, Ahmed<span class="hl">.</span></span>
+            <span class="ex-ar">جملة ترحيب تبدأ بحرف كبير وتنتهي بنقطة.</span>
+            <button class="audio-btn" onclick="speakText('Welcome to Riyadh, Ahmed.')" aria-label="Listen">🔊</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULE 5 -->
+  <section class="rule-card" id="rule5">
+    <div class="rule-header">
+      <h2>5. Titles &amp; Formal Greetings (FYI)</h2>
+      <span class="ar-title">الألقاب (Mr. / Mrs. / Miss / Ms.)</span>
+    </div>
+    <div class="rule-body">
+      <div class="sub-section">
+        <div class="sub-title">متى نستخدم كل لقب؟</div>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead>
+              <tr><th>Title</th><th>Gender</th><th>Marital Status</th><th>Usage Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td dir="ltr"><strong>Mr.</strong></td><td>Man (رجل)</td><td>Married or Single</td><td dir="ltr">Hello, Mr. Porter.</td></tr>
+              <tr><td dir="ltr"><strong>Mrs.</strong></td><td>Woman (سيدة)</td><td>Married (متزوجة)</td><td dir="ltr">Hello, Mrs. Nadia.</td></tr>
+              <tr><td dir="ltr"><strong>Miss</strong></td><td>Woman (آنسة)</td><td>Single (عزباء)</td><td dir="ltr">Good morning, Miss Jones.</td></tr>
+              <tr><td dir="ltr"><strong>Ms.</strong></td><td>Woman (امرأة)</td><td>Married or Single</td><td dir="ltr">Hello, Ms. Karen Jones.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-ar">💡 في التحيات الرسمية، نستخدم اللقب مع <strong>الاسم الأخير فقط (Last name)</strong> مثل: <em>Hello, Ms. Jones.</em></div>
+        <ul class="ex-list">
+          <li class="ex-item">
+            <span class="ex-en">Good afternoon, <span class="hl">Mr. Porter</span>.</span>
+            <span class="ex-ar">مساء الخير يا أستاذ بورتر.</span>
+            <button class="audio-btn" onclick="speakText('Good afternoon, Mr. Porter.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Good evening, <span class="hl">Mr. Lang</span>.</span>
+            <span class="ex-ar">مساء الخير يا أستاذ لانج.</span>
+            <button class="audio-btn" onclick="speakText('Good evening, Mr. Lang.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Hello, <span class="hl">Mrs. Nadia</span>.</span>
+            <span class="ex-ar">أهلاً يا سيدة نادية.</span>
+            <button class="audio-btn" onclick="speakText('Hello, Mrs. Nadia.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Good morning, <span class="hl">Miss Jones</span>.</span>
+            <span class="ex-ar">صباح الخير يا آنسة جونز.</span>
+            <button class="audio-btn" onclick="speakText('Good morning, Miss Jones.')" aria-label="Listen">🔊</button>
+          </li>
+          <li class="ex-item">
+            <span class="ex-en">Her full name is <span class="hl">Ms. Karen Jones</span>.</span>
+            <span class="ex-ar">اسمها الكامل السيدة/الآنسة كارين جونز.</span>
+            <button class="audio-btn" onclick="speakText('Her full name is Ms. Karen Jones.')" aria-label="Listen">🔊</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE SECTION (35 Tiered Questions - NO difficulty labels) -->
+  <section class="practice-section" id="practice">
+    <div class="practice-banner">
+      <h2>📝 Practice Exercises (35 Questions)</h2>
+      <p>تدرّب على جميع قواعد الوحدة الأولى — اضغط على زر <strong>"إظهار الإجابة"</strong> أسفل كل سؤال للتأكد من إجابتك</p>
+    </div>
+    <div id="questionsContainer"></div>
+  </section>
+
+  <footer>
+    Mrs. Kheffa El-Etriby | Online English Teacher | WhatsApp: 01090570624<br>
+    First Intermediate — Unit 1: Good Morning!
+  </footer>
+</div>
+
+<script>
+function speakText(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.93;
+  window.speechSynthesis.speak(utter);
+}
+
+const practiceQuestions = [
+  // MCQ Questions (Balanced A, B, C, D)
+  { type: "mcq", q: "I _____ a student at this school.", opts: ["A) am", "B) is", "C) are", "D) be"], ans: "A) am", exp: "مع الضمير I نستخدم دائماً am." },
+  { type: "mcq", q: "Mr. Albadri _____ the principal.", opts: ["A) am", "B) is", "C) are", "D) my"], ans: "B) is", exp: "Mr. Albadri اسم مفرد غائب (he) فنستخدم is." },
+  { type: "mcq", q: "You _____ my best friend.", opts: ["A) am", "B) is", "C) are", "D) he"], ans: "C) are", exp: "مع الضمير You نستخدم دائماً are." },
+  { type: "mcq", q: "Matt and Ben _____ classmates.", opts: ["A) is", "B) am", "C) be", "D) are"], ans: "D) are", exp: "Matt and Ben فاعل جمع (they) فنستخدم are." },
+  { type: "mcq", q: "He's a teacher. _____ name is Mr. Farhat.", opts: ["A) His", "B) Her", "C) My", "D) Your"], ans: "A) His", exp: "نستخدم His للمذكر المفرد (He)." },
+  { type: "mcq", q: "I'm a student. _____ name is Aisha.", opts: ["A) His", "B) My", "C) Her", "D) Your"], ans: "B) My", exp: "عندما أتحدث عن نفسي (I) أستخدم صفة الملكية My." },
+  { type: "mcq", q: "This is my sister. _____ name is Amira.", opts: ["A) His", "B) Your", "C) Her", "D) My"], ans: "C) Her", exp: "نستخدم Her للمؤنث المفرد (my sister = she)." },
+  { type: "mcq", q: "Hi. My name's Yuko. What's _____ name?", opts: ["A) his", "B) her", "C) my", "D) your"], ans: "D) your", exp: "عند سؤال شخص أمامك عن اسمه نستخدم your." },
+  { type: "mcq", q: "_____ Rana Atwan a teacher?", opts: ["A) Is", "B) Are", "C) Am", "D) Be"], ans: "A) Is", exp: "Rana Atwan اسم مفرد مؤنث فنبدأ السؤال بـ Is." },
+  { type: "mcq", q: "Mr. and Mrs. Johnson _____ married.", opts: ["A) is", "B) are", "C) am", "D) his"], ans: "B) are", exp: "Mr. and Mrs. Johnson شخصان (جمع) فنستخدم are." },
+  { type: "mcq", q: "We _____ students in Grade 1.", opts: ["A) 's", "B) 'm", "C) 're", "D) is"], ans: "C) 're", exp: "الاختصار الصحيح لـ we are هو we're." },
+  { type: "mcq", q: "This is Mr. Lee. _____ the principal.", opts: ["A) She's", "B) I'm", "C) You're", "D) He's"], ans: "D) He's", exp: "Mr. Lee مذكر مفرد فنختصر he is إلى He's." },
+  { type: "mcq", q: "This is my friend. _____ name is Debbie. She's my neighbor.", opts: ["A) Her", "B) His", "C) My", "D) Your"], ans: "A) Her", exp: "لأن الجملة الثانية تحتوي على She، فصفة الملكية هي Her." },
+  { type: "mcq", q: "A: What's _____ name?  B: His name is Luke.", opts: ["A) her", "B) his", "C) your", "D) my"], ans: "B) his", exp: "الإجابة فيها His name is Luke، إذن السؤال بـ his." },
+  { type: "mcq", q: "Mom, this is Refaa, and this is Asma. _____ my friends.", opts: ["A) We're", "B) He's", "C) They're", "D) She's"], ans: "C) They're", exp: "رفاء وأسماء غائبتان (جمع) فنستخدم They're." },
+  { type: "mcq", q: "My name _____ Manuel. But my friends call me Manolo.", opts: ["A) are", "B) am", "C) be", "D) is"], ans: "D) is", exp: "الفاعل هنا My name (مفرد) وليس أنا، لذا نستخدم is." },
+  { type: "mcq", q: "A: Are you a new student?  B: Yes, _____.", opts: ["A) I'm", "B) I am", "C) you are", "D) he is"], ans: "B) I am", exp: "في الإجابة القصيرة المثبتة لا نختصر I am (نقول Yes, I am)." },
+  { type: "mcq", q: "In formal greetings, we say: Hello, _____ Jones.", opts: ["A) Ms.", "B) Ms. Karen", "C) Karen", "D) Jones Ms."], ans: "A) Ms.", exp: "في التحية الرسمية نستخدم اللقب مع الاسم الأخير فقط." },
+  { type: "mcq", q: "A: _____ is Farah from?  B: She is from Dammam.", opts: ["A) What", "B) How", "C) Where", "D) Who"], ans: "C) Where", exp: "نسأل عن المكان أو المدينة باستخدام Where." },
+  { type: "mcq", q: "Which title is used for a married woman?", opts: ["A) Mr.", "B) Miss", "C) He", "D) Mrs."], ans: "D) Mrs.", exp: "نستخدم Mrs. للمرأة المتزوجة فقط." },
+  { type: "mcq", q: "Which sentence has the correct punctuation?", opts: ["A) What is your name.", "B) What is your name?", "C) what is your name?", "D) what is your name."], ans: "B) What is your name?", exp: "السؤال يبدأ بحرف كبير W وينتهي بعلامة استفهام (?)." },
+  { type: "mcq", q: "Our names are Adel and Fahd. _____ best friends.", opts: ["A) We're", "B) They're", "C) You're", "D) He's"], ans: "A) We're", exp: "بما أننا نقول Our names (أسماؤنا نحن) فالضمير هو We're." },
+  { type: "mcq", q: "This is Henry. _____ last name is Parker.", opts: ["A) Her", "B) My", "C) His", "D) Your"], ans: "C) His", exp: "هنري مذكر مفرد فنستخدم His." },
+  { type: "mcq", q: "Good morning, class! I'm your English teacher. _____ name is Ms. Fatimah.", opts: ["A) Your", "B) My", "C) Her", "D) His"], ans: "B) My", exp: "المتحدثة تعرّف عن اسمها فتستخدم My." },
+  { type: "mcq", q: "A: How _____ you today?  B: I'm fine, thanks.", opts: ["A) is", "B) am", "C) be", "D) are"], ans: "D) are", exp: "مع الضمير you نستخدم الفعل are." },
+  // Correct the Mistake Questions (26 - 35)
+  { type: "fix", q: "Correct the mistake: She <u>are</u> a new student.", ans: "is", exp: "الضمير She مفرد غائب فيأخذ is وليس are." },
+  { type: "fix", q: "Correct the mistake: They <u>is</u> my classmates.", ans: "are", exp: "الضمير They جمع فيأخذ are وليس is." },
+  { type: "fix", q: "Correct the mistake: He's a doctor. <u>Her</u> name is Mr. Ali.", ans: "His", exp: "Mr. Ali مذكر فنستخدم صفة الملكية His وليس Her." },
+  { type: "fix", q: "Correct the mistake: This is my sister. <u>His</u> name is Mona.", ans: "Her", exp: "my sister مؤنث فنستخدم صفة الملكية Her وليس His." },
+  { type: "fix", q: "Correct the mistake: I <u>is</u> fine, thanks.", ans: "am", exp: "الضمير I يأخذ دائماً الفعل am." },
+  { type: "fix", q: "Correct the mistake: Omar and Ali <u>is</u> best friends.", ans: "are", exp: "Omar and Ali جمع (اثنان) فيأخذان are." },
+  { type: "fix", q: "Correct the mistake: <u>You is</u> my new classmate.", ans: "You are (You're)", exp: "الضمير You يأخذ are وليس is." },
+  { type: "fix", q: "Correct the mistake: Is <u>you</u> a new student?", ans: "Are", exp: "الفاعل you يأخذ الفعل المساعد Are وليس Is." },
+  { type: "fix", q: "Correct the mistake: Hi. <u>I</u> name is Tom.", ans: "My", exp: "قبل الاسم (name) نستخدم صفة الملكية My وليس ضمير الفاعل I." },
+  { type: "fix", q: "Correct the mistake: Where <u>Farah is</u> from?", ans: "is Farah", exp: "في السؤال مع verb be نضع الفعل is قبل الفاعل Farah." }
+];
+
+const container = document.getElementById('questionsContainer');
+practiceQuestions.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  let optsHtml = '';
+  if (item.type === 'mcq') {
+    optsHtml = '<div class="options-grid">' + item.opts.map(o => `<div class="opt-pill">${o}</div>`).join('') + '</div>';
+  }
+  card.innerHTML = `
+    <div class="q-text"><span class="q-num">${idx + 1}</span>${item.q}</div>
+    ${optsHtml}
+    <button class="reveal-btn" onclick="toggleAnswer(${idx})">إظهار الإجابة</button>
+    <div class="answer-box" id="ans-${idx}">
+      <div>✅ <span class="ans-en">${item.ans}</span></div>
+      <div style="margin-top:4px;">💡 ${item.exp}</div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function toggleAnswer(idx) {
+  const box = document.getElementById('ans-' + idx);
+  box.classList.toggle('show');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Goal 1 — Unit 7: Where Do You Live? | Grammar</title>
+<style>
+  :root {
+    --navy: #1e3a5f; --navy-dark: #152a45; --teal: #0f766e; --teal-light: #e6f4f1;
+    --gold: #d97706; --gold-light: #fef3c7; --bg: #f4f7fb; --card: #ffffff;
+    --text: #1f2937; --muted: #64748b; --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><g transform='rotate(-25 180 110)'><text x='20' y='100' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%231e3a5f'>Mrs. Kheffa El-Etriby</text><text x='45' y='128' font-family='Arial, sans-serif' font-size='15' font-weight='600' fill='%230f766e'>أ. خفه الاتربي • 01090570624</text></g></svg>");
+    background-repeat: repeat;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, var(--teal));
+    color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: 0 10px 26px rgba(30,58,95,0.22);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .series-tag { display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .brand-left h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  .brand-left p { font-size: 0.95rem; color: #e2e8f0; }
+  .brand-badge { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(254,243,199,0.55); border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 215px; }
+  .brand-badge .t-name { font-size: 1.05rem; font-weight: 800; color: #fde68a; }
+  .brand-badge .t-role { font-size: 0.82rem; color: #f1f5f9; }
+  .brand-badge .t-phone { font-size: 0.92rem; font-weight: 700; color: #fff; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-right: 5px solid var(--navy); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .rule-card.teal { border-right-color: var(--teal); }
+  .rule-card.gold { border-right-color: var(--gold); }
+  .rule-card h2 { color: var(--navy); font-size: 1.2rem; margin-bottom: 8px; }
+  .rule-explain { color: #334155; font-size: 0.96rem; margin-bottom: 12px; }
+  .en-inline { direction: ltr; unicode-bidi: embed; font-weight: 700; color: var(--navy-dark); }
+  .hl-v { color: #0f766e; font-weight: 800; }
+  .hl-g { color: #b45309; font-weight: 800; }
+
+  .ex-list { display: grid; gap: 8px; margin-top: 10px; }
+  .ex-row { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .ex-en { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); flex: 1 1 260px; }
+  .ex-ar { font-size: 0.88rem; color: var(--muted); }
+  .audio-btn { background: var(--teal-light); color: var(--teal); border: none; border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+
+  .q-card { background: #fafcff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .q-text { direction: ltr; text-align: left; font-weight: 700; color: var(--navy-dark); flex: 1; }
+  .q-num { display: inline-block; background: var(--navy); color: #fff; font-size: 0.78rem; padding: 1px 8px; border-radius: 6px; margin-right: 6px; }
+  .q-opts { direction: ltr; text-align: left; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-pill { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 3px 10px; font-size: 0.88rem; }
+  .ans-btn { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .ans-box { display: none; margin-top: 8px; background: #ecfdf5; border-right: 4px solid var(--teal); border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; color: #065f46; }
+  .ans-box.show { display: block; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); border-radius: 8px; padding: 6px 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+  .brand-footer { text-align: center; margin-top: 26px; padding: 18px; background: var(--navy-dark); color: #e2e8f0; border-radius: 14px; font-size: 0.92rem; }
+  .brand-footer strong { color: #fde68a; }
+  .brand-footer .phone { direction: ltr; display: inline-block; font-weight: 700; color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="brand-header">
+    <div class="brand-left">
+      <span class="series-tag">Super Goal 1 (أول متوسط) • Unit 7</span>
+      <h1>Where Do You Live? — شرح القواعد والتدريبات</h1>
+      <p>شرح ملون لقواعد الوحدة السابعة: فعل live + حروف الجر، حروف الجر للمكان، وأفعال الأمر للاتجاهات مع 20 سؤالاً.</p>
+    </div>
+    <div class="brand-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-role">Online English Teacher</div>
+      <div class="t-phone">01090570624</div>
+    </div>
+  </header>
+
+  <div id="rulesRoot"></div>
+
+  <section class="rule-card teal">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+      <h2>تدريبات القواعد (20 سؤالاً بإجابات مخفية)</h2>
+      <div>
+        <button class="btn-outline" onclick="toggleAll(true)">إظهار الكل</button>
+        <button class="btn-outline" onclick="toggleAll(false)">إخفاء الكل</button>
+      </div>
+    </div>
+    <div id="practiceRoot"></div>
+  </section>
+
+  <footer class="brand-footer">
+    إعداد: <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> — Online English Teacher | واتساب / تواصل: <span class="phone">01090570624</span><br>
+    Super Goal 1 (أول متوسط) — Unit 7: Where Do You Live?
+  </footer>
+
+</div>
+
+<script>
+const rules = [
+  {
+    cls: "",
+    title: "1. Verb: live + Preposition (فعل السكن + حروف الجر)",
+    explain: "نستخدم <span class='en-inline hl-v'>live in</span> مع المدن والدول والأحياء، و<span class='en-inline hl-v'>live on</span> مع أسماء الشوارع والطوابق، و<span class='en-inline hl-g'>live near</span> عند ذكر مكان قريب.",
+    examples: [
+      { en: "I live in Jeddah.", ar: "أسكن في جدة. (مدينة)" },
+      { en: "They live on King Fahd Street.", ar: "يسكنون في شارع الملك فهد. (شارع)" },
+      { en: "We live on the third floor.", ar: "نسكن في الطابق الثالث. (طابق)" },
+      { en: "She lives near the park.", ar: "تسكن بالقرب من الحديقة." }
+    ]
+  },
+  {
+    cls: "teal",
+    title: "2. Prepositions of Place (حروف الجر للمكان)",
+    explain: "لوصف موقع الأماكن في المدينة: <span class='en-inline hl-v'>across from</span> (مقابل)، <span class='en-inline hl-v'>between</span> (بين مكانين)، <span class='en-inline hl-v'>next to</span> (بجانب)، <span class='en-inline hl-v'>near</span> (قريب من)، <span class='en-inline hl-g'>far from</span> (بعيد عن)، <span class='en-inline hl-g'>on the corner of</span> (عند تقاطع).",
+    examples: [
+      { en: "The pharmacy is across from the bank.", ar: "الصيدلية مقابل البنك." },
+      { en: "The bookstore is between the café and the mall.", ar: "متجر الكتب بين المقهى والمول." },
+      { en: "The post office is next to the restaurant.", ar: "مكتب البريد بجانب المطعم." },
+      { en: "The airport is far from the city center.", ar: "المطار بعيد عن وسط المدينة." },
+      { en: "The bank is on the corner of First Street and Main Avenue.", ar: "البنك عند تقاطع الشارع الأول والشارع الرئيسي." }
+    ]
+  },
+  {
+    cls: "gold",
+    title: "3. Imperatives for Directions & Advice (صيغة الأمر للاتجاهات)",
+    explain: "نستخدم الفعل في المصدر لإعطاء الاتجاهات أو التعليمات أو النصيحة، ونستخدم <span class='en-inline hl-g'>Don't</span> + المصدر للنهي.",
+    examples: [
+      { en: "Go straight ahead for two blocks.", ar: "اذهب للأمام مباشرة لمسافة مربعين." },
+      { en: "Turn left at the corner.", ar: "انعطف يساراً عند الزاوية." },
+      { en: "Turn right on Park Street.", ar: "انعطف يميناً في شارع بارك." },
+      { en: "Don't turn left here.", ar: "لا تنعطف يساراً هنا." }
+    ]
+  }
+];
+
+const practice = [
+  { q: "I live ______ Riyadh.", opts: ["in", "on", "at", "between"], ans: "in", note: "المدن تأخذ حرف الجر in." },
+  { q: "My aunt lives ______ Main Street.", opts: ["in", "on", "between", "from"], ans: "on", note: "أسماء الشوارع تأخذ on." },
+  { q: "Our apartment is ______ the second floor.", opts: ["in", "on", "across", "near"], ans: "on", note: "الطوابق تأخذ on." },
+  { q: "The bank is ______ the pharmacy and the supermarket.", opts: ["between", "next to", "across from", "far"], ans: "between", note: "لأن هناك مكانين نستخدم between." },
+  { q: "The park is ______ the school. (on the opposite side)", opts: ["across from", "between", "in", "under"], ans: "across from", note: "الجهة المقابلة تعني across from." },
+  { q: "The bookstore is ______ the café. (beside it)", opts: ["next to", "far from", "between", "on"], ans: "next to", note: "بجانب/بجوار تعني next to." },
+  { q: "The airport is ______ my house. It takes one hour by car.", opts: ["far from", "near", "next to", "between"], ans: "far from", note: "المسافة البعيدة تعني far from." },
+  { q: "______ straight ahead for three blocks.", opts: ["Go", "Going", "Goes", "To go"], ans: "Go", note: "صيغة الأمر تبدأ بالفعل في المصدر: Go." },
+  { q: "______ left at the traffic light.", opts: ["Turn", "Turning", "Turns", "Turned"], ans: "Turn", note: "فعل أمر في المصدر: Turn." },
+  { q: "______ park in front of the door!", opts: ["Don't", "Doesn't", "Isn't", "Aren't"], ans: "Don't", note: "النهي في صيغة الأمر يبدأ بـ Don't." },
+  { q: "Where ______ you live? — I live in Dammam.", opts: ["do", "does", "are", "is"], ans: "do", note: "مع you في المضارع البسيط نستخدم do." },
+  { q: "Where ______ your uncle live? — He lives near the mall.", opts: ["do", "does", "is", "are"], ans: "does", note: "مع المفرد your uncle نستخدم does." },
+  { q: "The mall is on the ______ of King Street and Park Road.", opts: ["corner", "floor", "park", "block"], ans: "corner", note: "التعبير هو on the corner of." },
+  { q: "She ______ near the subway station.", opts: ["live", "lives", "living", "is live"], ans: "lives", note: "الفاعل she يأخذ الفعل مضافاً إليه s." },
+  { q: "We ______ in a nice neighborhood.", opts: ["live", "lives", "living", "are live"], ans: "live", note: "الضمير we يأخذ الفعل في المصدر." },
+  { q: "______ up the stairs to the third floor.", opts: ["Go", "Going", "Went", "Goes"], ans: "Go", note: "تعليمات بصيغة الأمر: Go up." },
+  { q: "Excuse me, how do I get to the post office? — ______ right at the corner.", opts: ["Turn", "Turns", "Turning"], ans: "Turn", note: "إعطاء اتجاهات: Turn right." },
+  { q: "My school is very ______ my home. I walk there in five minutes.", opts: ["near", "far from", "between"], ans: "near", note: "خمس دقائق مشياً تعني قريب (near)." },
+  { q: "Correct the mistake: He live on Jeddah.", opts: ["He lives in Jeddah.", "He live in Jeddah.", "He lives on Jeddah."], ans: "He lives in Jeddah.", note: "مع he نضيف s، والمدن تأخذ in." },
+  { q: "Correct the mistake: Turns left at the bank.", opts: ["Turn left at the bank.", "Turning left at the bank.", "To turn left at the bank."], ans: "Turn left at the bank.", note: "صيغة الأمر تكون بالمصدر بدون s." }
+];
+
+function stripHtml(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const preferred = ["Google US English", "Aria", "Jenny", "Guy", "Samantha", "Ava", "Andrew"];
+  for (const name of preferred) {
+    const f = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us") && v.name.includes(name));
+    if (f) return f;
+  }
+  return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+         voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+}
+function speak(text, rate = 0.95) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(stripHtml(text));
+  u.lang = "en-US";
+  u.rate = Math.min(1.05, Math.max(0.88, rate));
+  const v = getPreferredVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+document.getElementById("rulesRoot").innerHTML = rules.map(r => `
+  <section class="rule-card ${r.cls}">
+    <h2>${r.title}</h2>
+    <p class="rule-explain">${r.explain}</p>
+    <div class="ex-list">
+      ${r.examples.map(ex => `
+        <div class="ex-row">
+          <div class="ex-en">${ex.en}</div>
+          <div class="ex-ar">${ex.ar}</div>
+          <button class="audio-btn" onclick='speak(${JSON.stringify(ex.en)}, 0.95)'>🔊</button>
+        </div>
+      `).join("")}
+    </div>
+  </section>
+`).join("");
+
+document.getElementById("practiceRoot").innerHTML = practice.map((item, i) => `
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-text"><span class="q-num">${i + 1}</span>${item.q}</div>
+      <button class="audio-btn" onclick='speak(${JSON.stringify(item.q)}, 0.95)'>🔊</button>
+    </div>
+    <div class="q-opts">${item.opts.map(o => `<span class="opt-pill">${o}</span>`).join("")}</div>
+    <button class="ans-btn" onclick="document.getElementById('ans-${i}').classList.toggle('show')">إظهار الإجابة</button>
+    <div class="ans-box" id="ans-${i}">الإجابة: <span class="en-inline">${item.ans}</span><br>${item.note}</div>
+  </div>
+`).join("");
+
+function toggleAll(show) { document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", show)); }
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = getPreferredVoice;
+</script>
+</body>
+</html>

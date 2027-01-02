@@ -10,8 +10,12 @@
   h2 { text-align: center; color: #0f4c81; margin-top: 0; margin-bottom: 5px; }
   .sub { text-align: center; color: #666; font-size: 13px; margin-bottom: 12px; }
   .count { text-align: center; color: #0f4c81; font-weight: bold; margin-bottom: 15px; font-size: 14px; }
-  .group { margin-top: 18px; background: #eef4fa; padding: 8px 12px; border-radius: 8px; font-weight: bold; color: #0f4c81; }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; gap: 10px; flex-wrap: wrap; }
+  details { margin-bottom: 10px; border: 1px solid #dbe4ee; border-radius: 10px; overflow: hidden; }
+  summary { background: #eef4fa; padding: 12px 15px; font-weight: bold; color: #0f4c81; cursor: pointer; font-size: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: #e1ecf7; }
+  .badge { background: #0f4c81; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-top: 1px solid #eee; gap: 10px; flex-wrap: wrap; }
   .name { font-weight: bold; font-size: 14px; direction: ltr; text-align: left; flex: 1; word-break: break-all; }
   .btns { display: flex; gap: 6px; }
   a, button { padding: 7px 12px; border: none; border-radius: 6px; color: #fff; font-size: 13px; cursor: pointer; text-decoration: none; }
@@ -24,7 +28,7 @@
   <h2>فهرس كل دروس English-lessons</h2>
   <div class="sub">Mrs. Kheffa El-Etriby | 01090570624</div>
   <div id="count" class="count"></div>
-  <div id="list" style="text-align:center;color:#666;">جاري تحميل كل الفولدرات والملفات...</div>
+  <div id="list" style="text-align:center;color:#666;">جاري تحميل كل الفولدرات...</div>
 </div>
 <script>
 const api = "https://api.github.com/repos/khefa79-eng/English-lessons/git/trees/main?recursive=1&t=" + Date.now();
@@ -54,18 +58,22 @@ fetch(api)
 
     list.innerHTML = "";
     Object.keys(groups).sort().forEach(g => {
-      list.innerHTML += `<div class="group">📁 ${g}</div>`;
-      groups[g].forEach(item => {
+      const itemsHtml = groups[g].map(item => {
         const url = base + item.path.split("/").map(encodeURIComponent).join("/");
         const clean = item.name.replace(/\.html$/i, "").replace(/_/g, " ");
-        list.innerHTML += `<div class="row">
+        return `<div class="row">
           <span class="name">${clean}</span>
           <span class="btns">
             <a href="${url}" target="_blank">فتح</a>
             <button onclick="copy('${url}', this)">نسخ</button>
           </span>
         </div>`;
-      });
+      }).join("");
+
+      list.innerHTML += `<details>
+        <summary><span>📁 ${g}</span><span class="badge">${groups[g].length} ملف</span></summary>
+        ${itemsHtml}
+      </details>`;
     });
   })
   .catch(() => { list.textContent = "حدث خطأ في التحميل، تأكدي من الإنترنت."; });

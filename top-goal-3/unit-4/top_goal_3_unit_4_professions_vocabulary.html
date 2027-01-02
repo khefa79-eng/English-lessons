@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Goal 3 - Unit 4: Professions | Vocabulary</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #142842;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+  }
+  .watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0.045;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-around;
+    justify-content: space-around;
+  }
+  .watermark-item {
+    transform: rotate(-30deg);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--navy);
+    white-space: nowrap;
+    padding: 36px 40px;
+    user-select: none;
+  }
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #274c77 65%, var(--teal) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 10px 28px rgba(30, 58, 95, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .unit-title-group { text-align: left; }
+  .series-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  .brand-header h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .brand-header .sub {
+    font-size: 0.92rem;
+    opacity: 0.92;
+    margin-top: 2px;
+  }
+  .teacher-badge {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: right;
+    min-width: 245px;
+  }
+  .teacher-badge .t-name { font-weight: 800; font-size: 0.98rem; color: #fff; }
+  .teacher-badge .t-title { font-size: 0.82rem; color: #fde68a; font-weight: 600; }
+  .teacher-badge .t-phone { font-size: 0.85rem; color: #e2e8f0; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .search-box {
+    flex: 1 1 220px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--teal); }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    color: var(--navy);
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .voice-btn {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .voice-btn:hover { background: #b45309; }
+
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .vocab-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--teal);
+    border-radius: 14px;
+    padding: 15px 16px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .vocab-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(30, 58, 95, 0.09);
+  }
+  .vocab-card.cat-community { border-top-color: var(--gold); }
+  .vocab-card.cat-extra { border-top-color: var(--navy); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .word-en {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--navy);
+    direction: ltr;
+    text-align: left;
+  }
+  .pos-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--teal-light);
+    color: var(--teal);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .cat-community .pos-tag { background: var(--gold-light); color: #92400e; }
+  .cat-extra .pos-tag { background: #e2e8f0; color: var(--navy); }
+  .word-ar {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--teal);
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .example-box {
+    font-size: 0.9rem;
+    color: #334155;
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--border);
+  }
+  .example-ar {
+    font-size: 0.82rem;
+    color: var(--muted);
+    direction: rtl;
+    text-align: right;
+    margin-top: 4px;
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .speak-btn {
+    flex: 1;
+    border: none;
+    background: var(--navy);
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.15s;
+  }
+  .speak-btn:hover { background: var(--navy-dark); }
+  .speak-btn.sent { background: var(--teal); }
+  .speak-btn.sent:hover { background: #0d5e58; }
+
+  .brand-footer {
+    margin-top: 32px;
+    background: var(--navy);
+    color: #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .brand-footer strong { color: #fde68a; }
+  @media print {
+    .toolbar, .card-actions { display: none; }
+    .watermark-layer { opacity: 0.06; }
+  }
+</style>
+</head>
+<body>
+<div class="watermark-layer" id="watermarkLayer"></div>
+
+<div class="page-wrap">
+  <header class="brand-header">
+    <div class="unit-title-group">
+      <span class="series-badge">Top Goal 3 &bull; Unit 4 &bull; Vocabulary</span>
+      <h1>Unit 4: Professions &mdash; Vocabulary</h1>
+      <div class="sub">Important jobs in the community &bull; Word-by-word pronunciation &amp; Arabic meanings</div>
+    </div>
+    <div class="teacher-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-title">Online English Teacher</div>
+      <div class="t-phone">&#128222; 01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" class="search-box" id="searchBox" placeholder="Search English word or Arabic meaning...">
+    <div class="filter-group" id="filterGroup">
+      <button class="filter-btn active" data-cat="all">All (30)</button>
+      <button class="filter-btn" data-cat="space">Space &amp; Tech (12)</button>
+      <button class="filter-btn" data-cat="community">Community &amp; Safety (9)</button>
+      <button class="filter-btn" data-cat="extra">Reading &amp; Word Work (9)</button>
+    </div>
+    <button class="voice-btn" id="testVoiceBtn">&#128266; Test Voice</button>
+  </div>
+
+  <div class="stats-bar">
+    <span id="countLabel">Showing 30 of 30 words</span>
+    <span>Click <strong>Word</strong> (0.92x) or <strong>Sentence</strong> (0.95x) to hear natural American English</span>
+  </div>
+
+  <div class="grid" id="vocabGrid"></div>
+
+  <footer class="brand-footer">
+    <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone / WhatsApp: <strong>01090570624</strong><br>
+    Top Goal 3 &mdash; Saudi Fast Revision Series &bull; Unit 4: Professions
+  </footer>
+</div>
+
+<script>
+const SpeechEngine = {
+  bestVoice: null,
+  init() {
+    const pick = () => {
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enUS = voices.filter(v => (v.lang || '').toLowerCase() === 'en-us');
+      const pool = enUS.length ? enUS : voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+      this.bestVoice = pool.find(v => preferred.some(p => v.name.includes(p))) || pool[0] || null;
+    };
+    pick();
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = pick;
+    }
+  },
+  clean(text) {
+    return String(text || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\//g, ' or ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  },
+  speak(text, rate = 0.92) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const cleaned = this.clean(text);
+    if (!cleaned) return;
+    const u = new SpeechSynthesisUtterance(cleaned);
+    u.lang = 'en-US';
+    u.rate = Math.min(1.05, Math.max(0.88, rate));
+    if (this.bestVoice) u.voice = this.bestVoice;
+    window.speechSynthesis.speak(u);
+  }
+};
+SpeechEngine.init();
+
+const VOCAB = [
+  // Space & Tech (12)
+  { en: "AI specialist", ar: "متخصص في الذكاء الاصطناعي", pos: "noun", cat: "space", ex: "An AI specialist designs smart computer systems.", exAr: "يصمم متخصص الذكاء الاصطناعي أنظمة كمبيوتر ذكية." },
+  { en: "artificial intelligence", ar: "الذكاء الاصطناعي", pos: "noun", cat: "space", ex: "The new city will use artificial intelligence.", exAr: "ستستخدم المدينة الجديدة الذكاء الاصطناعي." },
+  { en: "astronaut", ar: "رائد فضاء", pos: "noun", cat: "space", ex: "Amal's mom is an astronaut who travels in space.", exAr: "والدة أمل رائدة فضاء تسافر في الفضاء." },
+  { en: "cybersecurity analyst", ar: "محلل الأمن السيبراني", pos: "noun", cat: "space", ex: "A cybersecurity analyst protects businesses from cyberattacks.", exAr: "يحمي محلل الأمن السيبراني الشركات من الهجمات الإلكترونية." },
+  { en: "design", ar: "يصمم / تصميم", pos: "verb", cat: "space", ex: "They need to design a new city on another planet.", exAr: "يحتاجون إلى تصميم مدينة جديدة على كوكب آخر." },
+  { en: "Earth", ar: "كوكب الأرض", pos: "noun", cat: "space", ex: "Astronauts help us understand planet Earth and space.", exAr: "يساعدنا رواد الفضاء على فهم كوكب الأرض والفضاء." },
+  { en: "planet", ar: "كوكب", pos: "noun", cat: "space", ex: "The rocket traveled to a new planet far away.", exAr: "سافر الصاروخ إلى كوكب جديد بعيد." },
+  { en: "robotics engineer", ar: "مهندس روبوتات", pos: "noun", cat: "space", ex: "The robotics engineer tested the software while the robot was working.", exAr: "اختبر مهندس الروبوتات البرنامج بينما كان الروبوت يعمل." },
+  { en: "rocket", ar: "صاروخ فضاء", pos: "noun", cat: "space", ex: "They were traveling by rocket into space.", exAr: "كانوا يسافرون بالصاروخ إلى الفضاء." },
+  { en: "satellite", ar: "قمر صناعي", pos: "noun", cat: "space", ex: "They sent the video message back to Earth by satellite.", exAr: "أرسلوا رسالة الفيديو إلى الأرض عبر القمر الصناعي." },
+  { en: "space", ar: "الفضاء", pos: "noun", cat: "space", ex: "Scientists went into space to build a new city.", exAr: "ذهب العلماء إلى الفضاء لبناء مدينة جديدة." },
+  { en: "video message", ar: "رسالة فيديو", pos: "noun", cat: "space", ex: "We recorded a video message for the astronauts.", exAr: "سجلنا رسالة فيديو لرواد الفضاء." },
+
+  // Community & Safety (9)
+  { en: "ambulance", ar: "سيارة إسعاف", pos: "noun", cat: "community", ex: "The ambulance arrived quickly to help the people.", exAr: "وصلت سيارة الإسعاف بسرعة لمساعدة الناس." },
+  { en: "business", ar: "شركة / عمل تجاري", pos: "noun", cat: "community", ex: "The fire was near a local business on the street.", exAr: "كان الحريق بالقرب من متجر محلي في الشارع." },
+  { en: "fire", ar: "حريق / نار", pos: "noun", cat: "community", ex: "There was a fire next to the tall building.", exAr: "كان هناك حريق بجانب المبنى العالي." },
+  { en: "firefighter", ar: "رجل إطفاء", pos: "noun", cat: "community", ex: "The firefighter who was in the tree didn't find the rabbit.", exAr: "رجل الإطفاء الذي كان على الشجرة لم يجد الأرنب." },
+  { en: "fire station", ar: "محطة إطفاء", pos: "noun", cat: "community", ex: "The fire truck left the fire station very fast.", exAr: "غادرت سيارة الإطفاء محطة الإطفاء بسرعة كبيرة." },
+  { en: "fire truck", ar: "سيارة إطفاء", pos: "noun", cat: "community", ex: "The fire truck which was parked outside didn't move.", exAr: "سيارة الإطفاء التي كانت متوقفة في الخارج لم تتحرك." },
+  { en: "missing", ar: "مفقود", pos: "adj", cat: "community", ex: "The rabbit that was missing was hiding under a car.", exAr: "الأرنب المفقود كان مختبئاً تحت سيارة." },
+  { en: "police officer", ar: "ضابط شرطة", pos: "noun", cat: "community", ex: "The police officer that found the rabbit was friendly.", exAr: "ضابط الشرطة الذي وجد الأرنب كان ودوداً." },
+  { en: "police station", ar: "مركز شرطة", pos: "noun", cat: "community", ex: "The police officer works at the police station.", exAr: "يعمل ضابط الشرطة في مركز الشرطة." },
+
+  // Reading & Word Work (9)
+  { en: "worried", ar: "قلق", pos: "adj", cat: "extra", ex: "My mom looked worried when she saw the strange message.", exAr: "بدت أمي قلقة عندما رأت الرسالة الغريبة." },
+  { en: "password", ar: "كلمة مرور", pos: "noun", cat: "extra", ex: "The password that I use for my email must be strong.", exAr: "يجب أن تكون كلمة المرور التي أستخدمها لبريدي الإلكتروني قوية." },
+  { en: "website", ar: "موقع إلكتروني", pos: "noun", cat: "extra", ex: "Never type personal information on a strange website.", exAr: "لا تكتب أبداً معلومات شخصية على موقع إلكتروني غريب." },
+  { en: "cyberattack", ar: "هجوم إلكتروني", pos: "noun", cat: "extra", ex: "A cyberattack happens inside a digital environment.", exAr: "يحدث الهجوم الإلكتروني داخل بيئة رقمية." },
+  { en: "phishing", ar: "التصيد الإلكتروني", pos: "noun", cat: "extra", ex: "Phishing is when an attacker tricks people online.", exAr: "التصيد الإلكتروني هو عندما يخدع المهاجم الناس عبر الإنترنت." },
+  { en: "hacked", ar: "تم اختراقه", pos: "adj/verb", cat: "extra", ex: "Her email account was hacked because the password was easy.", exAr: "تم اختراق حساب بريدها الإلكتروني لأن كلمة المرور كانت سهلة." },
+  { en: "ratio", ar: "نسبة (رياضية)", pos: "noun", cat: "extra", ex: "The ratio of applicants from the 1990s to today is 4:3.", exAr: "نسبة المتقدمين من التسعينيات إلى اليوم هي ٤:٣." },
+  { en: "airplane", ar: "طائرة", pos: "noun", cat: "extra", ex: "Airplane is a closed compound noun.", exAr: "كلمة airplane هي اسم مركب متصل." },
+  { en: "cell phone", ar: "هاتف محمول", pos: "noun", cat: "extra", ex: "A video message arrived on my cell phone.", exAr: "وصلت رسالة فيديو على هاتفي المحمول." }
+];
+
+let activeCat = 'all';
+const grid = document.getElementById('vocabGrid');
+const searchBox = document.getElementById('searchBox');
+const countLabel = document.getElementById('countLabel');
+
+function render() {
+  const q = searchBox.value.trim().toLowerCase();
+  const filtered = VOCAB.filter(item => {
+    const catOk = activeCat === 'all' || item.cat === activeCat;
+    const qOk = !q || item.en.toLowerCase().includes(q) || item.ar.includes(q) || item.ex.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  countLabel.textContent = `Showing ${filtered.length} of ${VOCAB.length} words`;
+  grid.innerHTML = filtered.map((item, idx) => `
+    <div class="vocab-card cat-${item.cat}">
+      <div>
+        <div class="card-top">
+          <div class="word-en">${item.en}</div>
+          <span class="pos-tag">${item.pos}</span>
+        </div>
+        <div class="word-ar">${item.ar}</div>
+        <div class="example-box">
+          ${item.ex}
+          <div class="example-ar">${item.exAr}</div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="speak-btn" onclick="speakWord(${VOCAB.indexOf(item)})">&#128266; Word</button>
+        <button class="speak-btn sent" onclick="speakSent(${VOCAB.indexOf(item)})">&#128266; Sentence</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.speakWord = i => SpeechEngine.speak(VOCAB[i].en, 0.92);
+window.speakSent = i => SpeechEngine.speak(VOCAB[i].ex, 0.95);
+
+document.getElementById('filterGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat;
+  render();
+});
+
+searchBox.addEventListener('input', render);
+document.getElementById('testVoiceBtn').addEventListener('click', () => {
+  SpeechEngine.speak("Welcome to Unit 4: Professions with Mrs. Kheffa El-Etriby.", 0.95);
+});
+
+// Watermark
+const wm = document.getElementById('watermarkLayer');
+for (let i = 0; i < 24; i++) {
+  const el = document.createElement('div');
+  el.className = 'watermark-item';
+  el.textContent = 'Mrs. Kheffa El-Etriby • 01090570624';
+  wm.appendChild(el);
+}
+
+render();
+</script>
+</body>
+</html>

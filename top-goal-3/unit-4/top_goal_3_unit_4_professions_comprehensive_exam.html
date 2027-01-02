@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Goal 3 - Unit 4: Professions | Comprehensive Exam</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; position: relative;
+  }
+  .watermark-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    opacity: 0.045; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around;
+  }
+  .watermark-item {
+    transform: rotate(-30deg); font-size: 1.05rem; font-weight: 800;
+    color: var(--navy); white-space: nowrap; padding: 36px 40px; user-select: none;
+  }
+  .page-wrap { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 18px 16px 48px; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #274c77 65%, var(--teal) 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 10px 28px rgba(30,58,95,0.2);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px;
+  }
+  .series-badge {
+    display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem;
+    font-weight: 700; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .brand-header h1 { font-size: 1.55rem; font-weight: 800; }
+  .brand-header .sub { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
+  .teacher-badge {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px; padding: 10px 16px; text-align: right; min-width: 245px;
+  }
+  .teacher-badge .t-name { font-weight: 800; font-size: 0.98rem; }
+  .teacher-badge .t-title { font-size: 0.82rem; color: #fde68a; font-weight: 600; }
+  .teacher-badge .t-phone { font-size: 0.85rem; color: #e2e8f0; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .toolbar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .ctrl-btn {
+    border: none; padding: 8px 14px; border-radius: 9px; font-weight: 700;
+    font-size: 0.86rem; cursor: pointer; color: #fff; background: var(--navy);
+  }
+  .ctrl-btn.gold { background: var(--gold); }
+  .ctrl-btn.teal { background: var(--teal); }
+
+  .sec-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .sec-title {
+    font-size: 1.22rem; font-weight: 800; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    border-bottom: 2px solid var(--teal-light); padding-bottom: 9px; margin-bottom: 14px;
+  }
+  .sec-ar { font-size: 0.98rem; color: var(--teal); direction: rtl; }
+
+  .q-item {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 11px;
+    padding: 13px 15px; margin-bottom: 11px;
+  }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; font-size: 0.97rem; color: #0f172a; margin-bottom: 5px; }
+  .q-choices { direction: ltr; text-align: left; font-size: 0.92rem; color: #334155; margin: 4px 0 8px 20px; }
+  .q-num {
+    display: inline-block; background: var(--navy); color: #fff; font-size: 0.76rem;
+    padding: 2px 8px; border-radius: 999px; margin-right: 6px;
+  }
+  .reveal-btn {
+    background: var(--teal); color: #fff; border: none; padding: 5px 12px;
+    border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .ans-box {
+    display: none; margin-top: 8px; background: #ecfdf5; border: 1px solid #86efac;
+    border-radius: 8px; padding: 9px 12px;
+  }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; text-align: left; font-weight: 800; color: #166534; font-size: 0.94rem; }
+  .ans-ar { direction: rtl; text-align: right; color: #14532d; font-size: 0.87rem; margin-top: 2px; }
+
+  .data-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.92rem;
+  }
+  .data-table th, .data-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  .data-table th { background: var(--navy); color: #fff; }
+
+  .brand-footer {
+    margin-top: 28px; background: var(--navy); color: #e2e8f0; border-radius: 14px;
+    padding: 16px 20px; text-align: center; font-size: 0.88rem;
+  }
+  .brand-footer strong { color: #fde68a; }
+  @media print {
+    .toolbar, .reveal-btn { display: none; }
+    .ans-box { display: none !important; }
+    .sec-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="watermark-layer" id="watermarkLayer"></div>
+
+<div class="page-wrap">
+  <header class="brand-header">
+    <div>
+      <span class="series-badge">Top Goal 3 &bull; Unit 4 &bull; Comprehensive Exam</span>
+      <h1>Unit 4: Professions &mdash; Unit Exam (36 Questions)</h1>
+      <div class="sub">Vocabulary &bull; Grammar &bull; Reading &bull; Compound Nouns &amp; Math Data</div>
+    </div>
+    <div class="teacher-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-title">Online English Teacher</div>
+      <div class="t-phone">&#128222; 01090570624</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <span style="font-size:0.9rem;color:var(--muted);font-weight:700;">Total: 36 Questions covering all of Unit 4</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="ctrl-btn" onclick="toggleAll(true)">Show All Answers</button>
+      <button class="ctrl-btn gold" onclick="toggleAll(false)">Hide All Answers</button>
+      <button class="ctrl-btn teal" onclick="window.print()">&#128424; Print Exam</button>
+    </div>
+  </div>
+
+  <div id="examContainer"></div>
+
+  <footer class="brand-footer">
+    <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone / WhatsApp: <strong>01090570624</strong><br>
+    Top Goal 3 &mdash; Saudi Fast Revision Series &bull; Unit 4: Professions
+  </footer>
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    title: "Part 1: Vocabulary & Spelling",
+    ar: "القسم الأول: المفردات والإملاء",
+    items: [
+      { q: "An ______ travels into space in a rocket.", c: "a) astronaut  b) firefighter  c) police officer", a: "a) astronaut", ar: "رائد الفضاء يسافر إلى الفضاء." },
+      { q: "A ______ protects businesses from cyberattacks online.", c: "a) robotics engineer  b) cybersecurity analyst  c) AI specialist", a: "b) cybersecurity analyst", ar: "محلل الأمن السيبراني يحمي الشركات من الهجمات الإلكترونية." },
+      { q: "They sent the video message back to Earth by ______.", c: "a) ambulance  b) satellite  c) fire truck", a: "b) satellite", ar: "أرسلوا رسالة الفيديو عبر القمر الصناعي." },
+      { q: "The rabbit that was ______ was found under a car.", c: "a) missing  b) worried  c) safe", a: "a) missing", ar: "الأرنب المفقود." },
+      { q: "The new city will use ______, and robots will do a lot of the work.", c: "a) fire station  b) artificial intelligence  c) planet", a: "b) artificial intelligence", ar: "الذكاء الاصطناعي." },
+      { q: "A ______ designs and tests robots.", c: "a) robotics engineer  b) police officer  c) doctor", a: "a) robotics engineer", ar: "مهندس الروبوتات يصمم الروبوتات ويختبرها." },
+      { q: "An ______ carries sick or hurt people to the hospital.", c: "a) fire truck  b) ambulance  c) rocket", a: "b) ambulance", ar: "سيارة الإسعاف تنقل المرضى والمصابين." },
+      { q: "The ______ parked outside the fire station is red.", c: "a) fire truck  b) satellite  c) website", a: "a) fire truck", ar: "سيارة الإطفاء." },
+      { q: "Write the missing letters: d _ s _ g n (to plan something new)", a: "design", ar: "يصمم." },
+      { q: "Write the missing letters: p _ s s w _ r d (secret word for an account)", a: "password", ar: "كلمة مرور." }
+    ]
+  },
+  {
+    title: "Part 2: Grammar (Past Progressive / Simple Past & Relative Clauses)",
+    ar: "القسم الثاني: القواعد",
+    items: [
+      { q: "They were traveling by rocket ______ we recorded a video message.", c: "a) when  b) while  c) who", a: "a) when", ar: "تأتي when قبل الحدث القصير (الماضي البسيط)." },
+      { q: "We sent our message ______ they were designing the new city.", c: "a) which  b) while  c) that", a: "b) while", ar: "تأتي while قبل الحدث الطويل (الماضي المستمر)." },
+      { q: "While I ______ breakfast, a video message arrived on my phone.", c: "a) ate  b) was eating  c) eat", a: "b) was eating", ar: "بعد while نستخدم ماضٍ مستمر." },
+      { q: "When the team ______ on the new planet, children sent messages.", c: "a) was arriving  b) arrived  c) arrives", a: "b) arrived", ar: "الوصول حدث قصير في الماضي البسيط." },
+      { q: "The firefighter ______ was in the tree didn't find the rabbit.", c: "a) who  b) which  c) while", a: "a) who", ar: "رجل الإطفاء عاقل فنستخدم who." },
+      { q: "The fire truck ______ was parked outside didn't move.", c: "a) who  b) which  c) when", a: "b) which", ar: "سيارة الإطفاء غير عاقل فنستخدم which." },
+      { q: "The police officer ______ found the rabbit was friendly.", c: "a) that  b) which  c) while", a: "a) that", ar: "يمكن استخدام that أو who مع الأشخاص." },
+      { q: "Complete: She ______ (take) photos when the cell phone rang.", a: "was taking", ar: "حدث طويل مستمر قطع برنين الهاتف." },
+      { q: "Complete: The robotics engineer tested the software while the robot ______ (work).", a: "was working", ar: "ماضٍ مستمر بعد while." },
+      { q: "Correct the mistake: The website who asked for my password was fake.", a: "The website which / that asked for my password was fake.", ar: "نستخدم which أو that مع الأشياء." }
+    ]
+  },
+  {
+    title: "Part 3: Reading Comprehension",
+    ar: "القسم الثالث: الفهم والاستيعاب",
+    items: [
+      { q: "In 'An Unusual Message', what did Rana receive?", c: "a) a phone call  b) a video message  c) a letter", a: "b) a video message", ar: "تلقت رنا رسالة فيديو." },
+      { q: "How did Rana feel at first when she thought the message was from her cousin?", c: "a) excited  b) disappointed  c) bored", a: "a) excited", ar: "كانت متحمسة لسماع أخبار قريبتها." },
+      { q: "What did Rana's mom tell her NOT to do?", a: "Not to click on any links in the message (and to delete it).", ar: "نصحتها ألا تضغط على أي روابط وأن تحذف الرسالة." },
+      { q: "Why did Rana's cousin get hacked?", a: "Because the password for her email was very easy to guess.", ar: "لأن كلمة المرور الخاصة ببريدها الإلكتروني كانت سهلة التخمين." },
+      { q: "True or False: Rana and her cousin changed their passwords at the end.", a: "True", ar: "صحيح." },
+      { q: "In 'A Special Visitor at School', what is Sahar's mom's job?", a: "She is a doctor.", ar: "والدة سحر طبيبة." },
+      { q: "What is Amal's mom's job?", a: "She is an astronaut.", ar: "والدة أمل رائدة فضاء." },
+      { q: "Why did Noura say her dad's job is important?", a: "He makes sure digital communication is secure and safe so people don't steal information online.", ar: "يضمن أمان التواصل الرقمي حتى لا تُسرق المعلومات." },
+      { q: "True or False: The teacher said doctors are more important than astronauts.", a: "False (She said ALL professions are important and valuable.)", ar: "خطأ؛ قالت إن كل المهن مهمة وذات قيمة." },
+      { q: "What is the main message of 'A Special Visitor at School'?", a: "All professions help the community in different ways and deserve respect.", ar: "جميع المهن تساعد المجتمع وتستحق التقدير." }
+    ]
+  },
+  {
+    title: "Part 4: Word Work (Compound Nouns) & Math Ratios",
+    ar: "القسم الرابع: الأسماء المركبة وبيانات الرياضيات",
+    extraHtml: `<table class="data-table">
+      <tr><th>Profession</th><th>1990s Applicants</th><th>Today Applicants</th><th>Ratio (1990s:Today)</th></tr>
+      <tr><td>Firefighter</td><td>4,000</td><td>3,000</td><td>4:3</td></tr>
+      <tr><td>Police Officer</td><td>5,000</td><td>4,000</td><td>5:4</td></tr>
+      <tr><td>Robotics Engineer</td><td>1,000</td><td>6,000</td><td>1:6</td></tr>
+      <tr><td>Astronaut</td><td>4,000</td><td>7,000</td><td>4:7</td></tr>
+    </table>`,
+    items: [
+      { q: "Which word is a CLOSED compound noun (written as one word)?", c: "a) video message  b) police station  c) website", a: "c) website", ar: "website كلمة واحدة متصلة." },
+      { q: "Match to make a compound noun: fire + ______ = a red emergency vehicle.", a: "truck (fire truck)", ar: "سيارة إطفاء." },
+      { q: "Match to make a compound noun: air + ______ = something that flies in the sky.", a: "plane (airplane)", ar: "طائرة." },
+      { q: "Based on the table, which two professions were MORE popular in the 1990s?", a: "Firefighter and Police Officer.", ar: "رجل الإطفاء وضابط الشرطة." },
+      { q: "Based on the table, which profession has the biggest difference in popularity?", a: "Robotics Engineer (from 1,000 to 6,000 — ratio 1:6).", ar: "مهندس الروبوتات." },
+      { q: "What is the ratio of Astronaut applicants in the 1990s to today?", a: "4:7 (4,000 to 7,000)", ar: "٤:٧." }
+    ]
+  }
+];
+
+let globalQ = 0;
+document.getElementById('examContainer').innerHTML = SECTIONS.map(sec => {
+  const qsHtml = sec.items.map(item => {
+    globalQ++;
+    const id = 'eq-' + globalQ;
+    return `
+      <div class="q-item">
+        <div class="q-en"><span class="q-num">Q${globalQ}</span> ${item.q}</div>
+        ${item.c ? `<div class="q-choices">${item.c}</div>` : ''}
+        <button class="reveal-btn" onclick="document.getElementById('${id}').classList.toggle('show')">إظهار الإجابة / Show Answer</button>
+        <div class="ans-box" id="${id}">
+          <div class="ans-en">&#9989; ${item.a}</div>
+          <div class="ans-ar">${item.ar}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  return `<section class="sec-card">
+    <div class="sec-title"><span>${sec.title}</span><span class="sec-ar">${sec.ar}</span></div>
+    ${sec.extraHtml || ''}
+    ${qsHtml}
+  </section>`;
+}).join('');
+
+window.toggleAll = show => {
+  document.querySelectorAll('.ans-box').forEach(el => el.classList.toggle('show', show));
+};
+
+const wm = document.getElementById('watermarkLayer');
+for (let i = 0; i < 24; i++) {
+  const el = document.createElement('div');
+  el.className = 'watermark-item';
+  el.textContent = 'Mrs. Kheffa El-Etriby • 01090570624';
+  wm.appendChild(el);
+}
+</script>
+</body>
+</html>

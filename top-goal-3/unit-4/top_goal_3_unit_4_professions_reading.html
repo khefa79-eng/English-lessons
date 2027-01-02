@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Goal 3 - Unit 4: Professions | Reading</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.75; position: relative;
+  }
+  .watermark-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    opacity: 0.045; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around;
+  }
+  .watermark-item {
+    transform: rotate(-30deg); font-size: 1.05rem; font-weight: 800;
+    color: var(--navy); white-space: nowrap; padding: 36px 40px; user-select: none;
+  }
+  .page-wrap { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 18px 16px 48px; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #274c77 65%, var(--teal) 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 10px 28px rgba(30,58,95,0.2);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px;
+  }
+  .series-badge {
+    display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem;
+    font-weight: 700; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .brand-header h1 { font-size: 1.55rem; font-weight: 800; }
+  .brand-header .sub { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
+  .teacher-badge {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px; padding: 10px 16px; text-align: right; min-width: 245px;
+  }
+  .teacher-badge .t-name { font-weight: 800; font-size: 0.98rem; }
+  .teacher-badge .t-title { font-size: 0.82rem; color: #fde68a; font-weight: 600; }
+  .teacher-badge .t-phone { font-size: 0.85rem; color: #e2e8f0; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn {
+    border: 1.5px solid var(--border); background: #fff; color: var(--navy);
+    padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .audio-bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .audio-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .a-btn {
+    border: none; padding: 8px 14px; border-radius: 9px; font-weight: 700;
+    font-size: 0.86rem; cursor: pointer; color: #fff; background: var(--teal);
+  }
+  .a-btn.navy { background: var(--navy); }
+  .a-btn.gold { background: var(--gold); }
+  .a-btn.red { background: #dc2626; }
+
+  .dict-banner {
+    background: linear-gradient(90deg, var(--teal-light), #fffbeb);
+    border: 1.5px solid var(--teal); border-radius: 12px;
+    padding: 10px 16px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    min-height: 48px;
+  }
+  .dict-word { font-size: 1.05rem; font-weight: 800; color: var(--navy); direction: ltr; }
+  .dict-meaning { font-size: 1.05rem; font-weight: 800; color: var(--teal); direction: rtl; }
+
+  .passage-card {
+    background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--gold);
+    border-radius: 16px; padding: 22px 24px; margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  }
+  .passage-card h2 { color: var(--navy); font-size: 1.35rem; margin-bottom: 12px; direction: ltr; text-align: left; }
+  .story-p { direction: ltr; text-align: left; font-size: 1.06rem; margin-bottom: 14px; color: #1e293b; }
+  .sent-span {
+    padding: 2px 3px; border-radius: 5px; transition: background 0.2s;
+  }
+  .sent-span.active-sent { background: #fef08a; box-shadow: 0 0 0 2px #fde047; }
+  .word-click {
+    cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background 0.15s;
+  }
+  .word-click:hover { background: #dbeafe; color: var(--navy); }
+
+  .questions-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .questions-card h3 {
+    color: var(--navy); font-size: 1.2rem; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    border-bottom: 2px solid var(--teal-light); padding-bottom: 8px;
+  }
+  .q-item {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 11px;
+    padding: 13px 15px; margin-bottom: 11px;
+  }
+  .q-en { direction: ltr; text-align: left; font-weight: 700; font-size: 0.97rem; color: #0f172a; margin-bottom: 6px; }
+  .q-num {
+    display: inline-block; background: var(--navy); color: #fff; font-size: 0.78rem;
+    padding: 2px 8px; border-radius: 999px; margin-right: 6px;
+  }
+  .reveal-btn {
+    background: var(--teal); color: #fff; border: none; padding: 6px 12px;
+    border-radius: 8px; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+  }
+  .ans-box {
+    display: none; margin-top: 8px; background: #ecfdf5; border: 1px solid #86efac;
+    border-radius: 8px; padding: 9px 12px;
+  }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; text-align: left; font-weight: 800; color: #166534; font-size: 0.94rem; }
+  .ans-ar { direction: rtl; text-align: right; color: #14532d; font-size: 0.88rem; margin-top: 2px; }
+
+  .brand-footer {
+    margin-top: 28px; background: var(--navy); color: #e2e8f0; border-radius: 14px;
+    padding: 16px 20px; text-align: center; font-size: 0.88rem;
+  }
+  .brand-footer strong { color: #fde68a; }
+</style>
+</head>
+<body>
+<div class="watermark-layer" id="watermarkLayer"></div>
+
+<div class="page-wrap">
+  <header class="brand-header">
+    <div>
+      <span class="series-badge">Top Goal 3 &bull; Unit 4 &bull; Reading</span>
+      <h1>Unit 4: Professions &mdash; Interactive Reading</h1>
+      <div class="sub">Click any word for pronunciation &amp; Arabic meaning &bull; Play sentence-by-sentence</div>
+    </div>
+    <div class="teacher-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-title">Online English Teacher</div>
+      <div class="t-phone">&#128222; 01090570624</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab0" onclick="switchPassage(0)">An Unusual Message (p. 54)</button>
+    <button class="tab-btn" id="tab1" onclick="switchPassage(1)">A Special Visitor at School (p. 50)</button>
+  </div>
+
+  <div class="audio-bar">
+    <div class="audio-controls">
+      <button class="a-btn" onclick="playAll()">&#9654; Play Passage</button>
+      <button class="a-btn gold" onclick="pauseSpeech()">&#10074;&#10074; Pause</button>
+      <button class="a-btn navy" onclick="resumeSpeech()">&#9654; Resume</button>
+      <button class="a-btn red" onclick="stopSpeech()">&#9632; Stop</button>
+    </div>
+    <span id="statusText" style="font-size:0.86rem;color:var(--muted);font-weight:700;">Ready &mdash; click any word or Play Passage</span>
+  </div>
+
+  <div class="dict-banner">
+    <span class="dict-word" id="dictWord">Click any word in the text...</span>
+    <span class="dict-meaning" id="dictMeaning">اضغط على أي كلمة للاستماع والترجمة</span>
+  </div>
+
+  <article class="passage-card" id="passageCard"></article>
+
+  <section class="questions-card">
+    <h3>
+      <span>Comprehension Questions (10)</span>
+      <span style="font-size:0.95rem;color:var(--teal);direction:rtl;">أسئلة الفهم والاستيعاب</span>
+    </h3>
+    <div id="questionsList"></div>
+  </section>
+
+  <footer class="brand-footer">
+    <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone / WhatsApp: <strong>01090570624</strong><br>
+    Top Goal 3 &mdash; Saudi Fast Revision Series &bull; Unit 4: Professions
+  </footer>
+</div>
+
+<script>
+const SpeechEngine = {
+  bestVoice: null,
+  init() {
+    const pick = () => {
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enUS = voices.filter(v => (v.lang || '').toLowerCase() === 'en-us');
+      const pool = enUS.length ? enUS : voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+      this.bestVoice = pool.find(v => preferred.some(p => v.name.includes(p))) || pool[0] || null;
+    };
+    pick();
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = pick;
+    }
+  },
+  clean(text) {
+    return String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+};
+SpeechEngine.init();
+
+const DICT = {
+  "one": "واحد", "day": "يوم", "i": "أنا", "was": "كان/كنت", "eating": "أتناول", "breakfast": "الفطور",
+  "when": "عندما", "a": "ـ", "video": "فيديو", "message": "رسالة", "arrived": "وصلت", "on": "على",
+  "my": "الخاص بي", "cell": "محمول", "phone": "هاتف", "thought": "اعتقدت", "the": "الـ", "from": "من",
+  "cousin": "ابنة عم/خال", "who": "الذي/التي", "lives": "تعيش", "in": "في", "another": "آخر", "country": "دولة",
+  "wow": "يا للروعة", "it": "إنه", "is": "يكون", "going": "سوف", "to": "إلى/أن", "be": "يكون", "great": "رائع",
+  "hear": "أسمع", "news": "أخبار", "while": "بينما", "watching": "أشاهد", "seemed": "بدت", "strange": "غريبة",
+  "name": "اسم", "spelled": "مكتوب/مهجأ", "wrong": "خطأ", "and": "و", "asked": "طلبت", "me": "مني",
+  "visit": "أزور", "new": "جديد", "website": "موقع إلكتروني", "type": "أكتب", "lots": "الكثير", "of": "من",
+  "personal": "شخصية", "information": "معلومات", "closed": "أغلقت", "told": "أخبرت", "mom": "أمي", "about": "عن",
+  "cybersecurity": "الأمن السيبراني", "analyst": "محللة", "protects": "تحمي", "businesses": "الشركات",
+  "cyberattacks": "الهجمات الإلكترونية", "looked": "بدت", "worried": "قلقة", "she": "هي", "delete": "أحذف",
+  "not": "لا", "click": "أضغط", "any": "أي", "links": "روابط", "said": "قالت", "that": "أن/التي", "might": "قد",
+  "phishing": "التصيد الإلكتروني", "attack": "هجوم", "attacker": "مهاجم", "tricks": "يخدع", "people": "الناس",
+  "into": "على", "giving": "إعطاء", "away": "بعيداً", "which": "التي", "like": "مثل", "actually": "في الحقيقة",
+  "stranger": "غريب", "person": "شخص", "sent": "أرسل", "try": "يحاول", "steal": "يسرق", "identity": "هوية",
+  "glad": "سعيدة", "didn't": "لم", "next": "التالي", "confused": "مرتبكة", "wasn't": "لم تكن",
+  "email": "بريد إلكتروني", "account": "حساب", "must": "لا بد", "have": "قد", "been": "تم", "hacked": "اختراقه",
+  "password": "كلمة مرور", "use": "أستخدم", "for": "لـ", "very": "جداً", "easy": "سهلة", "guess": "تخمين",
+  "need": "أحتاج", "change": "تغيير", "changed": "غيّرت", "her": "الخاص بها", "all": "كل", "other": "أخرى",
+  "apps": "تطبيقات", "want": "تريد", "get": "أن", "again": "مرة أخرى", "decided": "قررت", "update": "أحدّث",
+  "passwords": "كلمات المرور", "too": "أيضاً", "future": "المستقبل", "professions": "المهن", "school": "مدرسة",
+  "children": "الأطفال", "invited": "دعوا", "their": "الخاص بهم", "parents": "آباءهم", "class": "الصف",
+  "jobs": "وظائف", "how": "كيف", "they": "هم", "help": "يساعدون", "community": "المجتمع", "kids": "الأطفال",
+  "could": "يمكنهم", "older": "أكبر", "telling": "تخبر", "importance": "أهمية", "doctors": "الأطباء",
+  "heard": "سمعوا", "heavy": "ثقيلة", "footsteps": "خطوات", "outside": "خارج", "room": "الغرفة", "excited": "متحمسة",
+  "everyone": "الجميع", "watched": "شاهد", "tall": "طويل", "figure": "شخصية", "walk": "تمشي", "dressed": "مرتدية",
+  "white": "أبيض", "big": "كبيرة", "helmet": "خوذة", "head": "رأسها", "box": "صندوق", "back": "ظهرها",
+  "amazed": "مندهش", "awesome": "رائع", "astronaut": "رائدة فضاء", "travels": "تسافر", "space": "الفضاء",
+  "speaking": "تتحدث", "unhappy": "غير سعيدة", "more": "أكثر", "important": "أهمية", "than": "من",
+  "helps": "تساعد", "sick": "مرضى", "teacher": "المعلمة", "answered": "أجابت", "even": "حتى", "if": "لو",
+  "see": "نرى", "them": "هم", "often": "كثيراً", "right": "صحيح", "dad": "أبي", "makes": "يجعل", "everything": "كل شيء",
+  "clean": "نظيف", "without": "بدونه", "him": "هو", "digital": "رقمي", "communication": "التواصل", "secure": "آمن",
+  "safe": "سالم", "online": "عبر الإنترنت", "understand": "نفهم", "planet": "كوكب", "earth": "الأرض",
+  "exactly": "بالضبط", "different": "مختلفة", "ways": "طرق", "valuable": "ذات قيمة"
+};
+
+const PASSAGES = [
+  {
+    title: "An Unusual Message",
+    paragraphs: [
+      [
+        "One day, I was eating breakfast when a video message arrived on my cell phone.",
+        "I thought the message was from my cousin who lives in another country.",
+        "\"Wow,\" I thought. \"It's going to be great to hear my cousin's news!\""
+      ],
+      [
+        "While I was watching the video message, I thought it seemed strange.",
+        "My name was spelled wrong and the message asked me to visit a new website and type in lots of personal information.",
+        "I closed the message and told my mom about it.",
+        "My mom is a cybersecurity analyst who protects businesses from cyberattacks."
+      ],
+      [
+        "My mom looked worried.",
+        "She told me to delete the message and not to click on any of the links.",
+        "She said that it might be a phishing attack.",
+        "Phishing is when an attacker tricks people into giving away information.",
+        "The message which looked like it was from my cousin might actually be from a stranger!",
+        "And the person who sent the message might try to steal my identity!"
+      ],
+      [
+        "I was glad that I didn't click on the link in the message.",
+        "The next day, I told my cousin about the message. My cousin was confused.",
+        "\"That message wasn't from me, Rana!\" she said. \"My email account must have been hacked. The password that I use for my email is very easy to guess. I need to change it!\""
+      ],
+      [
+        "My cousin changed her password for her email account and for all her other apps.",
+        "She didn't want to get hacked again. I decided to update my passwords, too!"
+      ]
+    ]
+  },
+  {
+    title: "A Special Visitor at School",
+    paragraphs: [
+      [
+        "It was Future Professions Day at school, and all the children invited their parents to visit.",
+        "They told the class about their jobs, how they help the community, and how the kids could have professions just like them when they are older.",
+        "Sahar's mom was telling the class about the importance of doctors in the community when they heard heavy footsteps outside the room.",
+        "Amal was very excited. Everyone watched a tall figure walk into the room.",
+        "She was dressed all in white with a big helmet on her head and a box on her back. Everyone was amazed."
+      ],
+      [
+        "\"Wow!\" said Rafa. \"That's awesome! Who is that?\"",
+        "\"That's my mom. She's an astronaut,\" said Amal. \"She travels in space!\""
+      ],
+      [
+        "While Amal's mom was speaking to the class about her job, Sahar looked unhappy.",
+        "\"Doctors are more important than astronauts,\" she said. \"My mom helps people when they're sick. When do astronauts help us?\""
+      ],
+      [
+        "The teacher heard this and answered. \"All professions are very important, Sahar. Even if we don't see them often.\"",
+        "\"That's right!\" said Nouf. \"My dad makes everything clean. Without him, we might get sick!\"",
+        "\"And my dad makes sure all our digital communication is secure and safe,\" said Noura, \"so other people don't steal our information online!\"",
+        "\"Yes,\" answered Amal, \"and astronauts help us understand planet Earth and space!\"",
+        "\"Exactly,\" said their teacher. \"All professions help us in different ways, and they are all valuable.\""
+      ]
+    ]
+  }
+];
+
+let currentIdx = 0;
+let flatSents = [];
+let playCursor = 0;
+let isPlayingAll = false;
+
+function wrapWords(sentence) {
+  return sentence.split(/(\s+)/).map(tok => {
+    if (!tok.trim()) return tok;
+    const cleanW = tok.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '');
+    if (!cleanW) return tok;
+    return `<span class="word-click" onclick="onWordClick(event, '${cleanW.replace(/'/g, "\\'")}')">${tok}</span>`;
+  }).join('');
+}
+
+window.onWordClick = (ev, w) => {
+  ev.stopPropagation();
+  const key = w.toLowerCase();
+  const ar = DICT[key] || DICT[key.replace(/s$|ed$|ing$/, '')] || 'كلمة من النص';
+  document.getElementById('dictWord').textContent = w;
+  document.getElementById('dictMeaning').textContent = ar;
+  if ('speechSynthesis' in window) {
+    isPlayingAll = false;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(w);
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    if (SpeechEngine.bestVoice) u.voice = SpeechEngine.bestVoice;
+    window.speechSynthesis.speak(u);
+  }
+};
+
+function renderPassage(idx) {
+  currentIdx = idx;
+  stopSpeech();
+  document.getElementById('tab0').classList.toggle('active', idx === 0);
+  document.getElementById('tab1').classList.toggle('active', idx === 1);
+  const p = PASSAGES[idx];
+  flatSents = [];
+  let html = `<h2>${p.title}</h2>`;
+  p.paragraphs.forEach(para => {
+    html += `<p class="story-p">`;
+    para.forEach(s => {
+      const sId = flatSents.length;
+      flatSents.push(s);
+      html += `<span class="sent-span" id="sent-${sId}">${wrapWords(s)}</span> `;
+    });
+    html += `</p>`;
+  });
+  document.getElementById('passageCard').innerHTML = html;
+}
+
+window.switchPassage = renderPassage;
+
+function highlightSent(i) {
+  document.querySelectorAll('.sent-span').forEach(el => el.classList.remove('active-sent'));
+  const el = document.getElementById('sent-' + i);
+  if (el) {
+    el.classList.add('active-sent');
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function speakNext() {
+  if (!isPlayingAll || playCursor >= flatSents.length) {
+    isPlayingAll = false;
+    document.getElementById('statusText').textContent = 'Finished reading';
+    return;
+  }
+  highlightSent(playCursor);
+  document.getElementById('statusText').textContent = `Reading sentence ${playCursor + 1} of ${flatSents.length}...`;
+  const u = new SpeechSynthesisUtterance(SpeechEngine.clean(flatSents[playCursor]));
+  u.lang = 'en-US';
+  u.rate = 0.95;
+  if (SpeechEngine.bestVoice) u.voice = SpeechEngine.bestVoice;
+  u.onend = () => {
+    playCursor++;
+    if (isPlayingAll) speakNext();
+  };
+  window.speechSynthesis.speak(u);
+}
+
+window.playAll = () => {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  playCursor = 0;
+  isPlayingAll = true;
+  speakNext();
+};
+window.pauseSpeech = () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.pause();
+  document.getElementById('statusText').textContent = 'Paused';
+};
+window.resumeSpeech = () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.resume();
+  document.getElementById('statusText').textContent = 'Reading...';
+};
+window.stopSpeech = () => {
+  isPlayingAll = false;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  document.querySelectorAll('.sent-span').forEach(el => el.classList.remove('active-sent'));
+  document.getElementById('statusText').textContent = 'Ready — click any word or Play Passage';
+};
+
+const COMP_QS = [
+  { q: "In 'An Unusual Message', what was Rana doing when the video message arrived?", a: "She was eating breakfast.", ar: "كانت تتناول الفطور عندما وصلت رسالة الفيديو." },
+  { q: "Who did Rana think sent the video message at first?", a: "Her cousin who lives in another country.", ar: "اعتقدت أنها من ابنة عمها/خالها التي تعيش في دولة أخرى." },
+  { q: "Why did the message seem strange to Rana?", a: "Her name was spelled wrong and it asked her to type in personal information on a new website.", ar: "لأن اسمها كان مكتوباً خطأ وطلبت منها إدخال معلومات شخصية على موقع جديد." },
+  { q: "What is Rana's mom's job?", a: "She is a cybersecurity analyst who protects businesses from cyberattacks.", ar: "هي محللة أمن سيبراني تحمي الشركات من الهجمات الإلكترونية." },
+  { q: "What is a phishing attack?", a: "When an attacker tricks people into giving away personal information online.", ar: "عندما يخدع المهاجم الناس لإعطاء معلوماتهم الشخصية عبر الإنترنت." },
+  { q: "What did Rana and her cousin do at the end of the story?", a: "They changed and updated their passwords.", ar: "قامتا بتغيير وتحديث كلمات المرور الخاصة بهما." },
+  { q: "In 'A Special Visitor at School', who visited the school on Future Professions Day?", a: "The students' parents visited the school.", ar: "زار أولياء الأمور المدرسة للحديث عن مهنهم." },
+  { q: "What is Amal's mom's profession, and what was she wearing?", a: "She is an astronaut. She was dressed all in white with a big helmet and a box on her back.", ar: "هي رائدة فضاء وكانت ترتدي اللون الأبيض وخوذة كبيرة وصندوقاً على ظهرها." },
+  { q: "How did Sahar feel while Amal's mom was speaking, and why?", a: "She looked unhappy because she thought doctors were more important than astronauts.", ar: "بدت غير سعيدة لأنها اعتقدت أن الأطباء أهم من رواد الفضاء." },
+  { q: "What lesson did the teacher want the students to understand?", a: "All professions help the community in different ways, and they are all valuable.", ar: "جميع المهن تساعد المجتمع بطرق مختلفة وكلها ذات قيمة." }
+];
+
+document.getElementById('questionsList').innerHTML = COMP_QS.map((item, i) => `
+  <div class="q-item">
+    <div class="q-en"><span class="q-num">${i+1}</span> ${item.q}</div>
+    <button class="reveal-btn" onclick="document.getElementById('ca-${i}').classList.toggle('show')">إظهار الإجابة / Show Answer</button>
+    <div class="ans-box" id="ca-${i}">
+      <div class="ans-en">&#9989; ${item.a}</div>
+      <div class="ans-ar">${item.ar}</div>
+    </div>
+  </div>
+`).join('');
+
+const wm = document.getElementById('watermarkLayer');
+for (let i = 0; i < 24; i++) {
+  const el = document.createElement('div');
+  el.className = 'watermark-item';
+  el.textContent = 'Mrs. Kheffa El-Etriby • 01090570624';
+  wm.appendChild(el);
+}
+
+renderPassage(0);
+</script>
+</body>
+</html>

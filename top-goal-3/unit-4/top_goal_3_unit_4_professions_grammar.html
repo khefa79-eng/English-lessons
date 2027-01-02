@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Goal 3 - Unit 4: Professions | Grammar</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --teal: #0f766e;
+    --teal-light: #e6f4f1;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --blue-bg: #eff6ff;
+    --blue-border: #3b82f6;
+    --green-bg: #f0fdf4;
+    --green-border: #16a34a;
+    --purple-bg: #faf5ff;
+    --purple-border: #9333ea;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    position: relative;
+  }
+  .watermark-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    opacity: 0.045; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around;
+  }
+  .watermark-item {
+    transform: rotate(-30deg); font-size: 1.05rem; font-weight: 800;
+    color: var(--navy); white-space: nowrap; padding: 36px 40px; user-select: none;
+  }
+  .page-wrap { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 18px 16px 48px; }
+  .brand-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #274c77 65%, var(--teal) 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 10px 28px rgba(30,58,95,0.2);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .series-badge {
+    display: inline-block; background: var(--gold); color: #fff; font-size: 0.78rem;
+    font-weight: 700; padding: 3px 11px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .brand-header h1 { font-size: 1.55rem; font-weight: 800; }
+  .brand-header .sub { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
+  .teacher-badge {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px; padding: 10px 16px; text-align: right; min-width: 245px;
+  }
+  .teacher-badge .t-name { font-weight: 800; font-size: 0.98rem; }
+  .teacher-badge .t-title { font-size: 0.82rem; color: #fde68a; font-weight: 600; }
+  .teacher-badge .t-phone { font-size: 0.85rem; color: #e2e8f0; margin-top: 2px; direction: ltr; display: inline-block; }
+
+  .rule-section {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .rule-title {
+    font-size: 1.28rem; font-weight: 800; color: var(--navy);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 2px solid var(--teal-light); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .rule-title .ar-title { font-size: 1.05rem; color: var(--teal); direction: rtl; }
+
+  .explain-box {
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; border-left: 5px solid var(--blue-border);
+    background: var(--blue-bg);
+  }
+  .explain-box.green { background: var(--green-bg); border-left-color: var(--green-border); }
+  .explain-box.purple { background: var(--purple-bg); border-left-color: var(--purple-border); }
+  .explain-box .en-note { direction: ltr; text-align: left; font-size: 0.95rem; font-weight: 600; color: #1e293b; }
+  .explain-box .ar-note { direction: rtl; text-align: right; font-size: 0.95rem; color: #334155; margin-top: 6px; }
+
+  .formula-pill {
+    display: inline-block; background: var(--navy); color: #fff; font-weight: 700;
+    padding: 5px 12px; border-radius: 8px; font-size: 0.9rem; margin: 4px 4px 4px 0; direction: ltr;
+  }
+  .hl-past { background: #fef08a; color: #854d0e; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+  .hl-prog { background: #bfdbfe; color: #1e40af; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+  .hl-who { background: #bbf7d0; color: #166534; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+  .hl-which { background: #e9d5ff; color: #6b21a8; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+  .hl-kw { background: #fed7aa; color: #9a3412; font-weight: 800; padding: 0 5px; border-radius: 4px; }
+
+  table.compound-table {
+    width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.93rem;
+  }
+  table.compound-table th, table.compound-table td {
+    border: 1px solid var(--border); padding: 9px 12px; text-align: left;
+  }
+  table.compound-table th { background: var(--navy); color: #fff; }
+  table.compound-table td.ar { direction: rtl; text-align: right; }
+
+  .examples-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .ex-row {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .ex-text { flex: 1 1 320px; }
+  .ex-en { direction: ltr; text-align: left; font-weight: 600; color: #0f172a; font-size: 0.96rem; }
+  .ex-ar { direction: rtl; text-align: right; color: var(--muted); font-size: 0.87rem; margin-top: 2px; }
+  .play-mini {
+    background: var(--teal); color: #fff; border: none; border-radius: 8px;
+    padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .play-mini:hover { background: #0d5e58; }
+
+  .practice-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px;
+  }
+  .ctrl-btn {
+    background: var(--navy); color: #fff; border: none; padding: 8px 14px;
+    border-radius: 9px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .ctrl-btn.gold { background: var(--gold); }
+  .q-card {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .q-num {
+    display: inline-block; background: var(--navy); color: #fff; font-weight: 800;
+    font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px;
+  }
+  .q-text { direction: ltr; text-align: left; font-size: 0.98rem; font-weight: 600; color: #0f172a; margin: 6px 0; }
+  .q-choices { direction: ltr; text-align: left; font-size: 0.93rem; color: #334155; margin: 4px 0 10px 22px; }
+  .reveal-btn {
+    background: var(--teal); color: #fff; border: none; padding: 6px 13px;
+    border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .reveal-btn:hover { background: #0d5e58; }
+  .ans-box {
+    display: none; margin-top: 10px; background: #ecfdf5; border: 1px solid #86efac;
+    border-radius: 9px; padding: 10px 12px;
+  }
+  .ans-box.show { display: block; }
+  .ans-en { direction: ltr; text-align: left; font-weight: 800; color: #166534; font-size: 0.95rem; }
+  .ans-ar { direction: rtl; text-align: right; color: #14532d; font-size: 0.88rem; margin-top: 3px; }
+
+  .brand-footer {
+    margin-top: 30px; background: var(--navy); color: #e2e8f0; border-radius: 14px;
+    padding: 16px 20px; text-align: center; font-size: 0.88rem;
+  }
+  .brand-footer strong { color: #fde68a; }
+  @media print { .play-mini, .practice-controls, .reveal-btn { display: none; } .ans-box { display: block; } }
+</style>
+</head>
+<body>
+<div class="watermark-layer" id="watermarkLayer"></div>
+
+<div class="page-wrap">
+  <header class="brand-header">
+    <div>
+      <span class="series-badge">Top Goal 3 &bull; Unit 4 &bull; Grammar</span>
+      <h1>Unit 4: Professions &mdash; Grammar &amp; Word Work</h1>
+      <div class="sub">Simple Past &amp; Past Progressive &bull; Restrictive Relative Clauses &bull; Compound Nouns</div>
+    </div>
+    <div class="teacher-badge">
+      <div class="t-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+      <div class="t-title">Online English Teacher</div>
+      <div class="t-phone">&#128222; 01090570624</div>
+    </div>
+  </header>
+
+  <!-- RULE 1 -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>1. Simple Past &amp; Past Progressive (when / while)</span>
+      <span class="ar-title">الماضي البسيط والماضي المستمر</span>
+    </div>
+    <div class="explain-box">
+      <div class="en-note">
+        We use <span class="hl-prog">Past Progressive (was / were + V-ing)</span> for a <strong>long action</strong> in progress in the past.<br>
+        We use <span class="hl-past">Simple Past (V2 / didn't + V1)</span> for a <strong>short action</strong> that happened during the long action.<br>
+        Use <span class="hl-kw">while</span> only before a long action. Use <span class="hl-kw">when</span> before a short action (or either).
+      </div>
+      <div class="ar-note">
+        نستخدم <strong>الماضي المستمر (was / were + V-ing)</strong> للتعبير عن حدث <strong>طويل</strong> كان مستمراً في الماضي،
+        ونستخدم <strong>الماضي البسيط (V2)</strong> للتعبير عن حدث <strong>قصير</strong> قطع الحدث الطويل أو حدث أثناءه.
+        تأتي <strong>while</strong> قبل الحدث الطويل فقط، أما <strong>when</strong> فتأتي غالباً قبل الحدث القصير.
+      </div>
+      <div style="margin-top:8px;">
+        <span class="formula-pill">Past Progressive + when + Simple Past</span>
+        <span class="formula-pill">Simple Past + while + Past Progressive</span>
+        <span class="formula-pill">While + Past Progressive, Simple Past</span>
+      </div>
+    </div>
+    <div class="examples-list" id="exList1"></div>
+  </section>
+
+  <!-- RULE 2 -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>2. Restrictive Relative Clauses (who / which / that)</span>
+      <span class="ar-title">جمل الوصل المحدِّدة (who / which / that)</span>
+    </div>
+    <div class="explain-box green">
+      <div class="en-note">
+        Restrictive relative clauses give <strong>essential information</strong> to tell us which person or thing we mean.<br>
+        &bull; For <strong>people</strong>: use <span class="hl-who">who</span> or <span class="hl-who">that</span> (never use <em>which</em>).<br>
+        &bull; For <strong>things / animals</strong>: use <span class="hl-which">which</span> or <span class="hl-which">that</span> (never use <em>who</em>).<br>
+        &bull; We <strong>do NOT use commas (,)</strong> in restrictive relative clauses.
+      </div>
+      <div class="ar-note">
+        تُعطينا جمل الوصل المحدِّدة معلومات <strong>ضرورية</strong> لتحديد الشخص أو الشيء الذي نتحدث عنه:<br>
+        &bull; مع <strong>الأشخاص</strong>: نستخدم <strong>who</strong> أو <strong>that</strong> (ولا نستخدم which).<br>
+        &bull; مع <strong>الأشياء والحيوانات</strong>: نستخدم <strong>which</strong> أو <strong>that</strong> (ولا نستخدم who).<br>
+        &bull; <strong>لا نضع فواصل (,)</strong> في هذا النوع من الجمل.
+      </div>
+      <div style="margin-top:8px;">
+        <span class="formula-pill">Person + who / that + verb...</span>
+        <span class="formula-pill">Thing + which / that + verb...</span>
+      </div>
+    </div>
+    <div class="examples-list" id="exList2"></div>
+  </section>
+
+  <!-- RULE 3: WORD WORK -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>3. Word Work: Open &amp; Closed Compound Nouns</span>
+      <span class="ar-title">الأسماء المركبة المتصلة والمنفصلة</span>
+    </div>
+    <div class="explain-box purple">
+      <div class="en-note">A <strong>compound noun</strong> joins two words together to make a new noun. It can be <strong>closed</strong> (one word) or <strong>open</strong> (two separate words).</div>
+      <div class="ar-note">يتكون <strong>الاسم المركب</strong> من كلمتين تعبران معاً عن معنى جديد، ويكون إما <strong>متصلاً</strong> (كلمة واحدة) أو <strong>منفصلاً</strong> (كلمتين بينهم مسافة).</div>
+    </div>
+    <table class="compound-table">
+      <thead>
+        <tr>
+          <th>Closed Compound Nouns (one word)</th>
+          <th>Open Compound Nouns (two words)</th>
+          <th style="text-align:right;">المعنى بالعربية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>web</strong> + <strong>site</strong> = website</td><td><strong>video</strong> + <strong>message</strong> = video message</td><td class="ar">موقع إلكتروني / رسالة فيديو</td></tr>
+        <tr><td><strong>air</strong> + <strong>plane</strong> = airplane</td><td><strong>police</strong> + <strong>officer</strong> = police officer</td><td class="ar">طائرة / ضابط شرطة</td></tr>
+        <tr><td><strong>business</strong> + <strong>man/woman</strong> = businessman</td><td><strong>police</strong> + <strong>station</strong> = police station</td><td class="ar">رجل أعمال / مركز شرطة</td></tr>
+        <tr><td><strong>fire</strong> + <strong>fighter</strong> = firefighter</td><td><strong>fire</strong> + <strong>truck</strong> = fire truck</td><td class="ar">رجل إطفاء / سيارة إطفاء</td></tr>
+        <tr><td><strong>pass</strong> + <strong>word</strong> = password</td><td><strong>cell</strong> + <strong>phone</strong> = cell phone</td><td class="ar">كلمة مرور / هاتف محمول</td></tr>
+      </tbody>
+    </table>
+    <div class="examples-list" id="exList3"></div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="rule-section">
+    <div class="rule-title">
+      <span>4. Grammar Practice (20 Questions)</span>
+      <span class="ar-title">تدريبات شاملة على القواعد</span>
+    </div>
+    <div class="practice-controls">
+      <span style="font-size:0.9rem;color:var(--muted);font-weight:600;">Try each question first, then click to check the answer.</span>
+      <div style="display:flex;gap:8px;">
+        <button class="ctrl-btn" onclick="toggleAll(true)">Show All Answers</button>
+        <button class="ctrl-btn gold" onclick="toggleAll(false)">Hide All Answers</button>
+      </div>
+    </div>
+    <div id="practiceList"></div>
+  </section>
+
+  <footer class="brand-footer">
+    <strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone / WhatsApp: <strong>01090570624</strong><br>
+    Top Goal 3 &mdash; Saudi Fast Revision Series &bull; Unit 4: Professions
+  </footer>
+</div>
+
+<script>
+const SpeechEngine = {
+  bestVoice: null,
+  init() {
+    const pick = () => {
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enUS = voices.filter(v => (v.lang || '').toLowerCase() === 'en-us');
+      const pool = enUS.length ? enUS : voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const preferred = ['Google US English', 'Aria', 'Jenny', 'Guy', 'Samantha', 'Ava', 'Andrew'];
+      this.bestVoice = pool.find(v => preferred.some(p => v.name.includes(p))) || pool[0] || null;
+    };
+    pick();
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = pick;
+    }
+  },
+  clean(text) {
+    return String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  },
+  speak(text, rate = 0.95) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(this.clean(text));
+    u.lang = 'en-US';
+    u.rate = Math.min(1.05, Math.max(0.88, rate));
+    if (this.bestVoice) u.voice = this.bestVoice;
+    window.speechSynthesis.speak(u);
+  }
+};
+SpeechEngine.init();
+
+const EX1 = [
+  { html: 'They <span class="hl-prog">were traveling</span> by rocket <span class="hl-kw">when</span> we <span class="hl-past">recorded</span> our video message.', plain: 'They were traveling by rocket when we recorded our video message.', ar: 'كانوا يسافرون بالصاروخ عندما سجلنا رسالة الفيديو الخاصة بنا.' },
+  { html: 'We <span class="hl-past">sent</span> our message <span class="hl-kw">while</span> they <span class="hl-prog">were designing</span> the new city.', plain: 'We sent our message while they were designing the new city.', ar: 'أرسلنا رسالتنا بينما كانوا يصممون المدينة الجديدة.' },
+  { html: '<span class="hl-kw">While</span> I <span class="hl-prog">was eating</span> breakfast, a video message <span class="hl-past">arrived</span> on my phone.', plain: 'While I was eating breakfast, a video message arrived on my phone.', ar: 'بينما كنت أتناول الفطور، وصلت رسالة فيديو على هاتفي.' },
+  { html: 'The robotics engineer <span class="hl-past">tested</span> the software <span class="hl-kw">while</span> the robot <span class="hl-prog">was working</span>.', plain: 'The robotics engineer tested the software while the robot was working.', ar: 'اختبر مهندس الروبوتات البرنامج بينما كان الروبوت يعمل.' },
+  { html: 'She <span class="hl-prog">was taking</span> photos <span class="hl-kw">when</span> the mobile <span class="hl-past">rang</span>.', plain: 'She was taking photos when the mobile rang.', ar: 'كانت تلتقط صوراً عندما رنّ الهاتف المحمول.' }
+];
+
+const EX2 = [
+  { html: 'The firefighter <span class="hl-who">who</span> was in the tree didn\'t find the rabbit.', plain: 'The firefighter who was in the tree didn\'t find the rabbit.', ar: 'رجل الإطفاء الذي كان على الشجرة لم يجد الأرنب.' },
+  { html: 'The police officer <span class="hl-who">that</span> found the rabbit was called Officer Marco.', plain: 'The police officer that found the rabbit was called Officer Marco.', ar: 'ضابط الشرطة الذي وجد الأرنب كان يُدعى الضابط ماركو.' },
+  { html: 'The fire truck <span class="hl-which">which</span> was parked outside didn\'t move.', plain: 'The fire truck which was parked outside didn\'t move.', ar: 'سيارة الإطفاء التي كانت متوقفة في الخارج لم تتحرك.' },
+  { html: 'The rabbit <span class="hl-which">that</span> was missing was under a car.', plain: 'The rabbit that was missing was under a car.', ar: 'الأرنب الذي كان مفقوداً كان تحت سيارة.' },
+  { html: 'My mom is a cybersecurity analyst <span class="hl-who">who</span> protects businesses.', plain: 'My mom is a cybersecurity analyst who protects businesses.', ar: 'أمي محللة أمن سيبراني تحمي الشركات.' }
+];
+
+const EX3 = [
+  { html: 'Never enter your <span class="hl-kw">password</span> on an unknown <span class="hl-kw">website</span>.', plain: 'Never enter your password on an unknown website.', ar: 'لا تدخل أبداً كلمة المرور الخاصة بك على موقع إلكتروني غير معروف.' },
+  { html: 'The <span class="hl-kw">firefighter</span> drove the red <span class="hl-kw">fire truck</span>.', plain: 'The firefighter drove the red fire truck.', ar: 'قاد رجل الإطفاء سيارة الإطفاء الحمراء.' },
+  { html: 'We watched an <span class="hl-kw">airplane</span> fly over the <span class="hl-kw">police station</span>.', plain: 'We watched an airplane fly over the police station.', ar: 'شاهدنا طائرة تحلق فوق مركز الشرطة.' },
+  { html: 'The <span class="hl-kw">businesswoman</span> sent a <span class="hl-kw">video message</span> from her office.', plain: 'The businesswoman sent a video message from her office.', ar: 'أرسلت سيدة الأعمال رسالة فيديو من مكتبها.' },
+  { html: 'I received a strange message on my <span class="hl-kw">cell phone</span>.', plain: 'I received a strange message on my cell phone.', ar: 'تلقيت رسالة غريبة على هاتفي المحمول.' }
+];
+
+function renderExamples(listId, data) {
+  document.getElementById(listId).innerHTML = data.map((ex, i) => `
+    <div class="ex-row">
+      <div class="ex-text">
+        <div class="ex-en">${ex.html}</div>
+        <div class="ex-ar">${ex.ar}</div>
+      </div>
+      <button class="play-mini" onclick="SpeechEngine.speak('${ex.plain.replace(/'/g, "\\'")}', 0.95)">&#128266; Listen</button>
+    </div>
+  `).join('');
+}
+
+const QUESTIONS = [
+  { q: "Choose: They ______ by rocket when we recorded a video message.", c: "a) traveled  b) were traveling  c) travel", a: "b) were traveling", ar: "الحدث الطويل (السفر بالصاروخ) يأخذ ماضٍ مستمر مع were." },
+  { q: "Choose: ______ I was eating breakfast, a message arrived on my phone.", c: "a) While  b) Who  c) Which", a: "a) While", ar: "نستخدم While قبل الحدث الطويل (الماضي المستمر)." },
+  { q: "Choose: When the team ______ on the new planet, people sent messages.", c: "a) was arriving  b) arrived  c) arriving", a: "b) arrived", ar: "الوصول حدث قصير بعد when، لذا نستخدم الماضي البسيط." },
+  { q: "Choose: The astronaut ______ went into space was Amal's mom.", c: "a) which  b) who  c) while", a: "b) who", ar: "رائد الفضاء شخص عاقل، لذلك نستخدم who." },
+  { q: "Choose: The fire truck ______ was parked outside didn't move.", c: "a) who  b) which  c) where", a: "b) which", ar: "سيارة الإطفاء شيء غير عاقل، لذلك نستخدم which أو that." },
+  { q: "Choose: Sahar's mom was telling the class about doctors when they ______ heavy footsteps.", c: "a) heard  b) were hearing  c) hear", a: "a) heard", ar: "سماع الخطوات حدث قصير قاطع الكلام الطويل." },
+  { q: "Choose: The robotics engineer tested the software while the robot ______.", c: "a) worked  b) was working  c) works", a: "b) was working", ar: "بعد while يأتي ماضٍ مستمر (was working)." },
+  { q: "Choose: The rabbit ______ was missing was hiding under a car.", c: "a) who  b) that  c) when", a: "b) that", ar: "نستخدم that أو which مع الحيوانات والأشياء." },
+  { q: "Complete: We sent our message while they ______ (design) the new city.", c: "", a: "were designing", ar: "بعد while نضع ماضٍ مستمر مع they: were designing." },
+  { q: "Complete: People ______ (sleep) when the satellite sent the message.", c: "", a: "were sleeping", ar: "النوم حدث طويل مستمر عند إرسال الرسالة." },
+  { q: "Complete: He ______ (call) me when I knocked on his door.", c: "", a: "was calling / called", ar: "إذا كان الحدثان معاً: He was calling me when I knocked on his door." },
+  { q: "Complete: The astronaut was watching Earth when the rocket ______ (land).", c: "", a: "landed", ar: "هبوط الصاروخ حدث قصير في الماضي البسيط." },
+  { q: "Choose: Which sentence is punctuated correctly?", c: "a) The police officer, who found the rabbit, was friendly.  b) The police officer who found the rabbit was friendly.", a: "b) The police officer who found the rabbit was friendly.", ar: "جمل الوصل المحددة لا تُستخدم معها الفواصل." },
+  { q: "Correct the mistake: The firefighter which helped us was very brave.", c: "", a: "The firefighter who / that helped us was very brave.", ar: "لا نستخدم which مع الأشخاص؛ الصحيح who أو that." },
+  { q: "Correct the mistake: The website who asked for my password was fake.", c: "", a: "The website which / that asked for my password was fake.", ar: "الموقع الإلكتروني غير عاقل؛ نستخدم which أو that." },
+  { q: "Correct the mistake: While I watched TV, the rocket left.", c: "", a: "While I was watching TV, the rocket left.", ar: "بعد while يجب استخدام الماضي المستمر." },
+  { q: "Join with who: That is the astronaut. She travels to space.", c: "", a: "That is the astronaut who travels to space.", ar: "نحذف She ونربط بـ who." },
+  { q: "Join with which: Here is the satellite. It sends video messages.", c: "", a: "Here is the satellite which sends video messages.", ar: "نحذف It ونربط بـ which." },
+  { q: "Form the compound noun: a message that contains video = ______", c: "", a: "video message", ar: "اسم مركب منفصل (open compound noun)." },
+  { q: "Form the compound noun: a word that lets you pass security online = ______", c: "", a: "password", ar: "اسم مركب متصل (closed compound noun)." }
+];
+
+document.getElementById('practiceList').innerHTML = QUESTIONS.map((item, i) => `
+  <div class="q-card">
+    <div class="q-text"><span class="q-num">Q${i+1}</span> ${item.q}</div>
+    ${item.c ? `<div class="q-choices">${item.c}</div>` : ''}
+    <button class="reveal-btn" onclick="toggleAns(${i})">إظهار الإجابة / Show Answer</button>
+    <div class="ans-box" id="ans-${i}">
+      <div class="ans-en">&#9989; ${item.a}</div>
+      <div class="ans-ar">${item.ar}</div>
+    </div>
+  </div>
+`).join('');
+
+window.toggleAns = i => document.getElementById('ans-' + i).classList.toggle('show');
+window.toggleAll = show => QUESTIONS.forEach((_, i) => document.getElementById('ans-' + i).classList.toggle('show', show));
+
+renderExamples('exList1', EX1);
+renderExamples('exList2', EX2);
+renderExamples('exList3', EX3);
+
+const wm = document.getElementById('watermarkLayer');
+for (let i = 0; i < 24; i++) {
+  const el = document.createElement('div');
+  el.className = 'watermark-item';
+  el.textContent = 'Mrs. Kheffa El-Etriby • 01090570624';
+  wm.appendChild(el);
+}
+</script>
+</body>
+</html>

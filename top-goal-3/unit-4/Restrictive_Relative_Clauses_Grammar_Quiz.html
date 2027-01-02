@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restrictive Relative Clauses - Quiz</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Cairo,sans-serif;background:#faf6ff;color:#2b2140;line-height:1.7;font-size:17px}
+body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22340%22%20height%3D%22190%22%3E%3Ctext%20x%3D%2220%22%20y%3D%22110%22%20transform%3D%22rotate%28-22%20170%2095%29%22%20font-family%3D%22Tahoma%2CArial%22%20font-size%3D%2216%22%20fill%3D%22%235b2a86%22%20fill-opacity%3D%220.09%22%3EMrs.%20Kheffa%20El-Etriby%20-%2001090570624%3C/text%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:900px;margin:auto;padding:14px}
+header{background:linear-gradient(135deg,#52245f,#e08a2e);color:#fff;border-radius:20px;padding:20px;text-align:center;box-shadow:0 6px 18px #52245f44}
+header h1{margin:4px 0;font-size:26px} header p{margin:2px 0;font-size:15px}
+.card{background:#ffffffee;border-radius:18px;padding:16px;margin:16px 0;box-shadow:0 3px 12px #0001;border:2px solid #eadcf7}
+.card h2{margin:0 0 8px;color:#52245f;font-size:21px}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+table.chart{width:100%;border-collapse:collapse;direction:ltr;border:3px solid #e08a2e;border-radius:14px;overflow:hidden;background:#fff}
+table.chart th{background:#e08a2e;color:#fff;padding:8px;font-size:18px}
+table.chart td{border:1px solid #f0c690;padding:8px;font-size:16px}
+td.lbl{color:#0aa5d8;font-style:italic;font-weight:700}
+.pr{color:#e0720b;font-weight:800} .cl{background:#dff5c8;border-radius:6px;padding:0 4px}
+.formula{background:#fff3df;border:2px dashed #e08a2e;border-radius:12px;padding:10px;margin:10px 0;direction:ltr;text-align:center;font-weight:700;font-size:18px;color:#52245f}
+.rule{background:#efe5fb;border-right:6px solid #52245f;border-radius:10px;padding:10px 12px;margin:8px 0}
+.ex{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #eadcf7;border-radius:12px;padding:8px 10px;margin:8px 0}
+.ex .t{flex:1} .ex .ar{font-size:14px;color:#6a5a80}
+.spk{min-width:44px;min-height:44px;border:none;border-radius:50%;background:#52245f;color:#fff;font-size:20px;cursor:pointer}
+.q{background:#fff;border:2px solid #eadcf7;border-radius:14px;padding:12px;margin:12px 0}
+.qs{font-weight:700;direction:ltr;text-align:left}
+.opt{direction:ltr;text-align:left;padding:6px 10px;margin:4px 0;border-radius:8px;background:#f6f0fc}
+button.show{min-height:44px;margin-top:8px;padding:8px 16px;border:none;border-radius:10px;background:#e08a2e;color:#fff;font-size:16px;cursor:pointer;font-family:inherit}
+.ans{display:none;margin-top:8px;background:#e4f8e4;border:2px solid #4caf50;border-radius:10px;padding:8px 10px}
+.ans.open{display:block}
+.tbl2{width:100%;border-collapse:collapse;text-align:center}.tbl2 td,.tbl2 th{border:1px solid #d9c6ee;padding:8px}.tbl2 th{background:#52245f;color:#fff}
+footer{text-align:center;color:#52245f;font-size:14px;margin:20px 0}
+
+.opt{cursor:pointer;min-height:44px;display:flex;align-items:center;border:2px solid transparent}
+.opt.sel{background:#ffe3b8;border-color:#e08a2e}.locked .opt{cursor:default}
+input.t{font-size:18px;padding:10px;border:2px solid #d9c6ee;border-radius:10px;min-height:44px;direction:ltr;width:100%;max-width:300px}
+input#nm{font-size:18px;padding:12px;border:2px solid #52245f;border-radius:12px;width:100%;direction:ltr}
+.big{min-height:48px;padding:10px 22px;border:none;border-radius:12px;background:#52245f;color:#fff;font-size:18px;cursor:pointer;font-family:inherit;margin-top:10px}
+.wa{background:#25a244}.res{text-align:center}.score{font-size:42px;font-weight:800;color:#52245f}
+.wr{text-align:right;background:#fff0f0;border:2px solid #f2b0b0;border-radius:12px;padding:8px 10px;margin:8px 0}
+</style></head><body><div class="wrap"><header><div style="font-size:15px">👩‍🏫 Mrs. Kheffa El-Etriby</div><h1>Restrictive Relative Clauses Quiz<br><small>اختبار الجمل الموصولة</small></h1>
+<p>Online English Teacher</p><p>Phone / WhatsApp: 01090570624</p></header>
+<div class="card" id="start"><h2>✏️ اكتب اسمك الكامل</h2><input id="nm" placeholder="Full name / الاسم بالكامل" autocomplete="name"><br><button class="big" onclick="go()">ابدأ الاختبار 🚀</button><p id="msg" style="color:#c0392b"></p>
+<p style="font-size:14px">⚠️ كل سؤال بتجاوب عليه مرة واحدة بس، وبيتقفل بعد اختيارك.</p></div>
+<div id="quiz" style="display:none"></div><div id="result"></div>
+<footer>Mrs. Kheffa El-Etriby — Online English Teacher — 01090570624</footer></div>
+<script>
+var D=[{"t": "m", "q": "The woman ___ works at the hospital is my aunt.", "o": ["who", "which", "what", "where"], "a": 0, "e": "woman شخص → who/that."}, {"t": "m", "q": "The phone ___ is on the table is mine.", "o": ["who", "which", "what", "where"], "a": 1, "e": "phone شيء → which/that."}, {"t": "m", "q": "The man ___ helped us was a firefighter.", "o": ["which", "what", "that", "where"], "a": 2, "e": "man شخص → that/who."}, {"t": "m", "q": "The kitten ___ was hiding is under the sofa.", "o": ["who", "what", "where", "that"], "a": 3, "e": "kitten شيء → that/which."}, {"t": "m", "q": "The word 'firefighter' is a ___, so we use who / that.", "o": ["person", "thing", "place", "time"], "a": 0, "e": "firefighter شخص."}, {"t": "m", "q": "We use 'which' for ___.", "o": ["people", "things", "places only", "nobody"], "a": 1, "e": "which للأشياء."}, {"t": "m", "q": "The boy ___ broke the window said sorry.", "o": ["which", "what", "who", "where"], "a": 2, "e": "boy شخص → who/that."}, {"t": "m", "q": "The cake ___ my mother made was delicious.", "o": ["who", "what", "where", "that"], "a": 3, "e": "cake شيء → that/which."}, {"t": "m", "q": "Correct the underlined word: The doctor <u>which</u> helped me is kind.", "o": ["who", "what", "where", "when"], "a": 0, "e": "doctor شخص → who/that."}, {"t": "m", "q": "Correct the underlined word: The bike <u>who</u> I bought is red.", "o": ["what", "which", "where", "whom"], "a": 1, "e": "bike شيء → which/that."}, {"t": "m", "q": "Choose the correct sentence:", "o": ["The teacher, who teaches us science is funny.", "The teacher which teaches us science is funny.", "The teacher who teaches us science is funny.", "The teacher what teaches us science is funny."], "a": 2, "e": "شخص → who، ومن غير فاصلة."}, {"t": "m", "q": "We don't use commas because the clause gives ___ information.", "o": ["extra", "funny", "wrong", "necessary"], "a": 3, "e": "الجملة ضرورية لتحديد المقصود."}, {"t": "m", "q": "Choose the correct sentence:", "o": ["The park that is near my school is big.", "The park who is near my school is big.", "The park, that is near my school, is big.", "The park what is near my school is big."], "a": 0, "e": "park شيء → that، ومن غير فواصل."}, {"t": "m", "q": "Which word is NOT used for things?", "o": ["which", "who", "that", "none of them"], "a": 1, "e": "who للأشخاص فقط."}, {"t": "m", "q": "Join: The girl is my friend. She won the race.", "o": ["The girl which won the race is my friend.", "The girl, who won the race is my friend.", "The girl who won the race is my friend.", "The girl who she won the race is my friend."], "a": 2, "e": "who بتحل محل she."}, {"t": "m", "q": "Join: The book was on the desk. It was mine.", "o": ["The book who was on the desk was mine.", "The book that it was on the desk was mine.", "The book what was on the desk was mine.", "The book that was on the desk was mine."], "a": 3, "e": "that للشيء ومنكرّرش it."}, {"t": "m", "q": "There were many firefighters. Which sentence tells us exactly which one?", "o": ["The firefighter who was in the tree is my uncle.", "The firefighter is my uncle.", "The firefighter, he is my uncle.", "A firefighter is my uncle."], "a": 0, "e": "الجملة الموصولة بتحدد أنهي واحد."}, {"t": "m", "q": "The neighbors ___ live next door are nice.", "o": ["which", "who", "what", "where"], "a": 1, "e": "neighbors أشخاص → who/that."}, {"t": "m", "q": "The tree ___ fell on the road was huge.", "o": ["who", "what", "that", "where"], "a": 2, "e": "tree شيء → that/which."}, {"t": "m", "q": "Which sentence is WRONG?", "o": ["The man who fixed the car is my dad.", "The car which he fixed is old.", "The pen that I lost was blue.", "The girl which sings well is my sister."], "a": 3, "e": "girl شخص → who/that مش which."}, {"t": "m", "q": "The boy ___ we saw at the station was a firefighter's son.", "o": ["who", "which", "what", "where"], "a": 0, "e": "boy شخص → who/that."}, {"t": "m", "q": "The shop ___ sells toys is closed.", "o": ["who", "which", "what", "where"], "a": 1, "e": "shop شيء → which/that."}, {"t": "m", "q": "The man ___ is wearing a uniform is a police officer.", "o": ["which", "what", "that", "where"], "a": 2, "e": "man شخص → that/who."}, {"t": "m", "q": "Correct the underlined word: The nurse <u>what</u> works here is helpful.", "o": ["where", "when", "whose", "who"], "a": 3, "e": "nurse شخص → who/that."}, {"t": "m", "q": "Choose the correct sentence:", "o": ["The rabbit that I found was friendly.", "The rabbit who I found was friendly.", "The rabbit, that I found, was friendly.", "The rabbit what I found was friendly."], "a": 0, "e": "rabbit في الكتاب شيء → that/which، ومن غير فواصل."}, {"t": "m", "q": "We ___ commas in these sentences.", "o": ["always use", "don't use", "must use", "use before who"], "a": 1, "e": "مفيش فواصل في Restrictive Clauses."}, {"t": "w", "q": "Type the missing word: The girl ___ won the race is my cousin.", "acc": ["who", "that"], "e": "who أو that — شخص."}, {"t": "w", "q": "Type the missing word: The fire truck ___ was parked outside didn't move.", "acc": ["which", "that"], "e": "which أو that — شيء."}, {"t": "w", "q": "Type the missing word: The tree ___ was on fire is next to the building.", "acc": ["which", "that"], "e": "which أو that — شيء."}],TOPIC="Restrictive Relative Clauses",L="ABCD",ans=new Array(D.length).fill(null),name="";
+function norm(s){return String(s).trim().toLowerCase().replace(/[.,!?'"\u2019\u201C\u201D;:]/g,"").replace(/\s+/g," ").trim();}
+function go(){name=document.getElementById('nm').value.trim();
+ if(name.length<2){document.getElementById('msg').textContent='لازم تكتب اسمك الأول 🙂';return;}
+ document.getElementById('start').style.display='none';render();}
+function render(){var q=document.getElementById('quiz');q.style.display='block';var h='';
+ D.forEach(function(d,i){h+='<div class="q" id="q'+i+'"><div class="qs">'+(i+1)+'. '+d.q+'</div>';
+  if(d.t=='m'){d.o.forEach(function(o,k){h+='<div class="opt" onclick="pick('+i+','+k+')" id="o'+i+'_'+k+'">'+L[k]+') '+o+'</div>';});}
+  else{h+='<input class="t" id="w'+i+'" autocomplete="off" autocapitalize="off"><br><button class="show" onclick="lockW('+i+')">تأكيد</button>';}
+  h+='</div>';});
+ h+='<button class="big" onclick="finish()">إنهاء وعرض النتيجة ✅</button>';q.innerHTML=h;}
+function pick(i,k){if(ans[i]!==null)return;ans[i]=k;document.getElementById('o'+i+'_'+k).classList.add('sel');document.getElementById('q'+i).classList.add('locked');}
+function lockW(i){if(ans[i]!==null)return;var v=document.getElementById('w'+i);if(!v.value.trim())return;ans[i]=v.value;v.disabled=true;document.getElementById('q'+i).classList.add('locked');}
+function finish(){D.forEach(function(d,i){if(d.t=='w'&&ans[i]===null){var v=document.getElementById('w'+i);if(v&&v.value.trim()){ans[i]=v.value;}}});
+ var s=0,wr='';
+ D.forEach(function(d,i){var ok=false,mine='(لم تجب)',cor='';
+  if(d.t=='m'){cor=L[d.a]+') '+d.o[d.a];if(ans[i]!==null){mine=L[ans[i]]+') '+d.o[ans[i]];ok=ans[i]===d.a;}}
+  else{cor=d.acc.join(' / ');if(ans[i]!==null){mine=ans[i];ok=d.acc.map(norm).indexOf(norm(ans[i]))>-1;}}
+  if(ok)s++;else wr+='<div class="wr"><div class="en"><b>'+(i+1)+'. '+d.q+'</b></div>إجابتك: <span class="en">'+mine+'</span><br>الصح: <b class="en">'+cor+'</b><br>'+d.e+'</div>';});
+ var n=D.length,p=Math.round(s*100/n),msg;
+ if(s>=n-1)msg='🏆 Bravo! ممتاز يا '+name+'! أداء رائع!';else if(p>=70)msg='👏 جميل جدًا يا '+name+'! شوية مراجعة بسيطة وتبقى 100%.';else msg='💪 شدّ حيلك يا '+name+'! راجع القاعدة وجرّب تاني، أنت قدّها.';
+ var wa='https://wa.me/201090570624?text='+encodeURIComponent('الاسم: '+name+'\nالموضوع: '+TOPIC+'\nالدرجة: '+s+'/'+n+' ('+p+'%)');
+ document.getElementById('quiz').style.display='none';
+ document.getElementById('result').innerHTML='<div class="card res"><h2>🎓 '+name+'</h2><div>'+TOPIC+'</div><div class="score">'+s+' / '+n+'</div><div style="font-size:22px">'+p+'%</div><p style="font-size:19px">'+msg+'</p><a href="'+wa+'" target="_blank" rel="noopener"><button class="big wa">📲 إرسال النتيجة على واتساب</button></a></div>'+(wr?'<div class="card"><h2>📝 مراجعة الأخطاء</h2>'+wr+'</div>':'');
+ window.scrollTo(0,0);}
+</script></body></html>

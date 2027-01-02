@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 • Unit 3 Vocabulary — Super Goal 1 Unit 3</title>
+  <style>
+:root {
+  --primary: #0f4c81;
+  --primary-light: #1e6bb8;
+  --primary-dark: #093154;
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --purple: #7c3aed;
+  --purple-soft: #ede9fe;
+  --teal: #0d9488;
+  --teal-soft: #ccfbf1;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Subtle Repeating Diagonal Watermark */
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='240'><text x='20' y='120' fill='%230f4c81' font-family='Arial, sans-serif' font-size='15' font-weight='700' transform='rotate(-25 210 120)'>Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</text></svg>");
+  background-repeat: repeat;
+}
+
+.teacher-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 20px 16px;
+  box-shadow: 0 4px 20px rgba(9, 49, 84, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 10px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.brand-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.brand-sub {
+  font-size: 0.88rem;
+  color: #e2e8f0;
+}
+
+.unit-title-box {
+  text-align: right;
+  direction: rtl;
+}
+
+.unit-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.unit-title-box h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.unit-title-box p {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: #dbeafe;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.intro-banner {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  border-right: 5px solid var(--accent);
+  margin-bottom: 18px;
+  direction: rtl;
+  text-align: right;
+}
+
+.intro-banner h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.intro-banner p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+/* Selected Word Popup / Sticky Meaning Bar */
+.meaning-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+}
+.meaning-bar .mb-en {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.meaning-bar .mb-ar {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--teal);
+  direction: rtl;
+}
+.voice-status {
+  font-size: 0.82rem;
+  color: #78350f;
+  background: rgba(255,255,255,0.7);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-audio {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.btn-audio:hover { background: #bae6fd; }
+
+.btn-audio-sent {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.btn-audio-sent:hover { background: #ddd6fe; }
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tab-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.search-box {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 240px;
+  font-size: 0.92rem;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.vocab-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--primary-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.vocab-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15, 76, 129, 0.13);
+}
+.vocab-card.speaking {
+  border-top-color: var(--accent);
+  background: #fffdf5;
+}
+.vocab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pos-tag {
+  background: var(--accent-soft);
+  color: #92400e;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.cat-tag {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.vocab-word {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  cursor: pointer;
+  display: inline-block;
+  padding: 2px 6px;
+  margin: -2px -6px 2px;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.vocab-word:hover {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.vocab-ar {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin: 4px 0 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #f0fdfa;
+  display: none;
+}
+.vocab-ar.show {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+.click-hint {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  direction: rtl;
+  text-align: right;
+}
+.vocab-sent {
+  background: #f8fafc;
+  border-left: 3px solid var(--purple);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  color: #334155;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.vocab-sent:hover {
+  background: #f3e8ff;
+}
+.vocab-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.toggle-all-btn {
+  background: var(--teal);
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.toggle-all-btn:hover { opacity: 0.92; }
+
+.teacher-footer {
+  background: var(--primary-dark);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+.teacher-footer strong { color: #fbbf24; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; align-items: stretch; }
+  .unit-title-box h1 { font-size: 1.25rem; }
+  .meaning-bar { flex-direction: column; align-items: flex-start; }
+}
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+  <header class="teacher-header">
+    <div class="header-inner">
+      <div class="brand-badge">
+        <div class="brand-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+        <div class="brand-sub">Online English Teacher &nbsp;|&nbsp; &#128222; 01090570624</div>
+      </div>
+      <div class="unit-title-box" dir="rtl">
+        <span class="unit-pill">Super Goal 1 &bull; الصف الأول المتوسط &bull; Unit 3</span>
+        <h1>01 • Unit 3 Vocabulary</h1>
+        <p>المفردات والتعبيرات الأساسية مع النطق الأمريكي الطبيعي والترجمة الفورية</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-banner">
+      <h2>مفردات الوحدة الثالثة: What's That? (ما هذا؟)</h2>
+      <p>اضغط على أي <strong>كلمة إنجليزية</strong> لسماع نطقها الطبيعي وإظهار معناها باللغة العربية فوراً، أو اضغط على <strong>Sentence</strong> لسماع الجملة كاملة بصوت واضح وهادئ.</p>
+    </div>
+<div class="mb-ar" id="mbAr" dir="rtl">اضغط على أي كلمة لإظهار معناها</div>
+      <div class="voice-status" id="voiceStatus">🔊 Voice: Ready</div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterVocab('All', this)">All (الكل)</button>
+        <button class="tab-btn" onclick="filterVocab('Nouns', this)">Nouns (الأسماء)</button>
+        <button class="tab-btn" onclick="filterVocab('Reading', this)">Reading (القراءة والعلوم)</button>
+        <button class="tab-btn" onclick="filterVocab('Verbs', this)">Verbs (الأفعال)</button>
+        <button class="tab-btn" onclick="filterVocab('Adjectives', this)">Adjectives (الصفات)</button>
+        <button class="tab-btn" onclick="filterVocab('Pronouns & Expressions', this)">Pronouns &amp; Expressions</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="toggle-all-btn" id="toggleAllArBtn" onclick="toggleAllArabic()">إظهار كل المعاني</button>
+        <input type="text" class="search-box" id="vocabSearch" placeholder="Search English or Arabic..." oninput="searchVocab()" />
+      </div>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </main>
+
+  <footer class="teacher-footer">
+    <div><strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone: <strong>01090570624</strong></div>
+    <div style="margin-top:4px; font-size:0.82rem; color:#94a3b8;">Super Goal 1 &mdash; Unit 3: What's That? &mdash; المراجعة السريعة للمنهج السعودي</div>
+  </footer>
+
+  <script>
+const vocabData = [
+  { cat: "Nouns", pos: "Noun (اسم)", word: "airplane", speak: "airplane", ar: "طائرة", sent: "That is a big airplane." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "bicycle / bike", speak: "bicycle, bike", ar: "دراجة هوائية", sent: "This is my new bicycle." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "calculator", speak: "calculator", ar: "آلة حاسبة", sent: "I use a calculator in math." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "camera", speak: "camera", ar: "كاميرا", sent: "Take a photo with this camera." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "car", speak: "car", ar: "سيارة", sent: "Look at that old car." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "diamond", speak: "diamond", ar: "ماسة / ألماس", sent: "That is a bright diamond." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "dinosaur", speak: "dinosaur", ar: "ديناصور", sent: "The dinosaur is very big." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "egg", speak: "egg", ar: "بيضة", sent: "This is a dinosaur egg." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "fish", speak: "fish", ar: "سمكة", sent: "Look at this fossil fish." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "fossil", speak: "fossil", ar: "أحفورة", sent: "These rocks are old fossils." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "gift shop", speak: "gift shop", ar: "متجر الهدايا", sent: "Buy a gift at the gift shop." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "guide", speak: "guide", ar: "مرشد سياحي", sent: "Tom is our museum guide." },
+  { cat: "Nouns", pos: "Noun (اسم - جمع)", word: "headphones", speak: "headphones", ar: "سماعات الرأس", sent: "These headphones are very nice." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "key", speak: "key", ar: "مفتاح", sent: "This is my house key." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "key chain", speak: "key chain", ar: "سلسلة مفاتيح", sent: "I have two red key chains." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "lamp", speak: "lamp", ar: "مصباح", sent: "That is a pretty lamp." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "meteor", speak: "meteor", ar: "نيزك", sent: "The meteor is from space." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "museum", speak: "museum", ar: "متحف", sent: "Welcome to the science museum." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "painting", speak: "painting", ar: "لوحة فنية", sent: "This painting is very famous." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "pencil", speak: "pencil", ar: "قلم رصاص", sent: "Write with a pencil, please." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "photograph", speak: "photograph", ar: "صورة فوتوغرافية", sent: "Please don't take photographs." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "poster", speak: "poster", ar: "ملصق", sent: "Buy those nice posters." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "radio", speak: "radio", ar: "راديو / مذياع", sent: "It is an old brown radio." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "reproduction", speak: "reproduction", ar: "نسخة طبق الأصل", sent: "This poster is a reproduction." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "sculpture", speak: "sculpture", ar: "تمثال / منحوتة", sent: "That is a modern sculpture." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "skeleton", speak: "skeleton", ar: "هيكل عظمي", sent: "The dinosaur skeleton is huge." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "souvenir", speak: "souvenir", ar: "تذكار", sent: "I want to buy a souvenir." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "telephone", speak: "telephone", ar: "هاتف", sent: "That is an old telephone." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "television", speak: "television", ar: "تلفاز", sent: "They have a small television." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "tote bag", speak: "tote bag", ar: "حقيبة قماشية", sent: "Put the gift in a tote bag." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "toy", speak: "toy", ar: "لعبة", sent: "This lion is a cute toy." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "typewriter", speak: "typewriter", ar: "آلة كاتبة", sent: "My grandfather used a typewriter." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "washing machine", speak: "washing machine", ar: "غسالة ملابس", sent: "That is an old washing machine." },
+  { cat: "Nouns", pos: "Noun (اسم)", word: "watch", speak: "watch", ar: "ساعة يد", sent: "This watch is very nice." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "exhibit", speak: "exhibit", ar: "معرض / معروض", sent: "This museum exhibit is interesting." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "science", speak: "science", ar: "علوم", sent: "We learn science at school." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "technology", speak: "technology", ar: "تكنولوجيا / تقنية", sent: "Modern technology is very helpful." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "spacecraft", speak: "spacecraft", ar: "مركبة فضائية", sent: "The spacecraft went around the moon." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "submarine", speak: "submarine", ar: "غواصة", sent: "You can go inside the submarine." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "invention", speak: "invention", ar: "اختراع", sent: "The airplane is a great invention." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "heart", speak: "heart", ar: "قلب", sent: "See the model of a human heart." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "crater", speak: "crater", ar: "فوهة بركان / حفرة نيزك", sent: "The meteor made a big crater." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "desert", speak: "desert", ar: "صحراء", sent: "The Arabian Desert is very large." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "sky", speak: "sky", ar: "سماء", sent: "Look at the birds in the sky." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "moon", speak: "moon", ar: "قمر", sent: "We see the moon at night." },
+  { cat: "Reading", pos: "Noun (اسم)", word: "sun", speak: "sun", ar: "شمس", sent: "The sun is bright today." },
+  { cat: "Verbs", pos: "Verb (فعل)", word: "buy", speak: "buy", ar: "يشتري", sent: "Let's buy a souvenir here." },
+  { cat: "Verbs", pos: "Verb Phrase (فعل مركب)", word: "check out", speak: "check out", ar: "يتفقد / يلقي نظرة على", sent: "Check out those cool sculptures!" },
+  { cat: "Verbs", pos: "Verb (فعل)", word: "follow", speak: "follow", ar: "يتبع", sent: "Please follow the museum guide." },
+  { cat: "Verbs", pos: "Verb (فعل)", word: "touch", speak: "touch", ar: "يلمس", sent: "Please don't touch the paintings." },
+  { cat: "Adjectives", pos: "Adjective (صفة)", word: "enormous", speak: "enormous", ar: "ضخم جداً / هائل", sent: "The dinosaur is enormous!" },
+  { cat: "Adjectives", pos: "Adjective (صفة)", word: "famous", speak: "famous", ar: "مشهور", sent: "This is a famous museum." },
+  { cat: "Adjectives", pos: "Adjective (صفة)", word: "nice", speak: "nice", ar: "لطيف / جميل", sent: "Those tote bags are nice." },
+  { cat: "Pronouns & Expressions", pos: "Pronoun (اسم إشارة مفرد)", word: "this / that", speak: "this, that", ar: "هذا (للقريب) / ذلك (للبعيد)", sent: "This is a key, and that is a car." },
+  { cat: "Pronouns & Expressions", pos: "Pronoun (اسم إشارة جمع)", word: "these / those", speak: "these, those", ar: "هؤلاء (للقريب) / أولئك (للبعيد)", sent: "These are toys, and those are lamps." },
+  { cat: "Pronouns & Expressions", pos: "Expression (تعبير)", word: "What's this/that?", speak: "What's this? What's that?", ar: "ما هذا؟ / ما ذلك؟", sent: "What's that? It's a radio." },
+  { cat: "Pronouns & Expressions", pos: "Expression (تعبير)", word: "What are these/those?", speak: "What are these? What are those?", ar: "ما هذه (للقريب)؟ / ما تلك (للبعيد)؟", sent: "What are these? They're watches." },
+  { cat: "Pronouns & Expressions", pos: "Expression (تعبير مهذب)", word: "Please...", speak: "Please", ar: "من فضلك...", sent: "Please sit down and listen." }
+];
+
+// Speech Engine (FIXED: SpeechSynthesisUtterance)
+const synth = window.speechSynthesis || null;
+let preferredVoice = null;
+
+function pickBestVoice() {
+  if (!synth) return;
+  const voices = synth.getVoices();
+  if (!voices || !voices.length) return;
+  preferredVoice =
+    voices.find(v => v.lang === 'en-US' && /Natural|Online|Google US English|Samantha|Ava|Aria|Jenny|Microsoft Zira|Alex/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && /Google|Microsoft|Apple/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+  const statusEl = document.getElementById('voiceStatus');
+  if (statusEl && preferredVoice) {
+    statusEl.textContent = '🔊 ' + preferredVoice.name.replace('Microsoft ', '').replace(' Online (Natural)', '');
+  }
+}
+
+if (synth) {
+  pickBestVoice();
+  if (typeof synth.onvoiceschanged !== 'undefined') {
+    synth.onvoiceschanged = pickBestVoice;
+  }
+}
+
+function speakText(text, rate = 0.88, cardEl = null) {
+  if (!synth) {
+    alert('عذراً، المتصفح لا يدعم النطق الصوتي (Web Speech API). يُفضّل استخدام متصفح Chrome أو Edge.');
+    return;
+  }
+  if (!preferredVoice) pickBestVoice();
+  synth.cancel();
+  if (synth.resume) synth.resume();
+
+  document.querySelectorAll('.vocab-card.speaking').forEach(c => c.classList.remove('speaking'));
+  if (cardEl) cardEl.classList.add('speaking');
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+  if (preferredVoice) utter.voice = preferredVoice;
+  utter.onend = () => { if (cardEl) cardEl.classList.remove('speaking'); };
+  utter.onerror = () => { if (cardEl) cardEl.classList.remove('speaking'); };
+  synth.speak(utter);
+}
+
+function showWordMeaning(item, cardEl) {
+  const arBox = cardEl.querySelector('.vocab-ar');
+  if (arBox) arBox.classList.add('show');
+  speakText(item.speak, 0.86, cardEl);
+}
+
+// Render cards safely without inline quote breakage
+const grid = document.getElementById('vocabGrid');
+vocabData.forEach((item) => {
+  const card = document.createElement('div');
+  card.className = 'vocab-card';
+  card.dataset.cat = item.cat;
+  card.dataset.search = (item.word + ' ' + item.ar + ' ' + item.sent).toLowerCase();
+
+  const top = document.createElement('div');
+  top.className = 'vocab-top';
+  top.innerHTML = `<span class="pos-tag">${item.pos}</span><span class="cat-tag">${item.cat}</span>`;
+
+  const wordEl = document.createElement('div');
+  wordEl.className = 'vocab-word';
+  wordEl.textContent = item.word;
+  wordEl.title = 'اضغط للنطق وإظهار المعنى بالعربية';
+  wordEl.addEventListener('click', () => showWordMeaning(item, card));
+
+  const hintEl = document.createElement('div');
+  hintEl.className = 'click-hint';
+  hintEl.textContent = 'اضغط على الكلمة للنطق والمعنى';
+
+  const arEl = document.createElement('div');
+  arEl.className = 'vocab-ar';
+  arEl.setAttribute('dir', 'rtl');
+  arEl.textContent = item.ar;
+
+  const sentEl = document.createElement('div');
+  sentEl.className = 'vocab-sent';
+  sentEl.textContent = '"' + item.sent + '"';
+  sentEl.title = 'اضغط لسماع الجملة';
+  sentEl.addEventListener('click', () => speakText(item.sent, 0.88, card));
+
+  const actions = document.createElement('div');
+  actions.className = 'vocab-actions';
+
+  const btnWord = document.createElement('button');
+  btnWord.className = 'btn btn-audio';
+  btnWord.innerHTML = '&#128266; Word';
+  btnWord.addEventListener('click', () => showWordMeaning(item, card));
+
+  const btnSent = document.createElement('button');
+  btnSent.className = 'btn btn-audio-sent';
+  btnSent.innerHTML = '&#128483; Sentence';
+  btnSent.addEventListener('click', () => speakText(item.sent, 0.88, card));
+
+  actions.appendChild(btnWord);
+  actions.appendChild(btnSent);
+
+  card.appendChild(top);
+  card.appendChild(wordEl);
+  card.appendChild(hintEl);
+  card.appendChild(arEl);
+  card.appendChild(sentEl);
+  card.appendChild(actions);
+
+  grid.appendChild(card);
+});
+
+let allShown = false;
+function toggleAllArabic() {
+  allShown = !allShown;
+  document.querySelectorAll('.vocab-ar').forEach(el => {
+    el.classList.toggle('show', allShown);
+  });
+  document.getElementById('toggleAllArBtn').textContent = allShown ? 'إخفاء كل المعاني' : 'إظهار كل المعاني';
+}
+
+let activeCat = 'All';
+function filterVocab(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyVocabFilters();
+}
+function searchVocab() {
+  applyVocabFilters();
+}
+function applyVocabFilters() {
+  const q = document.getElementById('vocabSearch').value.trim().toLowerCase();
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const matchCat = activeCat === 'All' || card.dataset.cat === activeCat;
+    const matchText = !q || card.dataset.search.includes(q);
+    card.style.display = (matchCat && matchText) ? 'flex' : 'none';
+  });
+}
+  </script>
+</body>
+</html>

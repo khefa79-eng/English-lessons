@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 • Unit 3 Reading — Super Goal 1 Unit 3</title>
+  <style>
+:root {
+  --primary: #0f4c81;
+  --primary-light: #1e6bb8;
+  --primary-dark: #093154;
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --purple: #7c3aed;
+  --purple-soft: #ede9fe;
+  --teal: #0d9488;
+  --teal-soft: #ccfbf1;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  position: relative;
+  min-height: 100vh;
+}
+
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='240'><text x='20' y='120' fill='%230f4c81' font-family='Arial, sans-serif' font-size='15' font-weight='700' transform='rotate(-25 210 120)'>Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</text></svg>");
+  background-repeat: repeat;
+}
+
+.teacher-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 20px 16px;
+  box-shadow: 0 4px 20px rgba(9, 49, 84, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 10px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.brand-name { font-size: 1.08rem; font-weight: 700; color: #fff; }
+.brand-sub { font-size: 0.88rem; color: #e2e8f0; }
+
+.unit-title-box { text-align: right; direction: rtl; }
+.unit-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.unit-title-box h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+.unit-title-box p { margin: 2px 0 0; font-size: 0.92rem; color: #dbeafe; }
+
+.container {
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.intro-banner {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  border-right: 5px solid var(--accent);
+  margin-bottom: 18px;
+  direction: rtl;
+  text-align: right;
+}
+.intro-banner h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--primary); }
+.intro-banner p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+.player-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(9, 49, 84, 0.25);
+  margin-bottom: 14px;
+}
+.player-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.p-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.p-btn:active { transform: scale(0.96); }
+.p-play { background: #10b981; color: #fff; }
+.p-pause { background: #f59e0b; color: #1e293b; }
+.p-resume { background: #38bdf8; color: #0f172a; }
+.p-stop { background: #ef4444; color: #fff; }
+
+.word-banner {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.voice-status {
+  font-size: 0.82rem;
+  color: #78350f;
+  background: rgba(255,255,255,0.8);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.passage-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  font-size: 1.15rem;
+  line-height: 2;
+}
+.sent-block {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-bottom: 1px dashed var(--border);
+  transition: background 0.2s ease;
+}
+.sent-block.active-sent {
+  background: #fef9c3;
+  border-left: 4px solid var(--accent);
+}
+.sent-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sent-text {
+  flex: 1;
+  min-width: 220px;
+}
+.sent-ar-line {
+  direction: rtl;
+  text-align: right;
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.w-tok {
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 5px;
+  transition: background 0.15s ease, color 0.15s ease;
+  display: inline-block;
+}
+.w-tok:hover {
+  background: #dbeafe;
+  color: var(--primary-dark);
+}
+.w-tok.active-word {
+  background: var(--accent);
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-audio { background: #e0f2fe; color: #0369a1; }
+.btn-audio:hover { background: #bae6fd; }
+.btn-reveal { background: var(--primary); color: #fff; margin-top: 10px; }
+.btn-reveal:hover { background: var(--primary-light); }
+
+.answer-box {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  border-left: 4px solid var(--success);
+  color: #064e3b;
+  font-size: 0.95rem;
+}
+.answer-box.open { display: block; animation: fadeIn 0.2s ease; }
+.ar-note { direction: rtl; text-align: right; margin-top: 4px; color: #065f46; }
+
+.q-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary-light);
+}
+.q-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.teacher-footer {
+  background: var(--primary-dark);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+.teacher-footer strong { color: #fbbf24; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; align-items: stretch; }
+  .unit-title-box h1 { font-size: 1.25rem; }
+}
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+  <header class="teacher-header">
+    <div class="header-inner">
+      <div class="brand-badge">
+        <div class="brand-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+        <div class="brand-sub">Online English Teacher &nbsp;|&nbsp; &#128222; 01090570624</div>
+      </div>
+      <div class="unit-title-box" dir="rtl">
+        <span class="unit-pill">Super Goal 1 &bull; الصف الأول المتوسط &bull; Unit 3</span>
+        <h1>03 • Unit 3 Reading</h1>
+        <p>قطعة القراءة التفاعلية مع النطق كلمة بكلمة والمشغل الصوتي و10 أسئلة</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-banner">
+      <h2>قطعة القراءة التفاعلية: Museum of Science (متحف العلوم)</h2>
+      <p>اضغط على أي <strong>كلمة</strong> داخل النص لسماع نطقها الطبيعي ومعرفة معناها بالعربية فوراً، أو استخدم مشغل الصوت بالأعلى لقراءة القطعة كاملة مع أزرار التشغيل والإيقاف المؤقت والاستئناف.</p>
+    </div>
+
+    <div class="player-bar">
+      <div><strong>&#127911; Full Passage Audio Player</strong> <span id="playerStatus" style="font-size:0.85rem; color:#bae6fd; margin-left:8px;">Ready</span></div>
+      <div class="player-controls">
+        <button class="p-btn p-play" type="button" onclick="playPassage()">&#9654; Play</button>
+        <button class="p-btn p-pause" type="button" onclick="pausePassage()">&#10074;&#10074; Pause</button>
+        <button class="p-btn p-resume" type="button" onclick="resumePassage()">&#9654; Resume</button>
+        <button class="p-btn p-stop" type="button" onclick="stopPassage()">&#9632; Stop</button>
+      </div>
+    </div>
+
+    <div class="word-banner" id="wordBanner">
+      <div><strong>Clicked Word:</strong> <span id="wbEn" style="color:var(--primary-dark); font-weight:800; font-size:1.1rem;">Click any word below</span></div>
+      <div dir="rtl"><strong>المعنى بالعربية:</strong> <span id="wbAr" style="color:var(--teal); font-weight:800; font-size:1.15rem;">اضغط على أي كلمة</span></div>
+      <div class="voice-status" id="voiceStatus">🔊 Voice: Ready</div>
+    </div>
+
+    <div class="passage-card" id="passageCard"></div>
+
+    <h2 style="color:var(--primary-dark); margin:24px 0 12px;">Comprehension Questions (10 أسئلة فهم على القطعة)</h2>
+    <div id="questionsList">
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q1</span> What is the main topic of the reading passage?</div>
+        <div style="margin-top:6px; color:#334155;">a) A shopping mall &nbsp; b) The Museum of Science &nbsp; c) A school trip &nbsp; d) A zoo</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) The Museum of Science</div><div class="ar-note">القطعة تتحدث عن متحف العلوم ومعروضاته.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q2</span> The museum has things from the world of _____.</div>
+        <div style="margin-top:6px; color:#334155;">a) sports and music &nbsp; b) science and technology &nbsp; c) cooking and food &nbsp; d) fashion</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) science and technology</div><div class="ar-note">تذكر الفقرة الأولى: from the world of science and technology.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q3</span> How many exhibits can visitors see at the museum?</div>
+        <div style="margin-top:6px; color:#334155;">a) Over 200 &nbsp; b) Over 800 &nbsp; c) Over 2,000 &nbsp; d) Over 1,944</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) Over 800</div><div class="ar-note">يحتوي المتحف على أكثر من 800 معروض (over 800 exhibits) و2,000 وحدة تفاعلية.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q4</span> The six-meter model is of a _____.</div>
+        <div style="margin-top:6px; color:#334155;">a) human heart &nbsp; b) dinosaur &nbsp; c) spacecraft &nbsp; d) submarine</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> a) human heart</div><div class="ar-note">النموذج الذي يبلغ طوله 6 أمتار هو لقلب بشري (human heart).</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q5</span> True or False: Visitors can see the first spacecraft to go around the moon.</div>
+        <div style="margin-top:6px; color:#334155;">a) True &nbsp; b) False</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> a) True</div><div class="ar-note">صحيح، يمكنك رؤية أول مركبة فضائية دارت حول القمر.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q6</span> Where is the German submarine from?</div>
+        <div style="margin-top:6px; color:#334155;">a) World War I &nbsp; b) World War II, 1944 &nbsp; c) Ancient Greece &nbsp; d) The moon</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) World War II, 1944</div><div class="ar-note">الغواصة الألمانية من الحرب العالمية الثانية عام 1944.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q7</span> True or False: Leonardo da Vinci was only a scientist and not a painter.</div>
+        <div style="margin-top:6px; color:#334155;">a) True &nbsp; b) False</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) False</div><div class="ar-note">خطأ، تصفه القطعة بأنه الرسام الشهير (the famous painter) صاحب الاختراعات.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q8</span> What is the special exhibit about Leonardo da Vinci showing?</div>
+        <div style="margin-top:6px; color:#334155;">a) His submarines &nbsp; b) His inventions &nbsp; c) His cars &nbsp; d) His films</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) His inventions</div><div class="ar-note">المعرض يعرض اختراعات الرسام الشهير ليوناردو دافنشي.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q9</span> What is the film in the Omnimax 3-D Theater about?</div>
+        <div style="margin-top:6px; color:#334155;">a) Space &nbsp; b) Greece &nbsp; c) Dinosaurs &nbsp; d) Oceans</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) Greece</div><div class="ar-note">الفيلم يأخذ المشاهدين في رحلة إلى اليونان (Greece)، مهد الحضارة الغربية.</div></div>
+      </div>
+      <div class="q-card">
+        <div style="font-weight:700; font-size:1.02rem;"><span class="q-num">Q10</span> According to the text, Greece is the birthplace of _____.</div>
+        <div style="margin-top:6px; color:#334155;">a) modern technology &nbsp; b) Western civilization &nbsp; c) space travel &nbsp; d) 3-D movies</div>
+        <button class="btn btn-reveal" type="button" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Answer:</strong> b) Western civilization</div><div class="ar-note">اليونان موصوفة بأنها مهد الحضارة الغربية (birthplace of Western civilization).</div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="teacher-footer">
+    <div><strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone: <strong>01090570624</strong></div>
+    <div style="margin-top:4px; font-size:0.82rem; color:#94a3b8;">Super Goal 1 &mdash; Unit 3: What's That? &mdash; المراجعة السريعة للمنهج السعودي</div>
+  </footer>
+
+  <script>
+const passageData = [
+  {
+    en: "Museum of Science",
+    ar: "متحف العلوم",
+    words: [["Museum","متحف"], ["of","لـ / من"], ["Science","العلوم"]]
+  },
+  {
+    en: "The museum has a lot of things from the world of science and technology.",
+    ar: "يحتوي المتحف على الكثير من الأشياء من عالم العلوم والتكنولوجيا.",
+    words: [["The","الـ"], ["museum","متحف"], ["has","يمتلك / يحتوي"], ["a","أداة نكرة"], ["lot","الكثير"], ["of","من"], ["things","أشياء"], ["from","من"], ["the","الـ"], ["world","عالم"], ["of","لـ"], ["science","العلوم"], ["and","و"], ["technology.","التكنولوجيا"]]
+  },
+  {
+    en: "See over 800 exhibits and over 2,000 interactive units.",
+    ar: "شاهد أكثر من 800 معروض وأكثر من 2000 وحدة تفاعلية.",
+    words: [["See","شاهد / انظر"], ["over","أكثر من"], ["800","800"], ["exhibits","معروضات"], ["and","و"], ["over","أكثر من"], ["2,000","2,000"], ["interactive","تفاعلية"], ["units.","وحدات"]]
+  },
+  {
+    en: "Walk through the six-meter model of a human heart.",
+    ar: "امشِ عبر نموذج لقلب بشري يبلغ طوله ستة أمتار.",
+    words: [["Walk","امشِ"], ["through","عبر / خلال"], ["the","الـ"], ["six-meter","بطول ستة أمتار"], ["model","نموذج"], ["of","لـ / من"], ["a","أداة نكرة"], ["human","بشري"], ["heart.","قلب"]]
+  },
+  {
+    en: "See the first spacecraft to go around the moon!",
+    ar: "شاهد أول مركبة فضائية دارت حول القمر!",
+    words: [["See","شاهد / انظر"], ["the","الـ"], ["first","أول"], ["spacecraft","مركبة فضائية"], ["to","لـ / إلى"], ["go","يذهب / يدور"], ["around","حول"], ["the","الـ"], ["moon!","القمر"]]
+  },
+  {
+    en: "Go inside a German submarine from World War II, 1944.",
+    ar: "ادخل إلى غواصة ألمانية من الحرب العالمية الثانية، عام 1944.",
+    words: [["Go","اذهب / ادخل"], ["inside","داخل"], ["a","أداة نكرة"], ["German","ألمانية"], ["submarine","غواصة"], ["from","من"], ["World","عالم"], ["War","حرب"], ["II,","الثانية"], ["1944.","1944"]]
+  },
+  {
+    en: "Special Attractions: Now Open! LEONARDO DA VINCI exhibit.",
+    ar: "معالم جذب خاصة: مفتوح الآن! معرض ليوناردو دافنشي.",
+    words: [["Special","خاصة"], ["Attractions:","معالم جذب"], ["Now","الآن"], ["Open!","مفتوح"], ["LEONARDO","ليوناردو"], ["DA","دا"], ["VINCI","فينشي"], ["exhibit.","معرض"]]
+  },
+  {
+    en: "Discover the inventions of the famous painter—a man truly before his time!",
+    ar: "اكتشف اختراعات الرسام الشهير — رجل سبق عصره حقاً!",
+    words: [["Discover","اكتشف"], ["the","الـ"], ["inventions","اختراعات"], ["of","لـ"], ["the","الـ"], ["famous","مشهور"], ["painter—a","رسام"], ["man","رجل"], ["truly","حقاً"], ["before","قبل"], ["his","وقته / ضمير ملكية"], ["time!","عصره / وقته"]]
+  },
+  {
+    en: "Omnimax 3-D Theater — Greece.",
+    ar: "مسرح أومنيماكس ثلاثي الأبعاد — اليونان.",
+    words: [["Omnimax","أومنيماكس"], ["3-D","ثلاثي الأبعاد"], ["Theater","مسرح"], ["—","—"], ["Greece.","اليونان"]]
+  },
+  {
+    en: "See the film, and take a journey back in time to the birthplace of Western civilization.",
+    ar: "شاهد الفيلم، وخذ رحلة عبر الزمن إلى مهد الحضارة الغربية.",
+    words: [["See","شاهد"], ["the","الـ"], ["film,","فيلم"], ["and","و"], ["take","خذ"], ["a","أداة نكرة"], ["journey","رحلة"], ["back","للخلف / عبر"], ["in","في"], ["time","الزمن"], ["to","إلى"], ["the","الـ"], ["birthplace","مهد / مسقط رأس"], ["of","لـ"], ["Western","الغربية"], ["civilization.","الحضارة"]]
+  }
+];
+
+const synth = window.speechSynthesis || null;
+let preferredVoice = null;
+let currentIdx = 0;
+let isPlaying = false;
+let isPaused = false;
+
+function pickBestVoice() {
+  if (!synth) return;
+  const voices = synth.getVoices();
+  if (!voices || !voices.length) return;
+  preferredVoice =
+    voices.find(v => v.lang === 'en-US' && /Natural|Online|Google US English|Samantha|Ava|Aria|Jenny|Microsoft Zira|Alex/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && /Google|Microsoft|Apple/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+  const statusEl = document.getElementById('voiceStatus');
+  if (statusEl && preferredVoice) {
+    statusEl.textContent = '🔊 ' + preferredVoice.name.replace('Microsoft ', '').replace(' Online (Natural)', '');
+  }
+}
+
+if (synth) {
+  pickBestVoice();
+  if (typeof synth.onvoiceschanged !== 'undefined') {
+    synth.onvoiceschanged = pickBestVoice;
+  }
+}
+
+function speakText(text, rate = 0.88) {
+  if (!synth) {
+    alert('عذراً، المتصفح لا يدعم النطق الصوتي (Web Speech API). يُفضّل استخدام Chrome أو Edge.');
+    return;
+  }
+  if (!preferredVoice) pickBestVoice();
+  synth.cancel();
+  if (synth.resume) synth.resume();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+  if (preferredVoice) utter.voice = preferredVoice;
+  synth.speak(utter);
+}
+
+// Render passage safely with addEventListener
+const card = document.getElementById('passageCard');
+passageData.forEach((s, idx) => {
+  const block = document.createElement('div');
+  block.className = 'sent-block';
+  block.id = 'sent-' + idx;
+
+  const header = document.createElement('div');
+  header.className = 'sent-header';
+
+  const textWrap = document.createElement('div');
+  textWrap.className = 'sent-text';
+
+  s.words.forEach(([w, ar]) => {
+    const span = document.createElement('span');
+    span.className = 'w-tok';
+    span.textContent = w + ' ';
+    span.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const clean = w.replace(/[.,!?:;"'()—–]/g, ' ').trim();
+      if (!clean) return;
+      document.querySelectorAll('.w-tok.active-word').forEach(el => el.classList.remove('active-word'));
+      span.classList.add('active-word');
+      document.getElementById('wbEn').textContent = clean;
+      document.getElementById('wbAr').textContent = ar;
+      stopPassage(false);
+      speakText(clean, 0.86);
+    });
+    textWrap.appendChild(span);
+  });
+
+  const btnListen = document.createElement('button');
+  btnListen.className = 'btn btn-audio';
+  btnListen.type = 'button';
+  btnListen.innerHTML = '&#128266; Listen';
+  btnListen.addEventListener('click', () => {
+    stopPassage(false);
+    highlightSent(idx);
+    speakText(s.en, 0.88);
+  });
+
+  header.appendChild(textWrap);
+  header.appendChild(btnListen);
+
+  const arLine = document.createElement('div');
+  arLine.className = 'sent-ar-line';
+  arLine.setAttribute('dir', 'rtl');
+  arLine.textContent = s.ar;
+
+  block.appendChild(header);
+  block.appendChild(arLine);
+  card.appendChild(block);
+});
+
+function highlightSent(idx) {
+  document.querySelectorAll('.sent-block').forEach(el => el.classList.remove('active-sent'));
+  const el = document.getElementById('sent-' + idx);
+  if (el) el.classList.add('active-sent');
+}
+
+function speakSentenceAt(idx) {
+  if (!isPlaying || isPaused) return;
+  if (idx >= passageData.length) {
+    stopPassage(true);
+    return;
+  }
+  currentIdx = idx;
+  highlightSent(idx);
+  document.getElementById('playerStatus').textContent = 'Reading ' + (idx + 1) + ' / ' + passageData.length;
+  synth.cancel();
+  if (synth.resume) synth.resume();
+
+  const utter = new SpeechSynthesisUtterance(passageData[idx].en);
+  utter.lang = 'en-US';
+  utter.rate = 0.88;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+  if (preferredVoice) utter.voice = preferredVoice;
+  utter.onend = () => {
+    if (isPlaying && !isPaused) {
+      speakSentenceAt(idx + 1);
+    }
+  };
+  synth.speak(utter);
+}
+
+function playPassage() {
+  if (!synth) return;
+  isPlaying = true;
+  isPaused = false;
+  currentIdx = 0;
+  speakSentenceAt(0);
+}
+
+function pausePassage() {
+  if (!isPlaying || !synth) return;
+  isPaused = true;
+  synth.cancel();
+  document.getElementById('playerStatus').textContent = 'Paused at ' + (currentIdx + 1);
+}
+
+function resumePassage() {
+  if (!synth) return;
+  if (!isPlaying && currentIdx === 0) {
+    playPassage();
+    return;
+  }
+  isPlaying = true;
+  isPaused = false;
+  speakSentenceAt(currentIdx);
+}
+
+function stopPassage(resetStatus = true) {
+  isPlaying = false;
+  isPaused = false;
+  currentIdx = 0;
+  if (synth) synth.cancel();
+  document.querySelectorAll('.sent-block').forEach(el => el.classList.remove('active-sent'));
+  if (resetStatus) {
+    document.getElementById('playerStatus').textContent = 'Stopped';
+  }
+}
+
+function toggleAnswer(btn) {
+  const card = btn.closest('.q-card');
+  const box = card.querySelector('.answer-box');
+  const isOpen = box.classList.toggle('open');
+  btn.textContent = isOpen ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+}
+  </script>
+</body>
+</html>

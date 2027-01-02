@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 • Unit 3 Comprehensive Exam — Super Goal 1 Unit 3</title>
+  <style>
+:root {
+  --primary: #0f4c81;
+  --primary-light: #1e6bb8;
+  --primary-dark: #093154;
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --purple: #7c3aed;
+  --purple-soft: #ede9fe;
+  --teal: #0d9488;
+  --teal-soft: #ccfbf1;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  position: relative;
+  min-height: 100vh;
+}
+
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='240'><text x='20' y='120' fill='%230f4c81' font-family='Arial, sans-serif' font-size='15' font-weight='700' transform='rotate(-25 210 120)'>Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</text></svg>");
+  background-repeat: repeat;
+}
+
+.teacher-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 20px 16px;
+  box-shadow: 0 4px 20px rgba(9, 49, 84, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 10px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.brand-name { font-size: 1.08rem; font-weight: 700; color: #fff; }
+.brand-sub { font-size: 0.88rem; color: #e2e8f0; }
+
+.unit-title-box { text-align: right; direction: rtl; }
+.unit-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.unit-title-box h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+.unit-title-box p { margin: 2px 0 0; font-size: 0.92rem; color: #dbeafe; }
+
+.container {
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.intro-banner {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  border-right: 5px solid var(--accent);
+  margin-bottom: 18px;
+  direction: rtl;
+  text-align: right;
+}
+.intro-banner h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--primary); }
+.intro-banner p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+.toolbar {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  border: 2px solid var(--border);
+}
+
+.toolbar-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voice-status {
+  font-size: 0.82rem;
+  color: #78350f;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-audio { background: #e0f2fe; color: #0369a1; padding: 6px 11px; font-size: 0.84rem; }
+.btn-audio:hover { background: #bae6fd; }
+.btn-outline { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { background: #e2e8f0; }
+
+.exam-sec-title {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  margin: 26px 0 14px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(15, 76, 129, 0.15);
+}
+
+.q-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary-light);
+}
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.q-title {
+  flex: 1;
+  min-width: 220px;
+  font-weight: 700;
+  font-size: 1.03rem;
+  color: var(--text);
+}
+
+.q-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.q-opts {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 0.96rem;
+}
+
+.btn-reveal {
+  background: var(--primary);
+  color: #fff;
+  margin-top: 12px;
+}
+.btn-reveal:hover { background: var(--primary-light); }
+
+.answer-box {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  border-left: 4px solid var(--success);
+  color: #064e3b;
+  font-size: 0.95rem;
+}
+.answer-box.open { display: block; animation: fadeIn 0.2s ease; }
+.ar-note { direction: rtl; text-align: right; margin-top: 4px; color: #065f46; }
+
+.teacher-footer {
+  background: var(--primary-dark);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+.teacher-footer strong { color: #fbbf24; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; align-items: stretch; }
+  .unit-title-box h1 { font-size: 1.25rem; }
+}
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+  <header class="teacher-header">
+    <div class="header-inner">
+      <div class="brand-badge">
+        <div class="brand-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+        <div class="brand-sub">Online English Teacher &nbsp;|&nbsp; &#128222; 01090570624</div>
+      </div>
+      <div class="unit-title-box" dir="rtl">
+        <span class="unit-pill">Super Goal 1 &bull; الصف الأول المتوسط &bull; Unit 3</span>
+        <h1>04 • Unit 3 Comprehensive Exam</h1>
+        <p>الاختبار الشامل للوحدة الثالثة — 36 سؤالاً متنوعاً بإجابات نموذجية مخفية</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-banner">
+      <h2>الاختبار الشامل للوحدة الثالثة — What's That?</h2>
+      <p>يغطي هذا الاختبار <strong>36 سؤالاً</strong> شاملة لجميع مهارات الوحدة الثالثة (أسئلة عامة، مفردات، قواعد، إملاء، وقراءة). جميع الإجابات مخفية تحت زر <strong>إظهار الإجابة</strong>؛ كما يمكنك الاستماع لأي سؤال بالضغط على زر <strong>Listen</strong>.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-btns">
+        <button class="btn btn-primary" type="button" onclick="toggleAll(true)">إظهار جميع الإجابات</button>
+        <button class="btn btn-outline" type="button" onclick="toggleAll(false)">إخفاء جميع الإجابات</button>
+      </div>
+      <div class="voice-status" id="voiceStatus">🔊 Voice: Ready</div>
+    </div>
+
+    <div id="examContainer"></div>
+  </main>
+
+  <footer class="teacher-footer">
+    <div><strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone: <strong>01090570624</strong></div>
+    <div style="margin-top:4px; font-size:0.82rem; color:#94a3b8;">Super Goal 1 &mdash; Unit 3: What's That? &mdash; المراجعة السريعة للمنهج السعودي</div>
+  </footer>
+
+  <script>
+const sections = [
+  {
+    title: "Section A: General Questions & Functional Language (6 Questions)",
+    items: [
+      { q: "What's this? (It's a calculator / They're calculators)", opts: "a) It's a calculator &nbsp; b) They're calculators &nbsp; c) He's a calculator &nbsp; d) Yes, it is", ans: "a) It's a calculator", ar: "السؤال بـ this للمفرد فتكون الإجابة It's a..." },
+      { q: "What are those?", opts: "a) It's a watch &nbsp; b) That's a watch &nbsp; c) They're watches &nbsp; d) I'm fine", ans: "c) They're watches", ar: "السؤال عن الجمع (those) يجاب عليه بـ They're + جمع." },
+      { q: "Thank you for the gift! &rarr; _____", opts: "a) No, thanks &nbsp; b) You're welcome &nbsp; c) Goodbye &nbsp; d) Sit down", ans: "b) You're welcome", ar: "الرد الطبيعي على Thank you هو You're welcome (عفواً)." },
+      { q: "In a museum, the guide says: '_____ the sculptures.'", opts: "a) Don't touch &nbsp; b) Touch not &nbsp; c) Doesn't touch &nbsp; d) No touching you", ans: "a) Don't touch", ar: "في المتحف يمنع لمس المعروضات بصيغة النهي Don't + verb." },
+      { q: "Choose the polite request:", opts: "a) Sit down! &nbsp; b) Please sit down. &nbsp; c) Sits down. &nbsp; d) Don't you sit.", ans: "b) Please sit down.", ar: "إضافة Please تجعل الأمر طلباً مهذباً." },
+      { q: "What does the museum guide say to start the tour?", opts: "a) Follow me. &nbsp; b) Good night. &nbsp; c) Go home. &nbsp; d) Don't look.", ans: "a) Follow me.", ar: "يقول المرشد Follow me (اتبعوني) لبدء الجولة." }
+    ]
+  },
+  {
+    title: "Section B: Vocabulary (10 Questions)",
+    items: [
+      { q: "A device you use to solve math problems is a _____.", opts: "a) camera &nbsp; b) calculator &nbsp; c) lamp &nbsp; d) bicycle", ans: "b) calculator", ar: "الآلة الحاسبة (calculator) تستخدم لحل المسائل الرياضية." },
+      { q: "An object from outer space that lands on Earth is a _____.", opts: "a) key chain &nbsp; b) meteorite &nbsp; c) poster &nbsp; d) watch", ans: "b) meteorite", ar: "النيزك (meteorite) جسم من الفضاء الخارجي." },
+      { q: "A huge ancient animal that lived millions of years ago is a _____.", opts: "a) fish &nbsp; b) parrot &nbsp; c) dinosaur &nbsp; d) cat", ans: "c) dinosaur", ar: "الديناصور (dinosaur) حيوان ضخم قديم." },
+      { q: "You put your keys on a _____.", opts: "a) key chain &nbsp; b) fossil &nbsp; c) submarine &nbsp; d) painting", ans: "a) key chain", ar: "سلسلة المفاتيح (key chain)." },
+      { q: "You use a _____ to take photographs.", opts: "a) telephone &nbsp; b) camera &nbsp; c) airplane &nbsp; d) sculpture", ans: "b) camera", ar: "الكاميرا (camera) تستخدم لالتقاط الصور." },
+      { q: "A place where you buy gifts and souvenirs inside a museum is a _____.", opts: "a) souvenir shop &nbsp; b) cafeteria &nbsp; c) school &nbsp; d) library", ans: "a) souvenir shop", ar: "متجر الهدايا التذكارية (souvenir shop)." },
+      { q: "The remains of ancient plants or animals in rock are called _____.", opts: "a) bicycles &nbsp; b) fossils &nbsp; c) watches &nbsp; d) lamps", ans: "b) fossils", ar: "الأحفوريات (fossils) بقايا قديمة في الصخور." },
+      { q: "A vehicle that travels underwater is a _____.", opts: "a) airplane &nbsp; b) submarine &nbsp; c) car &nbsp; d) bus", ans: "b) submarine", ar: "الغواصة (submarine) تسافر تحت الماء." },
+      { q: "The opposite of 'small' (used for the dinosaur skeleton) is _____.", opts: "a) huge / enormous &nbsp; b) short &nbsp; c) old &nbsp; d) cheap", ans: "a) huge / enormous", ar: "عكس صغير هو ضخم (huge / enormous)." },
+      { q: "A device you use to listen to music or news is a _____.", opts: "a) radio &nbsp; b) pen &nbsp; c) book &nbsp; d) chair", ans: "a) radio", ar: "الراديو (radio) للاستماع للأخبار والموسيقى." }
+    ]
+  },
+  {
+    title: "Section C: Grammar (10 Questions)",
+    items: [
+      { q: "_____ is my pencil right here in my hand.", opts: "a) That &nbsp; b) This &nbsp; c) These &nbsp; d) Those", ans: "b) This", ar: "مفرد وقريب = This." },
+      { q: "_____ are my books over there on the desk.", opts: "a) This &nbsp; b) That &nbsp; c) These &nbsp; d) Those", ans: "d) Those", ar: "جمع وبعيد = Those." },
+      { q: "Look! It's _____ enormous egg.", opts: "a) a &nbsp; b) an &nbsp; c) the &nbsp; d) —", ans: "b) an", ar: "الصفة enormous تبدأ بصوت متحرك (e) لذا نستخدم an." },
+      { q: "I have _____ watch and _____ umbrella.", opts: "a) a / a &nbsp; b) an / a &nbsp; c) a / an &nbsp; d) the / a", ans: "c) a / an", ar: "watch تبدأ بساكن (a) وumbrella تبدأ بمتحرك (an)." },
+      { q: "_____ open the window. It's cold!", opts: "a) No &nbsp; b) Not &nbsp; c) Don't &nbsp; d) Doesn't", ans: "c) Don't", ar: "النهي يكون بـ Don't + الفعل في المصدر." },
+      { q: "_____ careful! That sculpture is fragile.", opts: "a) Be &nbsp; b) Is &nbsp; c) Are &nbsp; d) Being", ans: "a) Be", ar: "صيغة الأمر من فعل يكون هي Be (كن حذراً)." },
+      { q: "_____ sun rises in the east.", opts: "a) A &nbsp; b) An &nbsp; c) The &nbsp; d) Those", ans: "c) The", ar: "الأشياء الفريدة من نوعها تأخذ the." },
+      { q: "My brother is at _____ home today.", opts: "a) a &nbsp; b) an &nbsp; c) the &nbsp; d) no article", ans: "d) no article", ar: "لا نستخدم أداة قبل كلمة home." },
+      { q: "Do as shown: That is a painting. (Make plural)", opts: "", ans: "Those are paintings.", ar: "تحول That إلى Those وis إلى are ونجمع painting إلى paintings." },
+      { q: "Do as shown: This is a key chain. (Write a question)", opts: "", ans: "What is this?", ar: "للسؤال عن المفرد القريب نستخدم What is this?" }
+    ]
+  },
+  {
+    title: "Section D: Orthography / Spelling & Missing Letters (5 Questions)",
+    items: [
+      { q: "Choose the correct missing letters: m _ s _ um", opts: "a) u / e &nbsp; b) o / i &nbsp; c) a / e &nbsp; d) e / u", ans: "a) u / e (museum)", ar: "الإملاء الصحيح: museum (متحف)." },
+      { q: "Choose the correct missing letters: c _ lc _ lator", opts: "a) a / u &nbsp; b) e / o &nbsp; c) o / u &nbsp; d) a / e", ans: "a) a / u (calculator)", ar: "الإملاء الصحيح: calculator (آلة حاسبة)." },
+      { q: "Choose the correct missing letters: d _ nos _ ur", opts: "a) i / a &nbsp; b) e / o &nbsp; c) a / i &nbsp; d) i / e", ans: "a) i / a (dinosaur)", ar: "الإملاء الصحيح: dinosaur (ديناصور)." },
+      { q: "Choose the correct missing letters: s _ uvenir", opts: "a) o &nbsp; b) u &nbsp; c) a &nbsp; d) e", ans: "a) o (souvenir)", ar: "الإملاء الصحيح: souvenir (تذكار)." },
+      { q: "Which word is spelled correctly?", opts: "a) bycicle &nbsp; b) bicycle &nbsp; c) bicecle &nbsp; d) bycykle", ans: "b) bicycle", ar: "الإملاء الصحيح لكلمة دراجة هو bicycle." }
+    ]
+  },
+  {
+    title: "Section E: Reading Comprehension (5 Questions — Museum of Science)",
+    items: [
+      { q: "The Museum of Science has over _____ interactive units.", opts: "a) 800 &nbsp; b) 1,944 &nbsp; c) 2,000 &nbsp; d) 6", ans: "c) 2,000", ar: "يحتوي المتحف على أكثر من 2,000 وحدة تفاعلية." },
+      { q: "Visitors can walk through a model of a human _____.", opts: "a) brain &nbsp; b) heart &nbsp; c) hand &nbsp; d) ear", ans: "b) heart", ar: "نموذج لقلب بشري (human heart) بطول 6 أمتار." },
+      { q: "True or False: The German submarine is from 1944.", opts: "a) True &nbsp; b) False", ans: "a) True", ar: "صحيح، من الحرب العالمية الثانية عام 1944." },
+      { q: "True or False: The Leonardo da Vinci exhibit is about cars only.", opts: "a) True &nbsp; b) False", ans: "b) False", ar: "خطأ، المعرض عن اختراعات الرسام الشهير ليوناردو دافنشي." },
+      { q: "The 3-D theater shows a film about _____.", opts: "a) Germany &nbsp; b) Greece &nbsp; c) China &nbsp; d) Egypt", ans: "b) Greece", ar: "الفيلم يعرض رحلة إلى اليونان (Greece)." }
+    ]
+  }
+];
+
+const synth = window.speechSynthesis || null;
+let preferredVoice = null;
+
+function pickBestVoice() {
+  if (!synth) return;
+  const voices = synth.getVoices();
+  if (!voices || !voices.length) return;
+  preferredVoice =
+    voices.find(v => v.lang === 'en-US' && /Natural|Online|Google US English|Samantha|Ava|Aria|Jenny|Microsoft Zira|Alex/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && /Google|Microsoft|Apple/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+  const statusEl = document.getElementById('voiceStatus');
+  if (statusEl && preferredVoice) {
+    statusEl.textContent = '🔊 ' + preferredVoice.name.replace('Microsoft ', '').replace(' Online (Natural)', '');
+  }
+}
+
+if (synth) {
+  pickBestVoice();
+  if (typeof synth.onvoiceschanged !== 'undefined') {
+    synth.onvoiceschanged = pickBestVoice;
+  }
+}
+
+function speakText(text, rate = 0.88) {
+  if (!synth) {
+    alert('عذراً، المتصفح لا يدعم النطق الصوتي (Web Speech API). يُفضّل استخدام Chrome أو Edge.');
+    return;
+  }
+  if (!preferredVoice) pickBestVoice();
+  synth.cancel();
+  if (synth.resume) synth.resume();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+  if (preferredVoice) utter.voice = preferredVoice;
+  synth.speak(utter);
+}
+
+const container = document.getElementById('examContainer');
+let qCounter = 1;
+sections.forEach(sec => {
+  const h = document.createElement('div');
+  h.className = 'exam-sec-title';
+  h.textContent = sec.title;
+  container.appendChild(h);
+
+  sec.items.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    const header = document.createElement('div');
+    header.className = 'q-header';
+
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.innerHTML = `<span class="q-num">Q${qCounter++}</span> ${it.q}`;
+
+    const btnAudio = document.createElement('button');
+    btnAudio.className = 'btn btn-audio';
+    btnAudio.type = 'button';
+    btnAudio.innerHTML = '&#128266; Listen';
+    btnAudio.addEventListener('click', () => {
+      const cleanQ = it.q.replace(/<[^>]*>/g, '').replace(/&rarr;/g, ' ').replace(/_{2,}/g, 'blank');
+      speakText(cleanQ, 0.88);
+    });
+
+    header.appendChild(title);
+    header.appendChild(btnAudio);
+    card.appendChild(header);
+
+    if (it.opts) {
+      const opts = document.createElement('div');
+      opts.className = 'q-opts';
+      opts.innerHTML = it.opts;
+      card.appendChild(opts);
+    }
+
+    const btnRev = document.createElement('button');
+    btnRev.className = 'btn btn-reveal';
+    btnRev.type = 'button';
+    btnRev.textContent = 'إظهار الإجابة / Show Answer';
+
+    const ansBox = document.createElement('div');
+    ansBox.className = 'answer-box';
+    ansBox.innerHTML = `<div><strong>Model Answer:</strong> ${it.ans}</div><div class="ar-note">${it.ar}</div>`;
+
+    btnRev.addEventListener('click', () => {
+      const isOpen = ansBox.classList.toggle('open');
+      btnRev.textContent = isOpen ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+    });
+
+    card.appendChild(btnRev);
+    card.appendChild(ansBox);
+    container.appendChild(card);
+  });
+});
+
+function toggleAll(show) {
+  document.querySelectorAll('.q-card').forEach(card => {
+    const box = card.querySelector('.answer-box');
+    const btn = card.querySelector('.btn-reveal');
+    if (show) {
+      box.classList.add('open');
+      btn.textContent = 'إخفاء الإجابة / Hide Answer';
+    } else {
+      box.classList.remove('open');
+      btn.textContent = 'إظهار الإجابة / Show Answer';
+    }
+  });
+}
+  </script>
+</body>
+</html>

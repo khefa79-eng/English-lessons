@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 • Unit 3 Grammar — Super Goal 1 Unit 3</title>
+  <style>
+:root {
+  --primary: #0f4c81;
+  --primary-light: #1e6bb8;
+  --primary-dark: #093154;
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --purple: #7c3aed;
+  --purple-soft: #ede9fe;
+  --teal: #0d9488;
+  --teal-soft: #ccfbf1;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  position: relative;
+  min-height: 100vh;
+}
+
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='240'><text x='20' y='120' fill='%230f4c81' font-family='Arial, sans-serif' font-size='15' font-weight='700' transform='rotate(-25 210 120)'>Mrs. Kheffa El-Etriby | Online English Teacher | 01090570624</text></svg>");
+  background-repeat: repeat;
+}
+
+.teacher-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 20px 16px;
+  box-shadow: 0 4px 20px rgba(9, 49, 84, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 10px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.brand-name { font-size: 1.08rem; font-weight: 700; color: #fff; }
+.brand-sub { font-size: 0.88rem; color: #e2e8f0; }
+
+.unit-title-box { text-align: right; direction: rtl; }
+.unit-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.unit-title-box h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+.unit-title-box p { margin: 2px 0 0; font-size: 0.92rem; color: #dbeafe; }
+
+.container {
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.intro-banner {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  border-right: 5px solid var(--accent);
+  margin-bottom: 18px;
+  direction: rtl;
+  text-align: right;
+}
+.intro-banner h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--primary); }
+.intro-banner p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+.voice-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+}
+.voice-status {
+  font-size: 0.85rem;
+  color: #78350f;
+  background: rgba(255,255,255,0.8);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-audio { background: #e0f2fe; color: #0369a1; }
+.btn-audio:hover { background: #bae6fd; }
+.btn-reveal { background: var(--primary); color: #fff; margin-top: 10px; }
+.btn-reveal:hover { background: var(--primary-light); }
+
+.answer-box {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  border-left: 4px solid var(--success);
+  color: #064e3b;
+  font-size: 0.95rem;
+}
+.answer-box.open { display: block; animation: fadeIn 0.2s ease; }
+.ar-note { direction: rtl; text-align: right; margin-top: 4px; color: #065f46; }
+.rtl { direction: rtl; text-align: right; }
+
+.grammar-section {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--primary);
+}
+.grammar-section h2 { margin: 0 0 6px; color: var(--primary-dark); font-size: 1.32rem; }
+.rule-ar {
+  direction: rtl;
+  text-align: right;
+  background: #f8fafc;
+  border-right: 4px solid var(--teal);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 10px 0 14px;
+  font-size: 0.96rem;
+}
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.formula-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+.f-blue { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+.f-green { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.f-amber { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.f-purple { background: #f5f3ff; border-color: #c4b5fd; color: #4c1d95; }
+.c-verb { color: #b91c1c; font-weight: 800; }
+.c-key  { color: #047857; font-weight: 800; background: #d1fae5; padding: 1px 5px; border-radius: 4px; }
+.c-noun { color: #7c3aed; font-weight: 800; }
+.examples-list { display: grid; gap: 8px; margin-top: 12px; }
+.ex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ex-row.speaking {
+  background: #fffbeb;
+  border-color: var(--accent);
+}
+.ex-en { font-size: 1rem; font-weight: 600; cursor: pointer; }
+.ex-en:hover { color: var(--primary-light); }
+.ex-ar { direction: rtl; color: var(--muted); font-size: 0.9rem; }
+
+.practice-section {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--accent);
+}
+.practice-item {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  background: #fcfdff;
+}
+.q-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+.q-text { font-weight: 700; font-size: 1rem; margin: 6px 0; }
+.choices { color: #334155; font-size: 0.94rem; margin-top: 4px; }
+table.g-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94rem; }
+table.g-table th, table.g-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+table.g-table th { background: #eff6ff; color: var(--primary-dark); }
+
+.teacher-footer {
+  background: var(--primary-dark);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+.teacher-footer strong { color: #fbbf24; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; align-items: stretch; }
+  .unit-title-box h1 { font-size: 1.25rem; }
+}
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+  <header class="teacher-header">
+    <div class="header-inner">
+      <div class="brand-badge">
+        <div class="brand-name">Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</div>
+        <div class="brand-sub">Online English Teacher &nbsp;|&nbsp; &#128222; 01090570624</div>
+      </div>
+      <div class="unit-title-box" dir="rtl">
+        <span class="unit-pill">Super Goal 1 &bull; الصف الأول المتوسط &bull; Unit 3</span>
+        <h1>02 • Unit 3 Grammar</h1>
+        <p>شرح القواعد بالألوان مع 5+ أمثلة ناطقة وتدريبات متدرجة</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-banner">
+      <h2>ملخص قواعد الوحدة الثالثة — Grammar Master</h2>
+      <p>شرح مبسط وملون لجميع قواعد الوحدة الثالثة (أسماء الإشارة، صيغة الأمر والنهي، أدوات النكرة a/an، وأداة التعريف the) مع 5+ أمثلة ناطقة بصوت أمريكي طبيعي وواضح. اضغط على أي مثال أو زر <strong>Listen</strong> للاستماع.</p>
+    </div>
+
+    <div class="voice-bar">
+      <div style="font-size:0.9rem; font-weight:700; color:#92400e;">🔊 اضغط على زر <strong>Listen</strong> أو على الجملة نفسها لسماع النطق الصحيح</div>
+      <div class="voice-status" id="voiceStatus">🔊 Voice: Ready</div>
+    </div>
+
+    <section class="grammar-section">
+      <h2>1. Demonstrative Pronouns: <span class="c-key">this / that / these / those</span></h2>
+      <div class="rule-ar">
+        نستخدم أسماء الإشارة للإشارة إلى الأشياء حسب <strong>العدد (مفرد / جمع)</strong> و<strong>المسافة (قريب / بعيد)</strong>:
+        <br>&bull; <strong>This</strong>: للمفرد القريب (هذا / هذه) &nbsp;|&nbsp; <strong>That</strong>: للمفرد البعيد (ذلك / تلك)
+        <br>&bull; <strong>These</strong>: للجمع القريب (هؤلاء / هذه) &nbsp;|&nbsp; <strong>Those</strong>: للجمع البعيد (أولئك / تلك)
+      </div>
+      <table class="g-table">
+        <tr><th></th><th>Near (قريب)</th><th>Far (بعيد)</th></tr>
+        <tr><td><strong>Singular (مفرد) + is</strong></td><td><span class="c-key">This</span> is ...</td><td><span class="c-key">That</span> is ...</td></tr>
+        <tr><td><strong>Plural (جمع) + are</strong></td><td><span class="c-key">These</span> are ...</td><td><span class="c-key">Those</span> are ...</td></tr>
+      </table>
+      <div class="examples-list">
+        <div class="ex-row" data-speak="This is a pencil.">
+          <div>
+            <div class="ex-en"><span class="c-key">This</span> <span class="c-verb">is</span> a <span class="c-noun">pencil</span>.</div>
+            <div class="ex-ar" dir="rtl">هذا قلم رصاص. (مفرد قريب)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="That is a water fountain.">
+          <div>
+            <div class="ex-en"><span class="c-key">That</span> <span class="c-verb">is</span> a <span class="c-noun">water fountain</span>.</div>
+            <div class="ex-ar" dir="rtl">تلك نافورة مياه. (مفرد بعيد)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="These are key chains.">
+          <div>
+            <div class="ex-en"><span class="c-key">These</span> <span class="c-verb">are</span> <span class="c-noun">key chains</span>.</div>
+            <div class="ex-ar" dir="rtl">هذه سلاسل مفاتيح. (جمع قريب)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Those are calculators.">
+          <div>
+            <div class="ex-en"><span class="c-key">Those</span> <span class="c-verb">are</span> <span class="c-noun">calculators</span>.</div>
+            <div class="ex-ar" dir="rtl">تلك آلات حاسبة. (جمع بعيد)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="What's this? It's a radio.">
+          <div>
+            <div class="ex-en">What's <span class="c-key">this</span>? &rarr; It's a <span class="c-noun">radio</span>.</div>
+            <div class="ex-ar" dir="rtl">ما هذا؟ إنه راديو.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="What are those? They're sculptures.">
+          <div>
+            <div class="ex-en">What are <span class="c-key">those</span>? &rarr; They're <span class="c-noun">sculptures</span>.</div>
+            <div class="ex-ar" dir="rtl">ما تلك الأشياء؟ إنها منحوتات.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grammar-section">
+      <h2>2. Imperatives (صيغة الأمر والنهي)</h2>
+      <div class="rule-ar">
+        نستخدم صيغة الأمر لإعطاء الأوامر والتعليمات والنصائح، ونضيف <strong>Please</strong> لجعل الطلب مهذباً:
+        <br>&bull; <strong>الإثبات (+):</strong> نبدأ بـ <span class="c-verb">الفعل في المصدر</span> (بدون s أو ing).
+        <br>&bull; <strong>النفي (&minus;):</strong> نضع <span class="c-key">Don't</span> قبل <span class="c-verb">الفعل في المصدر</span>.
+      </div>
+      <div class="formula-grid">
+        <div class="formula-box f-green">Affirmative (+): Base Verb + ...<br><small>Sit down. / Please come in.</small></div>
+        <div class="formula-box f-amber">Negative (&minus;): Don't + Base Verb + ...<br><small>Don't touch. / Please don't talk.</small></div>
+      </div>
+      <div class="examples-list">
+        <div class="ex-row" data-speak="Sit down. Please sit down.">
+          <div>
+            <div class="ex-en"><span class="c-verb">Sit</span> down. / Please <span class="c-verb">sit</span> down.</div>
+            <div class="ex-ar" dir="rtl">اجلس. / من فضلك اجلس. (أمر مثبت)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Follow me to the museum.">
+          <div>
+            <div class="ex-en"><span class="c-verb">Follow</span> me to the museum.</div>
+            <div class="ex-ar" dir="rtl">اتبعني إلى المتحف.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Don't touch anything.">
+          <div>
+            <div class="ex-en"><span class="c-key">Don't</span> <span class="c-verb">touch</span> anything.</div>
+            <div class="ex-ar" dir="rtl">لا تلمس أي شيء. (نهي)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Please don't take photographs.">
+          <div>
+            <div class="ex-en">Please <span class="c-key">don't</span> <span class="c-verb">take</span> photographs.</div>
+            <div class="ex-ar" dir="rtl">من فضلك لا تلتقط صوراً.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Buy those posters. They're nice.">
+          <div>
+            <div class="ex-en"><span class="c-verb">Buy</span> those posters. They're nice.</div>
+            <div class="ex-ar" dir="rtl">اشترِ تلك الملصقات. إنها جميلة. (نصيحة)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Don't use cell phones here.">
+          <div>
+            <div class="ex-en"><span class="c-key">Don't</span> <span class="c-verb">use</span> cell phones here.</div>
+            <div class="ex-ar" dir="rtl">لا تستخدم الهواتف هنا.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grammar-section">
+      <h2>3. Indefinite Articles: <span class="c-key">a / an</span> (أدوات النكرة)</h2>
+      <div class="rule-ar">
+        تأتي أدوات النكرة <strong>a / an</strong> قبل <strong>الاسم المفرد المعدود فقط</strong> (ولا تأتي مع الجمع أبداً):
+        <br>&bull; نستخدم <strong>a</strong> قبل الكلمة التي تبدأ بـ <strong>صوت ساكن</strong> (مثل: b, c, r, p, t...).
+        <br>&bull; نستخدم <strong>an</strong> قبل الكلمة التي تبدأ بـ <strong>صوت متحرك</strong> (الحروف المتحركة: <strong>a, e, i, o, u</strong>).
+      </div>
+      <div class="formula-grid">
+        <div class="formula-box f-blue">a + Consonant Sound<br><small>a radio, a calculator, a painting</small></div>
+        <div class="formula-box f-purple">an + Vowel Sound (a, e, i, o, u)<br><small>an airplane, an egg, an English class</small></div>
+      </div>
+      <div class="examples-list">
+        <div class="ex-row" data-speak="It is a radio.">
+          <div>
+            <div class="ex-en">It is <span class="c-key">a</span> <span class="c-noun">radio</span>.</div>
+            <div class="ex-ar" dir="rtl">إنه راديو. (يبدأ بصوت ساكن r)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="She has a camera.">
+          <div>
+            <div class="ex-en">She has <span class="c-key">a</span> <span class="c-noun">camera</span>.</div>
+            <div class="ex-ar" dir="rtl">لديها كاميرا. (يبدأ بصوت ساكن c)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="That is an airplane.">
+          <div>
+            <div class="ex-en">That is <span class="c-key">an</span> <span class="c-noun">airplane</span>.</div>
+            <div class="ex-ar" dir="rtl">تلك طائرة. (يبدأ بصوت متحرك a)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="It is an egg.">
+          <div>
+            <div class="ex-en">It is <span class="c-key">an</span> <span class="c-noun">egg</span>.</div>
+            <div class="ex-ar" dir="rtl">إنها بيضة. (يبدأ بصوت متحرك e)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="This is an enormous dinosaur.">
+          <div>
+            <div class="ex-en">This is <span class="c-key">an</span> <span class="c-noun">enormous dinosaur</span>.</div>
+            <div class="ex-ar" dir="rtl">هذا ديناصور ضخم. (الصفة تبدأ بصوت متحرك e)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="They are fossils.">
+          <div>
+            <div class="ex-en">They are <span class="c-noun">fossils</span>. (No a/an with plural)</div>
+            <div class="ex-ar" dir="rtl">إنها أحفوريات. (لا نستخدم a/an مع الجمع)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grammar-section">
+      <h2>4. Definite Article: <span class="c-key">the</span> (أداة التعريف)</h2>
+      <div class="rule-ar">
+        تأتي <strong>the</strong> قبل المفرد والجمع المحدد:
+        <br>1. عند ذكر الشيء للمرة الثانية أو عندما يكون معروفاً للمتحدث والسامع.
+        <br>2. مع الأشياء الفريدة من نوعها: <strong>the sun, the moon, the Earth, the sky, the stars, the sea</strong>.
+        <br>3. مع البحار، المحيطات، الأنهار، الجبال، الصحاري، المعالم: <strong>the Red Sea, the Amazon, the Arabian Desert, the National Museum</strong>.
+        <br>4. <strong>متى نحذف the؟</strong> مع الجمع العام (Teachers work at schools)، وأسماء الأشخاص، وضمائر الملكية، والأيام والشهور، والوجبات، والرياضات، وكلمات (home, school, work, business, vacation) لغرضها المعتاد.
+      </div>
+      <div class="examples-list">
+        <div class="ex-row" data-speak="This is a meteorite. The meteorite is old.">
+          <div>
+            <div class="ex-en">This is a meteorite. <span class="c-key">The</span> <span class="c-noun">meteorite</span> is old.</div>
+            <div class="ex-ar" dir="rtl">هذا نيزك. النيزك قديم. (ذكر الاسم للمرة الثانية)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Look at the moon and the stars in the sky.">
+          <div>
+            <div class="ex-en">Look at <span class="c-key">the</span> <span class="c-noun">moon</span> and <span class="c-key">the</span> <span class="c-noun">stars</span> in <span class="c-key">the</span> <span class="c-noun">sky</span>.</div>
+            <div class="ex-ar" dir="rtl">انظر إلى القمر والنجوم في السماء. (أشياء فريدة من نوعها)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="The Red Sea is in Saudi Arabia.">
+          <div>
+            <div class="ex-en"><span class="c-key">The</span> <span class="c-noun">Red Sea</span> is in Saudi Arabia.</div>
+            <div class="ex-ar" dir="rtl">البحر الأحمر في المملكة العربية السعودية. (البحار والأنهار والصحاري)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="He is at the National Museum.">
+          <div>
+            <div class="ex-en">He is at <span class="c-key">the</span> <span class="c-noun">National Museum</span>.</div>
+            <div class="ex-ar" dir="rtl">هو في المتحف الوطني. (المعالم والمتاحف)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Teachers work at schools.">
+          <div>
+            <div class="ex-en">Teachers work at <span class="c-noun">schools</span>. (General plural = no the)</div>
+            <div class="ex-ar" dir="rtl">المعلمون يعملون في المدارس. (الجمع العام بدون the)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="He is at work. Let's play tennis.">
+          <div>
+            <div class="ex-en">He is at <span class="c-noun">work</span>. / Let's play <span class="c-noun">tennis</span>.</div>
+            <div class="ex-ar" dir="rtl">هو في العمل. / لنلعب التنس. (بدون the مع work والرياضات والأيام)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grammar-section">
+      <h2>5. Pronunciation: Voiced &amp; Unvoiced <span class="c-key">th</span></h2>
+      <div class="rule-ar">
+        للحرفين <strong>th</strong> نطقان مختلفان في الإنجليزية: صوت مهموس مثل حرف <strong>(ث)</strong> كما في think، وصوت مجهور مثل حرف <strong>(ذ)</strong> كما في this / that.
+      </div>
+      <div class="examples-list">
+        <div class="ex-row" data-speak="think, tenth, thanks">
+          <div>
+            <div class="ex-en"><span class="c-key">th</span> (/&theta;/): <span class="c-noun">think</span>, <span class="c-noun">tenth</span>, <span class="c-noun">thanks</span></div>
+            <div class="ex-ar" dir="rtl">تنطق مثل حرف الثاء (ث): يفكر، العاشر، شكراً.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="this, that">
+          <div>
+            <div class="ex-en"><span class="c-key">th</span> (/&eth;/): <span class="c-noun">this</span>, <span class="c-noun">that</span></div>
+            <div class="ex-ar" dir="rtl">تنطق مثل حرف الذال (ذ): هذا، ذلك.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="these, those, they">
+          <div>
+            <div class="ex-en"><span class="c-key">th</span> (/&eth;/): <span class="c-noun">these</span>, <span class="c-noun">those</span>, <span class="c-noun">they</span></div>
+            <div class="ex-ar" dir="rtl">تنطق مثل حرف الذال (ذ): هذه، تلك، هم.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="Thanks for that!">
+          <div>
+            <div class="ex-en"><span class="c-key">Thanks</span> for <span class="c-key">that</span>!</div>
+            <div class="ex-ar" dir="rtl">شكراً على ذلك! (ث ثم ذ)</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+        <div class="ex-row" data-speak="They think these are old.">
+          <div>
+            <div class="ex-en"><span class="c-key">They</span> <span class="c-key">think</span> <span class="c-key">these</span> are old.</div>
+            <div class="ex-ar" dir="rtl">هم يعتقدون أن هذه قديمة.</div>
+          </div>
+          <button class="btn btn-audio" type="button">&#128266; Listen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice-section">
+      <h2 style="margin-top:0; color:var(--primary-dark);">Grammar Practice Exercises (تدريبات القواعد)</h2>
+      <p class="rtl" style="color:var(--muted); margin-top:0;">حاول حل كل سؤال بنفسك أولاً ثم اضغط على زر <strong>إظهار الإجابة / Show Answer</strong> للتحقق من حلك.</p>
+
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q1</span> Choose: _____ is a famous sculpture right here.</div>
+        <div class="choices">a) That &nbsp; b) This &nbsp; c) Those &nbsp; d) These</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> b) This</div><div class="ar-note">لأن الشيء مفرد وقريب (right here) نستخدم This.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q2</span> Choose: What are _____ over there?</div>
+        <div class="choices">a) this &nbsp; b) that &nbsp; c) those &nbsp; d) it</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> c) those</div><div class="ar-note">لأن السؤال بصيغة الجمع (are) والشيء بعيد (over there) نستخدم those.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q3</span> Choose: It is _____ airplane.</div>
+        <div class="choices">a) a &nbsp; b) an &nbsp; c) the &nbsp; d) no article</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> b) an</div><div class="ar-note">كلمة airplane مفردة وتبدأ بصوت متحرك (a) لذا نستخدم an.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q4</span> Choose: Please _____ touch the paintings in the museum.</div>
+        <div class="choices">a) not &nbsp; b) no &nbsp; c) don't &nbsp; d) doesn't</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> c) don't</div><div class="ar-note">للنهي (الأمر المنفي) نستخدم Don't + الفعل في المصدر.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q5</span> Choose: _____ down and open your books.</div>
+        <div class="choices">a) Sit &nbsp; b) Sits &nbsp; c) Sitting &nbsp; d) To sit</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> a) Sit</div><div class="ar-note">جملة الأمر تبدأ دائماً بالفعل في المصدر بدون أي إضافات.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q6</span> Choose: Look in _____ sky! You can see _____ moon.</div>
+        <div class="choices">a) a / a &nbsp; b) the / the &nbsp; c) an / the &nbsp; d) — / —</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> b) the / the</div><div class="ar-note">نستخدم the مع الأشياء الفريدة من نوعها مثل السماء والقمر والشمس.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q7</span> Choose: My father is at _____ work right now.</div>
+        <div class="choices">a) a &nbsp; b) an &nbsp; c) the &nbsp; d) no article</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> d) no article</div><div class="ar-note">لا نستخدم the قبل كلمات home / school / work عندما تأتي لغرضها المعتاد.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q8</span> Choose: Riyadh is _____ capital of Saudi Arabia.</div>
+        <div class="choices">a) a &nbsp; b) an &nbsp; c) the &nbsp; d) those</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> c) the</div><div class="ar-note">عاصمة الدولة محددة ومعروفة (capital of...) لذا نستخدم the.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q9</span> Do as shown between brackets: This is a watch. (Change to plural)</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> These are watches.</div><div class="ar-note">تحول This إلى These، وis إلى are، ونحذف a ونجمع watch إلى watches.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q10</span> Do as shown between brackets: That is a key. (Change to plural)</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> Those are keys.</div><div class="ar-note">تحول That إلى Those، وis إلى are، ونجمع key إلى keys.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q11</span> Do as shown between brackets: Take photographs here. (Make negative)</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> Don't take photographs here.</div><div class="ar-note">لنفي جملة الأمر نضع Don't في البداية قبل الفعل.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q12</span> Correct the mistake: Look at those airplane in the sky.</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> Look at that airplane in the sky.</div><div class="ar-note">كلمة airplane مفردة وبعيدة، لذا نستخدم that بدلاً من those.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q13</span> Correct the mistake: I have a orange and an pencil.</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> I have an orange and a pencil.</div><div class="ar-note">كلمة orange تبدأ بحرف متحرك فتأخذ an، وكلمة pencil تبدأ بساكن فتأخذ a.</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q14</span> Do as shown between brackets: They're calculators. (Write a question with 'those')</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> What are those?</div><div class="ar-note">للسؤال عن الجمع البعيد نستخدم What are those?</div></div>
+      </div>
+      <div class="practice-item">
+        <div class="q-text"><span class="q-num">Q15</span> Correct the mistake: Let's play the football after the school.</div>
+        <button class="btn btn-reveal" onclick="toggleAnswer(this)">إظهار الإجابة / Show Answer</button>
+        <div class="answer-box"><div><strong>Model Answer:</strong> Let's play football after school.</div><div class="ar-note">لا نستخدم the قبل أسماء الرياضات (football) ولا قبل school.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="teacher-footer">
+    <div><strong>Mrs. Kheffa El-Etriby (أ. خفه الاتربي)</strong> &bull; Online English Teacher &bull; Phone: <strong>01090570624</strong></div>
+    <div style="margin-top:4px; font-size:0.82rem; color:#94a3b8;">Super Goal 1 &mdash; Unit 3: What's That? &mdash; المراجعة السريعة للمنهج السعودي</div>
+  </footer>
+
+  <script>
+const synth = window.speechSynthesis || null;
+let preferredVoice = null;
+
+function pickBestVoice() {
+  if (!synth) return;
+  const voices = synth.getVoices();
+  if (!voices || !voices.length) return;
+  preferredVoice =
+    voices.find(v => v.lang === 'en-US' && /Natural|Online|Google US English|Samantha|Ava|Aria|Jenny|Microsoft Zira|Alex/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && /Google|Microsoft|Apple/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+  const statusEl = document.getElementById('voiceStatus');
+  if (statusEl && preferredVoice) {
+    statusEl.textContent = '🔊 ' + preferredVoice.name.replace('Microsoft ', '').replace(' Online (Natural)', '');
+  }
+}
+
+if (synth) {
+  pickBestVoice();
+  if (typeof synth.onvoiceschanged !== 'undefined') {
+    synth.onvoiceschanged = pickBestVoice;
+  }
+}
+
+function speakText(text, rate = 0.88, rowEl = null) {
+  if (!synth) {
+    alert('عذراً، المتصفح لا يدعم النطق الصوتي (Web Speech API). يُفضّل استخدام Chrome أو Edge.');
+    return;
+  }
+  if (!preferredVoice) pickBestVoice();
+  synth.cancel();
+  if (synth.resume) synth.resume();
+
+  document.querySelectorAll('.ex-row.speaking').forEach(r => r.classList.remove('speaking'));
+  if (rowEl) rowEl.classList.add('speaking');
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+  if (preferredVoice) utter.voice = preferredVoice;
+  utter.onend = () => { if (rowEl) rowEl.classList.remove('speaking'); };
+  utter.onerror = () => { if (rowEl) rowEl.classList.remove('speaking'); };
+  synth.speak(utter);
+}
+
+document.querySelectorAll('.ex-row').forEach(row => {
+  const text = row.dataset.speak;
+  const btn = row.querySelector('.btn-audio');
+  const en = row.querySelector('.ex-en');
+  if (btn) btn.addEventListener('click', () => speakText(text, 0.88, row));
+  if (en) en.addEventListener('click', () => speakText(text, 0.88, row));
+});
+
+function toggleAnswer(btn) {
+  const card = btn.closest('.practice-item');
+  const box = card.querySelector('.answer-box');
+  const isOpen = box.classList.toggle('open');
+  btn.textContent = isOpen ? 'إخفاء الإجابة / Hide Answer' : 'إظهار الإجابة / Show Answer';
+}
+  </script>
+</body>
+</html>
